@@ -3,7 +3,7 @@
 Personal site of Pavel Bushuyeu. Plain HTML, no build step, served by GitHub
 Pages from the root of `main`.
 
-- `index.html` — home. The intro and News mirror the [profile README](https://github.com/bushuyeu/bushuyeu); the research statement and Awards are the site's own.
+- `index.html` — home: the intro, research statement, News and Awards. News lives here and in `feed.xml` only; the [profile README](https://github.com/bushuyeu/bushuyeu) no longer has a News list.
 - `research.html` (the Research tab), `teaching.html`, `services.html`, `product-management.html` — the other tabs.
 - `publications.html` and `professional-services.html` are redirect stubs to `/research` and `/services`, so old links keep working.
 - `projects.html`, `paper-review.html` and `review-*.html` are hidden from the tab row
