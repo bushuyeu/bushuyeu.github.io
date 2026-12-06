@@ -63,6 +63,12 @@
 .slice li.is-marked img { opacity: .35; }
 .lb__mark { position: absolute; bottom: 1.25rem; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: .5rem; padding: .7rem 1.1rem; border-radius: 999px; background: rgba(255, 255, 255, .12); color: #f5f5f7; font: 500 .9rem/1 var(--font-mono); cursor: pointer; }
 .lb__mark.is-marked { background: var(--link); }
+.slice li.is-video a { position: relative; }
+.slice li.is-video a::after { content: "\25B6"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 3.2rem; height: 3.2rem; border-radius: 50%; background: rgba(0, 0, 0, .55); color: #fff; font: 400 1.3rem/3.2rem var(--font-sans); text-align: center; padding-left: .2rem; box-sizing: border-box; pointer-events: none; }
+.lb video.lb__img { background: #000; }
+.lb__credit { position: absolute; bottom: 1.1rem; left: 50%; transform: translateX(-50%); max-width: calc(100vw - 9rem); color: #a1a1a6; font: 400 .8rem/1.3 var(--font-sans); text-align: center; }
+.lb__credit a { color: #d2d2d7; }
+@media (max-width: 34rem) { .lb__credit { bottom: 5.2rem; max-width: calc(100vw - 2rem); } }
 </style>
 <script src="faro.js" async></script>
 <script src="theme.js?v=2" defer></script>
@@ -105,7 +111,7 @@
       <li><a href="media/sliceoflife/22.jpg"><img src="media/sliceoflife/22.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
       <li><a href="media/sliceoflife/20.jpg"><img src="media/sliceoflife/20.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
       <li><a href="media/sliceoflife/62.jpg"><img src="media/sliceoflife/62.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/128.jpg"><img src="media/sliceoflife/128.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1248" height="576"></a></li>
+      <li class="is-video"><a href="media/race-2026.mp4" data-credit="Video: clip from the Ocean Paddler / Zone Media TV live stream, HCRA State Championship Regatta, 1 August 2026" data-credit-href="https://youtu.be/pU6GxZ3QLG4"><img src="media/race-2026-poster.jpg" alt="Race video from the 2026 HCRA State Championship Regatta, Mixed Novice B" loading="lazy" decoding="async" width="1028" height="576"></a></li>
       <li><a href="media/sliceoflife/127.jpg"><img src="media/sliceoflife/127.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1600" height="1200"></a></li>
       <li><a href="media/sliceoflife/19.jpg"><img src="media/sliceoflife/19.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
       <li><a href="media/sliceoflife/03.jpg"><img src="media/sliceoflife/03.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
@@ -154,8 +160,6 @@
       <li><a href="media/sliceoflife/79.jpg"><img src="media/sliceoflife/79.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="720" height="1280"></a></li>
       <li><a href="media/sliceoflife/111.jpg"><img src="media/sliceoflife/111.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="960" height="1280"></a></li>
       <li><a href="media/sliceoflife/80.jpg"><img src="media/sliceoflife/80.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/112.jpg"><img src="media/sliceoflife/112.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1600" height="1498"></a></li>
-      <li><a href="media/sliceoflife/114.jpg"><img src="media/sliceoflife/114.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1600" height="1427"></a></li>
       <li><a href="media/sliceoflife/82.jpg"><img src="media/sliceoflife/82.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1600" height="1067"></a></li>
       <li><a href="media/sliceoflife/83.jpg"><img src="media/sliceoflife/83.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1600" height="1067"></a></li>
       <li><a href="media/sliceoflife/116.jpg"><img src="media/sliceoflife/116.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1600" height="1067"></a></li>
@@ -165,8 +169,6 @@
       <li><a href="media/sliceoflife/84.jpg"><img src="media/sliceoflife/84.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1042" height="1600"></a></li>
       <li><a href="media/sliceoflife/48.jpg"><img src="media/sliceoflife/48.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="847" height="1600"></a></li>
       <li><a href="media/sliceoflife/43.jpg"><img src="media/sliceoflife/43.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1600" height="1067"></a></li>
-      <li><a href="media/sliceoflife/130.jpg"><img src="media/sliceoflife/130.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1067" height="1600"></a></li>
-      <li><a href="media/sliceoflife/138.jpg"><img src="media/sliceoflife/138.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1600" height="1067"></a></li>
       <li><a href="media/sliceoflife/31.jpg"><img src="media/sliceoflife/31.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1280" height="1600"></a></li>
       <li><a href="media/sliceoflife/25.jpg"><img src="media/sliceoflife/25.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
       <li><a href="media/sliceoflife/134.jpg"><img src="media/sliceoflife/134.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
@@ -269,6 +271,8 @@
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
   <span class="lb__count" id="lb-count" aria-live="polite"></span>
   <img class="lb__img" id="lb-img" alt="Photo of Pavel Bushuyeu">
+  <video class="lb__img" id="lb-vid" controls playsinline preload="none" hidden></video>
+  <p class="lb__credit" id="lb-credit" hidden></p>
   <button type="button" class="lb__btn lb__prev" id="lb-prev" aria-label="Previous photo">&#8249;</button>
   <button type="button" class="lb__btn lb__next" id="lb-next" aria-label="Next photo">&#8250;</button>
   <button type="button" class="lb__btn lb__close" id="lb-close" aria-label="Close">&#10005;</button>
@@ -278,11 +282,26 @@
 (function () {
   var links = Array.prototype.slice.call(document.querySelectorAll(".slice a"));
   var lb = document.getElementById("lb"), img = document.getElementById("lb-img"), count = document.getElementById("lb-count");
+  var vid = document.getElementById("lb-vid"), credit = document.getElementById("lb-credit");
+  function isVid(i) { return /\.mp4$/i.test(links[i].getAttribute("href")); }
+  function stopVid() { if (!vid.hidden) { vid.pause(); vid.removeAttribute("src"); vid.load(); vid.hidden = true; } }
   var cur = -1, opener = null, x0 = null;
-  function preload(i) { var p = new Image(); p.src = links[(i + links.length) % links.length].href; }
+  function preload(i) { i = (i + links.length) % links.length; if (isVid(i)) return; var p = new Image(); p.src = links[i].href; }
   function show(i) {
     cur = (i + links.length) % links.length;
-    img.src = links[cur].href;
+    var a = links[cur];
+    if (isVid(cur)) {
+      img.hidden = true; img.removeAttribute("src");
+      vid.poster = a.querySelector("img").src; vid.src = a.href; vid.hidden = false;
+    } else {
+      stopVid(); img.hidden = false; img.src = a.href;
+    }
+    var c = a.getAttribute("data-credit");
+    if (c) {
+      credit.textContent = ""; var ca = document.createElement("a");
+      ca.href = a.getAttribute("data-credit-href"); ca.rel = "noopener"; ca.target = "_blank"; ca.textContent = c;
+      credit.appendChild(ca); credit.hidden = false;
+    } else { credit.hidden = true; credit.textContent = ""; }
     count.textContent = (cur + 1) + " / " + links.length;
     syncViewer();
     history.replaceState(null, "", "#" + (cur + 1));
@@ -296,7 +315,7 @@
     document.getElementById("lb-next").focus();
   }
   function close() {
-    lb.classList.remove("is-open"); lb.hidden = true; cur = -1;
+    stopVid(); lb.classList.remove("is-open"); lb.hidden = true; cur = -1;
     document.documentElement.style.overflow = "";
     history.replaceState(null, "", location.pathname + location.search);
     if (opener) opener.focus();
