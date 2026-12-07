@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <script>/* Theme: apply a stored Light/Dark pick before the first paint (theme.js) */(function(){var r=document.documentElement;try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){r.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t}}catch(e){}r.classList.add("theme-js")})()</script>
-<title>A moka pot from a phone recording — Pavel Bushuyeu</title>
-<meta name="description" content="A 20-second iPhone recording becomes a 3D object in metres, Gaussian splats and a physics asset whose lid turns on its hinge in Isaac Sim. A capture pipeline for digital twins in robot simulation, shown on one object.">
+<title>A moka pot from a phone recording: a study — Pavel Bushuyeu</title>
+<meta name="description" content="A 20-second iPhone recording becomes a 3D object in metres, Gaussian splats and a physics asset whose lid opens in Isaac Sim. A study of each step: tests of what each part does, a fine-tuned mask model, the state of the art, and the next experiments.">
 <link rel="canonical" href="https://bushuyeu.com/digital-twin-capture">
 <meta property="og:type" content="article">
-<meta property="og:title" content="A moka pot from a phone recording — Pavel Bushuyeu">
-<meta property="og:description" content="A 20-second iPhone recording becomes a 3D object in metres, Gaussian splats and a physics asset whose lid turns on its hinge in Isaac Sim. A capture pipeline for digital twins in robot simulation, shown on one object.">
+<meta property="og:title" content="A moka pot from a phone recording: a study — Pavel Bushuyeu">
+<meta property="og:description" content="A 20-second iPhone recording becomes a 3D object in metres, Gaussian splats and a physics asset whose lid opens in Isaac Sim. A study of each step: tests of what each part does, a fine-tuned mask model, the state of the art, and the next experiments.">
 <meta property="og:url" content="https://bushuyeu.com/digital-twin-capture">
 <meta property="og:image" content="https://bushuyeu.com/media/og-card.jpg">
 <meta property="og:image:width" content="1200">
@@ -28,7 +28,6 @@
 <link rel="stylesheet" href="style.css?v=34">
 <style>
   /* The 3D viewers. The box stays light in both themes: the splats were trained against white, like a photo. */
-  .viewers { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 24px; }
   .viewer { position: relative; aspect-ratio: 4 / 3; background: #f5f5f7; border-radius: 10px; overflow: hidden; }
   .viewer canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
   .viewer canvas:active { cursor: grabbing; }
@@ -40,8 +39,25 @@
                   font-size: 0.84rem; color: var(--ink-2); }
   .lid-controls input[type="range"] { flex: 1 1 9rem; accent-color: var(--link); }
   .lid-controls output { font-variant-numeric: tabular-nums; min-width: 3ch; }
-  .prose .steps li + li { margin-top: 0.6em; }
-  .prose .steps .t { color: var(--ink-3); font-size: 0.9em; }
+  /* The chain of steps: picture left, text right; one column on phones. */
+  .prose .chain { list-style: none; padding: 0; margin-top: 1.2em; }
+  .prose .chain .step { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px 28px;
+                        align-items: start; padding: 22px 0; border-top: 1px solid var(--hair-soft); }
+  .prose .chain .step + .step { margin-top: 0; }
+  .step__text h3 { margin-top: 0; display: flex; align-items: baseline; gap: 10px; }
+  .step__n { display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: 50%;
+             background: var(--ink); color: var(--bg); font-size: 0.8em; font-weight: 600; flex: none; }
+  .step__text > * + * { margin-top: 0.8em; }
+  .clip { display: block; width: 100%; height: auto; border-radius: 10px; background: #f5f5f7; }
+  .clip--portrait { max-width: 22rem; margin: 0 auto; }
+  .dl { font-size: 0.84rem; margin-top: 0.4em; text-align: center; }
+  .aside { font-size: 0.9rem; color: var(--ink-2); }
+  @media (max-width: 720px) { .prose .chain .step { grid-template-columns: minmax(0, 1fr); } }
+  /* Tests: what changed, how it looks, how it scores. */
+  .prose .test { border-left: 3px solid var(--hair); padding-left: 16px; margin-top: 1.6em; }
+  .prose .test h3 { margin-top: 0; }
+  .prose .test .verdict { font-weight: 500; }
+  .prose .test figure img { border-radius: 8px; max-width: min(100%, 34rem); margin: 0 auto; }
 </style>
 <script type="importmap">
 {
@@ -76,96 +92,273 @@
         <svg class="theme-switch__sun" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1.3v1.5M8 13.2v1.5M1.3 8h1.5M13.2 8h1.5M3.3 3.3l1 1M11.7 11.7l1 1M3.3 12.7l1-1M11.7 4.3l1-1"/></svg>
       </button>
     </div>
-    <h1>A moka pot from a phone recording</h1>
-    <p class="sub">A 20-second iPhone recording becomes a 3D object in metres, Gaussian splats you can turn around, and a physics asset whose lid opens on its hinge in a simulator. This is a capture pipeline for digital twins in robot simulation, shown on one object.</p>
+    <h1>A moka pot from a phone recording: a study</h1>
+    <p class="sub">A 20-second iPhone recording becomes a 3D object in metres, Gaussian splats you can turn around, and a physics asset whose lid opens on its hinge in a simulator. This study shows each step, tests what each part contributes, fine-tunes one model, and proposes the next experiments.</p>
     <div class="meta">
       <span>December 2026</span>
+      <span>Study</span>
       <span>iPhone LiDAR, VGGT, gsplat, Claude, Isaac Sim</span>
+      <span><a href="/digital-twin-capture-vr">View it in VR</a></span>
       <span>Related: <a href="/projects">Projects</a></span>
     </div>
   </div>
 </header>
 
+
 <section>
   <div class="wrap">
     <div class="prose">
-<h2>The object</h2>
-<p>Both views are made from the same recording. Drag to turn the object. Click a view once to zoom with the scroll wheel; on a phone, pinch.</p>
-<div class="viewers">
-  <figure>
-    <div class="viewer" id="splat-view">
-      <p class="viewer__status" role="status">Loading the splats (2.0 MB)…<noscript> The 3D view needs JavaScript.</noscript></p>
-    </div>
-    <figcaption>Gaussian splats: 61,364 Gaussians in the web copy. The web copy keeps one colour per Gaussian, so the shine that changes with the view angle is lost.</figcaption>
-  </figure>
-  <figure>
-    <div class="viewer" id="mesh-view">
-      <p class="viewer__status" role="status">Loading the mesh (0.8 MB)…<noscript> The 3D view needs JavaScript.</noscript></p>
-    </div>
-    <div class="lid-controls">
-      <label for="lid-angle">Lid angle</label>
-      <input type="range" id="lid-angle" min="0" max="100" step="1" value="0" disabled>
-      <output id="lid-angle-out" for="lid-angle">0°</output>
-      <label><input type="checkbox" id="lid-tint" disabled> Show the lid</label>
-    </div>
-    <figcaption>Mesh from VGGT points, 40,000 triangles, with the colours of the photos. The lid turns on the hinge (red line) that the pipeline found, within the joint range of the physics asset.</figcaption>
-  </figure>
-</div>
+<h2>The question</h2>
+<p>Can a short phone recording give an object that a robot simulator can use: the right size, the right look, and moving parts that move? And which parts of the pipeline matter? This study shows every step on one object, a small moka pot (117 mm high), then changes one thing at a time and scores the result.</p>
 
-<h2>Results</h2>
-<div class="scroll"><table>
-  <thead><tr><th>Quantity</th><th>Value</th><th>Note</th></tr></thead>
-  <tbody>
-    <tr><td>Recording</td><td>20.5 s, 1,231 frames, 359° around the object</td><td>iPhone 14 Pro, Stray Scanner app</td></tr>
-    <tr><td>Size</td><td>117 mm high, 170 × 96 mm footprint</td><td>Handle and spout included</td></tr>
-    <tr><td>Scale check</td><td>6.7 mm RMS (11.6 mm max)</td><td>VGGT cameras against the phone’s ARKit cameras, 24 frames</td></tr>
-    <tr><td>Splats</td><td>20.0 dB PSNR on 52 held-out frames</td><td>16.2 dB before each held-out camera is aligned; 73,671 Gaussians, 7 min</td></tr>
-    <tr><td>Joint</td><td>Lid, revolute, 0° to 100°</td><td>Proposed by Claude from four views; the range is not measured</td></tr>
-    <tr><td>Simulator check</td><td>Pass</td><td>Isaac Sim 5.1, 9 s; details below</td></tr>
-  </tbody>
-</table></div>
+<h2>Findings in short</h2>
+<ul>
+  <li><b>It works end to end, roughly.</b> A 20-second phone recording gives an object in metres (cameras within 6.7 mm of the phone’s own tracking), splats at 20–23 dB on held-out frames, and an asset whose lid works in Isaac Sim. The mass and the joint range are still guesses, and the mesh is rough.</li>
+  <li><b>Removing the background hurt in both places it was used.</b> Splats trained with the background score 2.3–2.6 dB higher on the object (Test 1), and VGGT’s cameras are 2.4 times closer to ARKit’s with full frames (Test 2). The object should be cut out after reconstruction, not before.</li>
+  <li><b>The per-frame camera correction adds nothing</b> once both runs are scored the same way: 20.2 against 20.1 dB (Test 3). An earlier gain of 1.2 dB came from scoring the two runs differently.</li>
+  <li><b>Masks from a 3D result inherit the mistakes of the model that made them.</b> Fine-tuning a mask model on 3D masks of another recording gave no measurable gain (0.803 against 0.803 IoU, Test 5); the reference is the limit, not the models.</li>
+  <li><b>Next:</b> start from the state of the art where the tests point: MapAnything with the phone’s poses and depth for shape and scale, splats trained with the background and cut out in 3D, measured objects (calipers, scale, hinge), and joints compared with Articulate-Anything.</li>
+</ul>
 
-<h2>What the recording gives</h2>
-<p>The Stray Scanner app on an iPhone with LiDAR saves four things per recording: the video (1920 × 1440, 60 frames per second), a LiDAR depth map for each frame (256 × 192, with a confidence map), the camera pose that ARKit tracks for each frame, and the IMU readings. The pose and the depth are in metres. That is what makes the result metric: the image models below find the shape, and the phone’s own tracking sets its scale.</p>
-
-<h2>The steps</h2>
-<ol class="steps">
-  <li><b>LiDAR pass.</b> Fuse the depth maps into one surface (TSDF fusion), find the table plane, and set the object’s frame: metres, Z up, origin on the table under the object. A capture check grades the recording: how far around the object it went, the camera distance, the share of good depth, and blur. <span class="t">About 20 s on the CPU.</span></li>
-  <li><b>VGGT pass.</b> Pick 24 sharp frames from all around the object and give them to VGGT-1B, which returns a depth map and a camera for each frame. A similarity fit of the VGGT cameras onto the ARKit cameras puts the points in metres. Background removal (IS-Net) cuts the object out of each frame, and a Poisson surface turns the points into a mesh. <span class="t">35 s on one GPU, 5.2 GB.</span></li>
-  <li><b>Gaussian splats.</b> Train gsplat for 30,000 steps on 359 frames at 1440 × 1080, with the object masks, spherical harmonics of degree 3, and a small pose correction for each frame. 52 frames are held out for the score. <span class="t">7 min.</span></li>
-  <li><b>Joint.</b> Claude (the Fable model, run through Claude Code) gets four views of the object and marks the two ends of the hinge pin and the seam around the lid, in pixels. The pipeline lifts the marks to 3D with the VGGT depth, fits the hinge line, and takes the lid as the part above the seam. The app shows the joint, which a person confirms or corrects before the next step. <span class="t">About 5 min.</span></li>
-  <li><b>Physics asset.</b> Write a USD file with two rigid bodies (body and lid), collision meshes, the mass that the user types in, the inertia of a thin shell of that mass, and a revolute joint with its range.</li>
-  <li><b>Simulator check.</b> Load the asset in Isaac Sim 5.1, let it settle on a floor, drive the joint open and closed, and push the object to read back its mass. <span class="t">9 s, plus Isaac Sim start-up.</span></li>
+<h2>The pipeline, step by step</h2>
+<ol class="chain">
+  <li class="step">
+    <div class="step__visual">
+      <video class="clip clip--portrait" controls muted playsinline loop preload="metadata" poster="media/capture-moka-pot-original-poster.jpg?v=1" width="720" height="960">
+        <source src="media/capture-moka-pot-original.mp4?v=1" type="video/mp4">
+      </video>
+      <p class="dl"><a href="media/capture-moka-pot-original.mp4?v=1">Original recording (MP4, 2.9 MB)</a></p>
+    </div>
+    <div class="step__text">
+      <h3><span class="step__n">1</span> Original recording</h3>
+      <p>Stray Scanner on an iPhone 14 Pro, held by hand while walking around the pot: 20.5 s, 1,231 frames at 60 per second (1920 × 1440), a LiDAR depth map for each frame (256 × 192, with confidence), and the camera pose that ARKit tracks. Shown as recorded, turned upright.</p>
+      <p><b>Capture checks.</b> The app grades every recording before it spends GPU time on it:</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Check</th><th>This recording</th><th>Limit</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Orbit around the object</td><td>359°</td><td>≥ 300°</td><td>pass</td></tr>
+          <tr><td>Camera distance</td><td>about 17 cm; 0 % of frames in range</td><td>≥ 50 % of frames at 25–100 cm</td><td><b>too close</b></td></tr>
+          <tr><td>High-confidence depth</td><td>65 % of pixels</td><td>≥ 50 %</td><td>pass</td></tr>
+          <tr><td>Length</td><td>1,231 frames</td><td>≥ 300</td><td>pass</td></tr>
+          <tr><td>Blurred frames</td><td>0.5 %</td><td>≤ 30 %</td><td>pass</td></tr>
+          <tr><td>VGGT cameras match ARKit (after step 3)</td><td>6.7 mm RMS</td><td>≤ 15 mm</td><td>pass</td></tr>
+        </tbody>
+      </table></div>
+      <p class="aside">The LiDAR is unreliable closer than about 25 cm, so this recording gives the depth fusion little to work with. The scale does not depend on it: it comes from the ARKit cameras (step 3).</p>
+    </div>
+  </li>
+  <li class="step">
+    <div class="step__visual">
+      <video class="clip clip--portrait" controls muted playsinline loop preload="metadata" poster="media/capture-moka-pot-object-poster.jpg?v=1" width="720" height="960">
+        <source src="media/capture-moka-pot-object.mp4?v=1" type="video/mp4">
+      </video>
+      <p class="dl"><a href="media/capture-moka-pot-object.mp4?v=1">Background removed (MP4, 1.6 MB)</a></p>
+    </div>
+    <div class="step__text">
+      <h3><span class="step__n">2</span> Background removed</h3>
+      <p>Background removal (rembg, IS-Net) gives each frame a soft mask. The mask is kept only where the object’s 3D points from step 3 project into the frame, so hands, the table and the room drop out. The masks pick the object’s points in step 3 and are the target the splats learn in step 5.</p>
+      <p>The model loses dark, thin parts: in some frames the black knob and handle fade. <a href="#test-1">Test 1</a> and <a href="#test-2">Test 2</a> measure what the background removal is worth, and <a href="#test-5">Test 5</a> tries to fix the fading by fine-tuning a model.</p>
+    </div>
+  </li>
+  <li class="step">
+    <div class="step__visual">
+      <div class="viewer" id="points-view"><p class="viewer__status" role="status">Loading the points (0.9 MB)…<noscript> The 3D view needs JavaScript.</noscript></p></div>
+    </div>
+    <div class="step__text">
+      <h3><span class="step__n">3</span> Shape and scale</h3>
+      <p>VGGT-1B takes 24 sharp frames from all around the object and returns a depth map and a camera for each, without knowing the scale. A similarity fit of its 24 cameras onto the ARKit cameras puts everything in metres; after the fit the two sets of cameras agree to 6.7 mm RMS. The LiDAR fusion gives the table plane and the object’s frame: metres, Z up, origin on the table.</p>
+      <p>Result: 58,561 object points, 117 mm high, 170 × 96 mm footprint with the handle and spout. 20 s on one GPU, 5.2 GB.</p>
+    </div>
+  </li>
+  <li class="step">
+    <div class="step__visual">
+      <div class="viewer" id="mesh-view"><p class="viewer__status" role="status">Loading the mesh (0.8 MB)…<noscript> The 3D view needs JavaScript.</noscript></p></div>
+      <div class="lid-controls">
+        <label for="lid-angle">Lid angle</label>
+        <input type="range" id="lid-angle" min="0" max="100" step="1" value="0" disabled>
+        <output id="lid-angle-out" for="lid-angle">0°</output>
+        <label><input type="checkbox" id="lid-tint" disabled> Show the lid</label>
+      </div>
+    </div>
+    <div class="step__text">
+      <h3><span class="step__n">4</span> Mesh and lid joint</h3>
+      <p>A Poisson surface through the points gives the mesh (40,000 triangles). For the joint, Claude (the Fable model, run through Claude Code) gets four views and marks the two ends of the hinge pin and the seam around the lid, in pixels. The VGGT depth lifts the marks to 3D, a line fit gives the hinge (red), and the lid is the part above the seam. The app shows the joint for a person to confirm or correct. About 5 min.</p>
+      <p>The range, 0–100°, is a typical value for this kind of pot: the recording shows the lid closed only.</p>
+    </div>
+  </li>
+  <li class="step">
+    <div class="step__visual">
+      <div class="viewer" id="splat-view"><p class="viewer__status" role="status">Loading the splats (2.0 MB)…<noscript> The 3D view needs JavaScript.</noscript></p></div>
+    </div>
+    <div class="step__text">
+      <h3><span class="step__n">5</span> Gaussian splats</h3>
+      <p>gsplat trains 30,000 steps on 359 frames at 1440 × 1080 against the object on white, with view-dependent colour (spherical harmonics of degree 3) and a small learned correction of each ARKit camera. 52 frames are held out: the splats score 20.0 dB PSNR on them, inside the object mask. 7 min.</p>
+      <p>The web copy here keeps one colour per Gaussian (61,364 of 73,671 Gaussians, 2.0 MB), so the shine that changes with the view angle is lost.</p>
+    </div>
+  </li>
+  <li class="step">
+    <div class="step__visual">
+      <video class="clip" controls muted playsinline loop preload="metadata" poster="media/capture-moka-pot-isaac-poster.jpg?v=1" width="960" height="720">
+        <source src="media/capture-moka-pot-isaac.mp4?v=1" type="video/mp4">
+      </video>
+      <p class="dl"><a href="media/capture-moka-pot-isaac.mp4?v=1">Isaac Sim clip (MP4, 0.4 MB)</a></p>
+    </div>
+    <div class="step__text">
+      <h3><span class="step__n">6</span> Physics check in Isaac Sim</h3>
+      <p>The asset is a USD file: two rigid bodies (body and lid), collision meshes, the mass typed in (400 g, a placeholder until the pot is weighed), the inertia of a thin shell of that mass, and a revolute joint from 0° to 100°. Isaac Sim 5.1 drops it on a floor, drives the lid to 90° and back at 60°/s, and pushes it to read back the mass. 9 s.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Test</th><th>Result</th><th>Numbers</th></tr></thead>
+        <tbody>
+          <tr><td>Settles on the floor</td><td>pass</td><td>drift 0.0002 mm, tilt 0.0001°</td></tr>
+          <tr><td>Lid joint</td><td>pass</td><td>target 90°, reached 90.5°, closed to 0.0°; the body did not move</td></tr>
+          <tr><td>Mass in the solver</td><td>pass</td><td>typed 0.400 kg, measured by pushes 0.400 kg; turning inertia 1.01 × expected</td></tr>
+          <tr><td>Static check</td><td>pass</td><td>2 bodies, no problems</td></tr>
+        </tbody>
+      </table></div>
+      <p class="aside">This shows the asset is consistent: it stands, its joint works, and the solver uses the mass and inertia that were written. It does not show that it behaves like the real pot.</p>
+    </div>
+  </li>
 </ol>
 
-<h2>The simulator check</h2>
+<h2>Tests: what each part does</h2>
+<p>Each test changes one thing and keeps everything else: the same recording, the same frames, the same settings. Scores for the splats are PSNR on the same 52 held-out frames, inside the object mask, after the same per-frame camera alignment. Two runs of the unchanged pipeline scored 19.97 and 20.09 dB, so differences under about 0.2 dB are noise. All of this is one recording of one object: the tests point to what matters, they do not prove it in general.</p>
+
+<div class="test" id="test-1">
+  <h3>Test 1 — We kept the background in splat training</h3>
+  <p><b>Change.</b> The splats learn the full frames, room included, instead of the object on white. They start from all of VGGT’s confident points in the scene instead of the object’s points only. Because gsplat sizes its steps by the scene, this was run twice: with the scene size taken from the camera orbit (gsplat’s standard) and from the extent of the starting points.</p>
+  <figure>
+    <img src="media/capture-moka-pot-test-splat-bg.jpg?v=1" alt="Three held-out frames of the moka pot in three columns. Left: the photo. Middle: the splats trained on the object on white, softer and missing detail. Right: the splats trained with the background, sharper on the pot, with the room rendered around it." width="1104" height="1504" loading="lazy">
+    <figcaption>Three frames that no run trained on. Left: the photo. Middle: splats trained with the background removed. Right: splats trained with the background kept (scene size from the cameras).</figcaption>
+  </figure>
+  <div class="scroll"><table>
+    <thead><tr><th></th><th class="num">PSNR inside the object</th><th class="num">Before camera alignment</th><th class="num">Gaussians</th><th class="num">Time</th></tr></thead>
+    <tbody>
+      <tr><td>Background removed (pipeline)</td><td class="num">20.1 dB</td><td class="num">16.4 dB</td><td class="num">75,281</td><td class="num">7 min</td></tr>
+      <tr><td>Background kept, scene size from the cameras</td><td class="num"><b>22.7 dB</b></td><td class="num">17.9 dB</td><td class="num">332,230</td><td class="num">11 min</td></tr>
+      <tr><td>Background kept, scene size from the points</td><td class="num">22.3 dB</td><td class="num">18.0 dB</td><td class="num">404,402</td><td class="num">14 min</td></tr>
+    </tbody>
+  </table></div>
+  <p class="verdict">Keeping the background scores 2.3–2.6 dB higher on the object itself (both scene sizes), more than ten times the run-to-run noise. Two likely reasons: the masks are wrong at the edges (step 2), so the white target teaches the splats wrong edges; and the room gives the per-frame camera correction something to lock onto. The price: the result is a room, not an object. The next step is to train with the background and then cut the object out in 3D (ablation A8).</p>
+</div>
+
+<div class="test" id="test-2">
+  <h3>Test 2 — We removed the background from VGGT’s input</h3>
+  <p><b>Change.</b> VGGT gets the same 24 frames with the background removed (the object on white) instead of the full frames. Everything after it is the same.</p>
+  <figure>
+    <img src="media/capture-moka-pot-test-vggt.jpg?v=1" alt="Two sets of three plots of the moka pot's points, from the side, the other side and the top. Top set, full frames: a pot shape with a long tail of points to one side in the top view. Bottom set, background removed: a narrower, rounder pot with fewer streaks, part of the handle missing." width="1500" height="1188" loading="lazy">
+    <figcaption>The object’s points from two sides and from above (mm). Top: full frames, as in the pipeline. Bottom: background removed.</figcaption>
+  </figure>
+  <div class="scroll"><table>
+    <thead><tr><th></th><th class="num">Full frames (pipeline)</th><th class="num">Background removed</th></tr></thead>
+    <tbody>
+      <tr><td>Cameras against ARKit, RMS</td><td class="num">6.7 mm</td><td class="num">16.3 mm</td></tr>
+      <tr><td>Cameras against ARKit, worst</td><td class="num">11.6 mm</td><td class="num">40.8 mm</td></tr>
+      <tr><td>Points on the object</td><td class="num">58,762</td><td class="num">36,987</td></tr>
+      <tr><td>Height</td><td class="num">117 mm</td><td class="num">119 mm</td></tr>
+      <tr><td>Footprint</td><td class="num">169 × 97 mm</td><td class="num">95 × 83 mm</td></tr>
+    </tbody>
+  </table></div>
+  <p class="verdict">The background helps VGGT find the cameras: without it they are 2.4 times further from ARKit’s. The shape is less clear-cut. Without the background, the outline from above is rounder and has fewer streaks, while the pipeline’s outline has a long tail on one side. A caliper measurement of the real pot will tell which is right (ablations A1 and A5). For now the pipeline keeps full frames for VGGT and uses the masks only to pick the object’s points.</p>
+</div>
+
+<div class="test" id="test-3">
+  <h3>Test 3 — We removed the per-frame camera correction</h3>
+  <p><b>Change.</b> The splats train with the ARKit cameras as they are, without the small learned correction of each camera. For the score, both runs get the same treatment: each held-out camera is aligned to its photo (200 steps, the splats frozen) before the PSNR is taken.</p>
+  <figure>
+    <img src="media/capture-moka-pot-test-pose.jpg?v=1" alt="Three held-out frames of the moka pot in three columns: the photo with the background removed, the splats trained with camera correction, and the splats trained without it. The two renders look very similar." width="1104" height="1504" loading="lazy">
+    <figcaption>The same three held-out frames. Left: the photo. Middle: splats trained with the camera correction. Right: without it.</figcaption>
+  </figure>
+  <div class="scroll"><table>
+    <thead><tr><th></th><th class="num">PSNR, held-out cameras aligned</th><th class="num">PSNR, raw ARKit cameras</th><th class="num">Gaussians</th></tr></thead>
+    <tbody>
+      <tr><td>With correction (pipeline)</td><td class="num">20.1 dB</td><td class="num">16.4 dB</td><td class="num">75,281</td></tr>
+      <tr><td>Without correction</td><td class="num">20.2 dB</td><td class="num">18.7 dB</td><td class="num">110,936</td></tr>
+    </tbody>
+  </table></div>
+  <p class="verdict">No gain: 20.2 against 20.1 dB is inside the noise. An earlier run reported 18.8 dB without the correction, but it had skipped the alignment of the held-out cameras, so the two numbers were scored differently; the fair score removes the difference. Without the correction the splats also fit the phone’s own cameras better (18.7 against 16.4 dB), which matters when the object is viewed from new positions. ARKit’s cameras are good enough here; the correction can go, or be tested again on recordings where tracking is worse.</p>
+</div>
+
+<div class="test" id="test-4">
+  <h3>Test 4 — We kept the white Gaussians in the web copy</h3>
+  <p><b>Change.</b> The web copy of the splats keeps every Gaussian whose colour is near white (all three channels above 0.85), instead of dropping them.</p>
+  <figure>
+    <img src="media/capture-moka-pot-test-floaters.jpg?v=1" alt="The moka pot's splats seen from the same angle twice. Left: white streaks float around the pot. Right: the streaks are gone." width="1400" height="517" loading="lazy">
+    <figcaption>The same view. Left: near-white Gaussians kept. Right: dropped, as on this page.</figcaption>
+  </figure>
+  <p><b>Score.</b> 5,575 of the 73,671 trained Gaussians (7.6 %) are near white. In training they cost nothing: the training images put the object on white, so a white Gaussian next to the object looks like background. On any other background, or from a new angle, they show as white streaks.</p>
+  <p class="verdict">Dropping them cleans the web view. The better fix is in training: a loss that looks only inside the object mask, so the background colour cannot leak into the splats (ablation A8).</p>
+</div>
+
+<div class="test" id="test-5">
+  <h3>Test 5 — We added a mask model fine-tuned on masks from the 3D result</h3>
+  <p><b>Change.</b> Study F1: a background-removal model is fine-tuned on masks that come from a 3D result instead of from a person. RMBG-1.4 (BRIA; the IS-Net architecture that rembg also uses; weights for non-commercial use) is trained for 1,500 steps on 300 frames of a second recording of the same pot (2 min, 5.9 GB on one GPU). The score is IoU on 120 frames of this recording that no splat trained on, against this recording’s own 3D masks.</p>
+  <p><b>Where the masks come from.</b> The first try projected the splats of step 5 into each frame. Those splats learned rembg’s masks, so they repeat its mistakes: rembg drops the dark handle in most frames, and fusing many views cannot fix a mistake that every view makes. The masks also picked up the white floaters of Test 4. The second try used the splats trained with the background (Test 1) and cut the object out in 3D: everything within 10 cm of the object’s axis, minus the table. The table sat 16–25 mm above the plane the LiDAR found, another sign the phone was too close. These masks keep the handle, but some haze and pieces of the table remain.</p>
+  <figure>
+    <img src="media/capture-moka-pot-test-masks.jpg?v=1" alt="Five held-out frames of the moka pot. Rows: the photo, the reference mask from the 3D cut-out, and the masks of three models with missed pixels in blue and extra pixels in red. All three models miss the black knob in most frames; the reference has small blobs near the base that every model misses." width="1100" height="1253" loading="lazy">
+    <figcaption>Five frames that no model trained on. Blue: in the reference but missed by the model. Red: found by the model but not in the reference.</figcaption>
+  </figure>
+  <div class="scroll"><table>
+    <thead><tr><th></th><th class="num">IoU, mean</th><th class="num">IoU, worst 10 % of frames</th></tr></thead>
+    <tbody>
+      <tr><td>rembg IS-Net (pipeline)</td><td class="num">0.792</td><td class="num">0.728</td></tr>
+      <tr><td>RMBG-1.4 as released</td><td class="num">0.803</td><td class="num">0.766</td></tr>
+      <tr><td>RMBG-1.4 fine-tuned on the other recording</td><td class="num">0.803</td><td class="num">0.763</td></tr>
+    </tbody>
+  </table></div>
+  <p class="verdict">No measurable gain. All three models agree with the reference to about 0.80 IoU, and the reference’s own errors (the blobs near the base, which every model “misses”) set that ceiling, so the test cannot separate them. The figure shows what to fix: every model loses the black knob in most frames, and fine-tuning on one other recording of the same object also taught one clear error (a hole in the frame with the hand). Next: a hand-drawn reference on 30 frames, training recordings of several objects, SAM 2 as the baseline, and a cleaner 3D cut (ablation A3).</p>
+</div>
+
+
+<h2>Fine-tuning studies</h2>
+<p>Three of the pipeline’s steps use a model that could learn from captures like this one. The first ran today (Test 5 above); the other two are designed and need data.</p>
 <div class="scroll"><table>
-  <thead><tr><th>Test</th><th>Result</th><th>Numbers</th></tr></thead>
+  <thead><tr><th>Study</th><th>What is trained</th><th>Training signal</th><th>Score</th><th>State</th></tr></thead>
   <tbody>
-    <tr><td>Settles on the floor</td><td>Pass</td><td>Drift 0.0002 mm, tilt 0.0001°</td></tr>
-    <tr><td>Lid joint</td><td>Pass</td><td>Target 90°, reached 90.5°, closed again to 0.0°; the body did not move</td></tr>
-    <tr><td>Mass in the solver</td><td>Pass</td><td>Typed 0.400 kg, measured by pushes 0.400 kg; turning inertia 1.01 × the expected value</td></tr>
-    <tr><td>Static check</td><td>Pass</td><td>2 bodies, no problems found</td></tr>
+    <tr><td><b>F1 Masks</b></td><td>RMBG-1.4 (IS-Net architecture)</td><td>Masks projected from another recording’s 3D result: free labels that agree across views</td><td>IoU against masks from the test recording’s 3D result; next, against hand-labelled frames</td><td>Done on one object: no measurable gain (0.803 against 0.803 IoU); the reference is the limit (Test 5)</td></tr>
+    <tr><td><b>F2 Shape and scale</b></td><td>VGGT-1B camera and depth heads (backbone frozen; VGGT’s own training code)</td><td>ARKit poses and LiDAR depth from phone captures: metric supervision the phone gives for free</td><td>Camera error against ARKit and depth error against LiDAR, on held-out recordings</td><td>Designed. Data: about 20–50 recordings, or MultiScan (phone LiDAR, ARKit poses, part labels)</td></tr>
+    <tr><td><b>F3 Joints</b></td><td>A joint predictor (axis, pivot, type) from points or images</td><td>PartNet-Mobility: 2,346 objects with joint labels</td><td>Axis angle error, pivot distance, type accuracy; against the Claude proposal and Articulate-Anything</td><td>Designed. Data access is by request (non-commercial terms)</td></tr>
   </tbody>
 </table></div>
-<p>The check shows that the asset is consistent: it stands, its joint works, and the solver uses the mass and inertia that were written. It does not show that the asset behaves like the real pot. That needs measurements of the real object.</p>
 
-<h2>Photos and splats on frames not used in training</h2>
-<figure>
-  <img src="media/capture-moka-pot-heldout.jpg?v=1" alt="Three views of a moka pot. Top row: frames of the recording with the background removed. Bottom row: the Gaussian splats rendered from the same three cameras. The renders match the shape and colours, with softer detail on the logo and on the handle." width="1080" height="960" loading="lazy">
-  <figcaption>Top: three held-out frames with the background removed. Bottom: the splats rendered from the same cameras, after the camera alignment.</figcaption>
-</figure>
+<h2>State of the art for each step</h2>
+<p>Where this pipeline stands against current methods, and which method each next experiment should start from.</p>
+<div class="scroll"><table>
+  <thead><tr><th>Step</th><th>Here</th><th>Strongest current methods</th><th>Start from</th></tr></thead>
+  <tbody>
+    <tr><td>Shape, cameras, scale</td><td>VGGT-1B + similarity fit to ARKit</td><td><a href="https://arxiv.org/abs/2509.13414" rel="noopener" target="_blank">MapAnything</a> (takes poses and depth as input, outputs metres), <a href="https://arxiv.org/abs/2511.10647" rel="noopener" target="_blank">Depth Anything 3</a>, <a href="https://arxiv.org/abs/2507.13347" rel="noopener" target="_blank">π³</a>, <a href="https://arxiv.org/abs/2412.14015" rel="noopener" target="_blank">Prompt Depth Anything</a> (iPhone LiDAR as a prompt)</td><td>MapAnything with the ARKit poses and LiDAR depth: it tests whether the similarity fit is needed at all</td></tr>
+    <tr><td>Masks</td><td>rembg IS-Net + 3D gate</td><td><a href="https://arxiv.org/abs/2408.00714" rel="noopener" target="_blank">SAM 2</a> (one click, then through the video), <a href="https://arxiv.org/abs/2511.16719" rel="noopener" target="_blank">SAM 3</a> (text prompts, also for parts), <a href="https://arxiv.org/abs/2401.03407" rel="noopener" target="_blank">BiRefNet</a></td><td>SAM 2, with masks made consistent across views (as in F1)</td></tr>
+    <tr><td>Surface and splats</td><td>Poisson mesh from points; gsplat</td><td><a href="https://arxiv.org/abs/2403.17888" rel="noopener" target="_blank">2DGS</a>, <a href="https://arxiv.org/abs/2406.06521" rel="noopener" target="_blank">PGSR</a>, <a href="https://arxiv.org/abs/2403.17822" rel="noopener" target="_blank">DN-Splatter</a> (phone LiDAR priors)</td><td>DN-Splatter: built for iPhone LiDAR, on the same gsplat code</td></tr>
+    <tr><td>Joints</td><td>Claude marks the hinge in 4 views</td><td><a href="https://arxiv.org/abs/2410.13882" rel="noopener" target="_blank">Articulate-Anything</a> (a VLM writes the joints; 75 % success on PartNet-Mobility), <a href="https://arxiv.org/abs/2406.08474" rel="noopener" target="_blank">Real2Code</a>, <a href="https://arxiv.org/abs/2502.19459" rel="noopener" target="_blank">ArtGS</a> (needs two joint states)</td><td>Articulate-Anything: the same setting, one static state and a vision-language model</td></tr>
+    <tr><td>Mass and inertia</td><td>Typed mass, thin-shell inertia</td><td><a href="https://arxiv.org/abs/2404.04242" rel="noopener" target="_blank">NeRF2Physics</a> (materials and mass from language and features), <a href="https://arxiv.org/abs/2503.00370" rel="noopener" target="_blank">Scalable Real2Sim</a> (mass from robot torques)</td><td>NeRF2Physics, scored against weighed objects</td></tr>
+    <tr><td>End to end</td><td>This pipeline</td><td><a href="https://arxiv.org/abs/2504.15278" rel="noopener" target="_blank">DRAWER</a> (casual video to an articulated scene in Isaac Sim and Unreal)</td><td>DRAWER’s metrics: held-out PSNR, joint precision and recall, axis error, simulated against real motion</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Proposed ablations for the next two weeks</h2>
+<p>Each one changes one step, on 10–15 new recordings of objects with moving parts (drawers, cabinet doors, lids), filmed from 30–60 cm, plus hand measurements (size with calipers, mass on a scale, hinge position and range).</p>
+<div class="scroll"><table>
+  <thead><tr><th>#</th><th>Change</th><th>Score</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td>A1</td><td>VGGT → MapAnything with ARKit poses and LiDAR depth as input; → Depth Anything 3</td><td>Camera error against ARKit (aligned with and without scale), size error against calipers</td><td>Test 2: VGGT’s cameras depend on what it sees; MapAnything uses the phone’s own poses and depth instead of fitting to them</td></tr>
+    <tr><td>A2</td><td>Frames given to VGGT: 8, 16, 24, 48</td><td>Camera error, points on the object, time and GPU memory</td><td>24 was chosen to fit the GPU, not measured</td></tr>
+    <tr><td>A3</td><td>Masks: rembg vs SAM 2 vs the F1 fine-tuned model</td><td>IoU on 30 hand-labelled frames; splat PSNR; camera error</td><td>Thin dark parts fade (step 2); F1 scores against 3D masks only</td></tr>
+    <tr><td>A4</td><td>Capture distance: 17 cm vs 30, 45, 60 cm</td><td>Share of depth in the LiDAR’s range, camera error, size error</td><td>This recording failed the distance check</td></tr>
+    <tr><td>A5</td><td>Mesh: Poisson from VGGT points vs 2DGS, PGSR, DN-Splatter</td><td>Chamfer distance and F-score at 5 mm against a reference scan; size against calipers; closed collision mesh or not</td><td>The mesh is the roughest output (step 4)</td></tr>
+    <tr><td>A6</td><td>Joints: Claude with 1, 2, 4, 8 views vs Articulate-Anything</td><td>Axis angle error, pivot distance, range error against measured hinges</td><td>The joint range is a guess today; the axis was never measured</td></tr>
+    <tr><td>A7</td><td>Mass: placeholder vs weighed vs NeRF2Physics estimate; thin shell vs solid inertia</td><td>Mass error; lid motion in Isaac Sim against a video of the real lid opening</td><td>The simulator check proves consistency, not realism</td></tr>
+    <tr><td>A8</td><td>Splats trained with the background, then the object cut out in 3D (masks lifted onto the Gaussians, as in <a href="https://arxiv.org/abs/2409.08270" rel="noopener" target="_blank">FlashSplat</a>) vs the object on white (now) vs a loss inside the mask only</td><td>Held-out PSNR inside the mask; floaters around the object; Gaussians left on the table</td><td>Test 1: the background is worth 2.6 dB on the object; Test 4: white targets leave white floaters</td></tr>
+  </tbody>
+</table></div>
+<p>Numbers to report with every result, so they compare with published work: camera error (ATE, aligned with and without scale), held-out PSNR, SSIM and LPIPS inside the object mask, Chamfer distance and F-score against a reference, mask IoU, joint axis angle and pivot error, and mass error.</p>
 
 <h2>What is not right yet</h2>
 <ul>
-  <li><b>The mass is a placeholder.</b> The asset uses 400 g; the pot has not been weighed yet. The inertia assumes a thin shell of even thickness, which is a guess for a pot with a heavy base.</li>
-  <li><b>The joint range is a typical value.</b> The recording shows the lid closed only, so 100° comes from what this kind of pot usually allows, not from a measurement.</li>
-  <li><b>The phone was too close.</b> The camera was about 17 cm from the pot. The LiDAR is unreliable under about 25 cm, so the capture check warned, and the LiDAR surface that gives the table plane is thin. The scale does not depend on it: it comes from the ARKit cameras. The next recordings will be made from 30 to 60 cm.</li>
-  <li><b>Thin parts are rough.</b> The mesh is not closed, and the handle and the knob have streaks and holes. The splats look better than the mesh, but they blur the printed logo.</li>
+  <li><b>One object, one recording.</b> Every number here comes from one moka pot. The tests show what to look at; they are not general results.</li>
+  <li><b>The mass is a placeholder.</b> 400 g, not weighed. The inertia assumes a thin shell of even thickness, which is a guess for a pot with a heavy base.</li>
+  <li><b>The joint range is a typical value.</b> The recording shows the lid closed only.</li>
+  <li><b>The phone was too close</b> (about 17 cm) for the LiDAR to help much.</li>
+  <li><b>Thin parts are rough.</b> The mesh is not closed, and the handle and knob have holes and streaks. The splats look better but blur the printed logo.</li>
 </ul>
-
-<h2>Next</h2>
-<p>Weigh the pot and measure the hinge, then record it again from a better distance. After that, the same pipeline goes to larger objects with more joints, such as cabinets and doors, which a robot in simulation has to open.</p>
     </div>
   </div>
 </section>

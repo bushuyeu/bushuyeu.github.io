@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>/* Theme: apply a stored Light/Dark pick before the first paint (theme.js) */(function(){var r=document.documentElement;try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){r.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t}}catch(e){}r.classList.add("theme-js")})()</script>
+<title>A moka pot in VR — Pavel Bushuyeu</title>
+<meta name="description" content="The moka pot from the capture study at real size in a WebXR headset: Gaussian splats and the mesh on a virtual table; pick them up and open the lid on its hinge.">
+<link rel="canonical" href="https://bushuyeu.com/digital-twin-capture-vr">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A moka pot in VR — Pavel Bushuyeu">
+<meta property="og:description" content="The moka pot from the capture study at real size in a WebXR headset: Gaussian splats and the mesh on a virtual table; pick them up and open the lid on its hinge.">
+<meta property="og:url" content="https://bushuyeu.com/digital-twin-capture-vr">
+<meta property="og:image" content="https://bushuyeu.com/media/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pavel Bushuyeu, AI researcher, University of Hawaiʻi at Mānoa">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bushuyeu.com/media/og-card.jpg">
+<link rel="icon" href="favicon-32.png?v=3" type="image/png" sizes="32x32">
+<link rel="icon" href="icon-512.png?v=3" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="alternate" type="application/rss+xml" title="Pavel Bushuyeu — News" href="https://bushuyeu.com/feed.xml">
+<link rel="stylesheet" href="style.css?v=34">
+<style>
+  .vr-box { position: relative; aspect-ratio: 16 / 10; background: #e9eaee; border-radius: 10px; overflow: hidden; }
+  #vr-root { position: absolute; inset: 0; }
+  #vr-root canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  .vr-panel { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 0.8em; font-size: 0.9rem; }
+  .vr-panel input[type="range"] { flex: 1 1 9rem; accent-color: var(--link); }
+  .vr-panel [hidden] { display: none; }
+  #vr-button-slot button { position: static !important; transform: none !important; }
+  @media (max-width: 720px) { .vr-box { aspect-ratio: 3 / 4; } }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
+    "@sparkjsdev/spark": "https://cdn.jsdelivr.net/npm/@sparkjsdev/spark@2.4.0/dist/spark.module.js"
+  }
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebPage", "author": {"@type": "Person", "@id": "https://bushuyeu.com/#person", "name": "Pavel Bushuyeu", "url": "https://bushuyeu.com/"}}
+</script>
+<script src="faro.js" async></script>
+<script src="theme.js?v=2" defer></script>
+<script>window.CAPTURES = [{"name": "moka-pot", "label": "moka pot", "base": "/media/capture-moka-pot", "splat": true, "version": 1}];</script>
+<script type="module" src="media/digital-twin-capture-vr.js?v=1"></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="topbar">
+      <nav class="eyebrow eyebrow-nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/research">Research</a>
+        <a href="/teaching">Teaching</a>
+        <a href="/product-management">Product management</a>
+        <a href="/services">Services</a>
+      </nav>
+      <button type="button" class="theme-switch" role="switch" aria-checked="false" aria-label="Dark mode" title="Dark mode">
+        <svg class="theme-switch__moon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M13.6 9.9A5.7 5.7 0 0 1 6.1 2.4a5.8 5.8 0 1 0 7.5 7.5z"/></svg>
+        <svg class="theme-switch__sun" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1.3v1.5M8 13.2v1.5M1.3 8h1.5M13.2 8h1.5M3.3 3.3l1 1M11.7 11.7l1 1M3.3 12.7l1-1M11.7 4.3l1-1"/></svg>
+      </button>
+    </div>
+    <h1>A moka pot in VR</h1>
+    <p class="sub">The object from <a href="/digital-twin-capture">the capture study</a> at real size, in a WebXR headset (Pico, Meta Quest, Apple Vision Pro): the Gaussian splats on the left, the mesh with its lid joint on the right. Open this page in the headset’s browser and press Enter VR.</p>
+    <div class="meta">
+      <span>December 2026</span>
+      <span>WebXR, three.js, Spark</span>
+      <span>Related: <a href="/digital-twin-capture">the study</a></span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="prose">
+<div class="vr-box"><div id="vr-root"></div></div>
+<div class="vr-panel">
+  <span id="vr-status" role="status">Loading…</span>
+  <span id="vr-lid-row" hidden><label for="vr-lid">Lid</label> <input id="vr-lid" type="range" min="0" max="100" value="0"> <output id="vr-lid-out">0°</output></span>
+  <button id="vr-reset" type="button">Reset</button>
+  <span id="vr-button-slot"></span>
+  <select id="vr-pick" hidden></select>
+</div>
+<h2>In the headset</h2>
+<ul>
+  <li><b>Trigger on the lid:</b> pull to open it about its hinge, within the joint range (0–100°).</li>
+  <li><b>Grip, or trigger on an object:</b> pick it up; let go to leave it there.</li>
+  <li><b>B or Y:</b> put everything back on the table.</li>
+</ul>
+<p>On a computer: drag to look around, and use the slider for the lid. Captures on a local machine can be shown the same way, over USB to the headset; the code is part of the capture app.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="backlink"><a href="/digital-twin-capture">← The capture study</a></p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-cols">
+      <img class="footer-portrait" src="media/portrait.jpg" alt="Portrait of Pavel Bushuyeu" width="640" height="640" loading="lazy">
+      <nav aria-label="Site">
+        <h2 class="footer-h">Site</h2>
+        <ul>
+          <li><a href="/research">Research</a></li>
+          <li><a href="/teaching">Teaching</a></li>
+          <li><a href="/product-management">Product management</a></li>
+          <li><a href="/services">Services</a></li>
+          <li><a href="/projects">Projects</a></li>
+          <li><a href="/paper-review">Paper review</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Profiles">
+        <h2 class="footer-h">Elsewhere</h2>
+        <ul>
+          <li><a rel="noopener" target="_blank" href="https://linkedin.com/in/bushuyeu/">LinkedIn</a></li>
+          <li><a rel="noopener" target="_blank" href="https://github.com/bushuyeu">GitHub</a></li>
+          <li><a rel="noopener" target="_blank" href="https://huggingface.co/bushuyeu">Hugging Face</a></li>
+          <li><a rel="noopener" target="_blank" href="https://scholar.google.com/citations?user=ub3osgUAAAAJ">Google Scholar</a></li>
+          <li><a rel="noopener" target="_blank" href="https://orcid.org/0009-0009-7183-6714">ORCID</a></li>
+          <li><a rel="noopener" target="_blank" href="https://openreview.net/profile?id=~Pavel_Bushuyeu1">OpenReview</a></li>
+          <li><a rel="noopener" target="_blank" href="https://www.semanticscholar.org/author/2405429742">Semantic Scholar</a></li>
+          <li><a rel="noopener" target="_blank" href="https://www.researchgate.net/profile/Pavel-Bushuyeu">ResearchGate</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-h">Contact</h2>
+        <ul>
+          <li><a href="mailto:pavelbushuyeu@gmail.com">pavelbushuyeu@gmail.com</a></li>
+          <li><a rel="noopener" target="_blank" href="https://calendar.app.google/aTs1mDgEEfqNLnNf6">Schedule a call</a></li>
+          <li><a href="https://follow.it/pavel-bushuyeu-news" rel="noopener" target="_blank">Subscribe to updates</a></li>
+          <li><a href="/feed.xml">RSS feed</a></li>
+          <li><a href="Pavel-Bushuyeu-CV.pdf" download>Download Resume</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-base">© 2026 Pavel Bushuyeu</p>
+  </div>
+</footer>
+
+</body>
+</html>

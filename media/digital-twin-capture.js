@@ -146,6 +146,23 @@ async function meshViewer(box) {
   box.classList.add("viewer--ready");
 }
 
+async function pointsViewer(box) {
+  const { scene } = makeView(box);
+  const buf = await (await fetch(`${BASE}-points.bin${V}`)).arrayBuffer();
+  const f32 = new Float32Array(buf), u8 = new Uint8Array(buf);
+  const n = buf.byteLength / 16;                   // per point: x, y, z (float32), r, g, b, pad (uint8)
+  const pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    pos[3 * i] = f32[4 * i]; pos[3 * i + 1] = f32[4 * i + 1]; pos[3 * i + 2] = f32[4 * i + 2];
+    for (let k = 0; k < 3; k++) col[3 * i + k] = srgbToLinear(u8[16 * i + 12 + k] / 255);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  g.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  scene.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 0.0016, vertexColors: true })));
+  box.classList.add("viewer--ready");
+}
+
 function start(id, fn) {
   const box = document.getElementById(id);
   if (!box) return;
@@ -154,5 +171,6 @@ function start(id, fn) {
   onFirstView(box, () => fn(box).catch((e) => { console.error(e); failed(box, "The 3D view could not load."); }));
 }
 
+start("points-view", pointsViewer);
 start("splat-view", splatViewer);
 start("mesh-view", meshViewer);
