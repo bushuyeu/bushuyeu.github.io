@@ -1,0 +1,158 @@
+// Viewers for /digital-twin-capture: Gaussian splats (Spark) and the mesh with its lid on the real hinge (three.js).
+// The files are in the object frame of the capture: metres, Z up, origin on the table.
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { SparkRenderer, SplatMesh, SplatFileType } from "@sparkjsdev/spark";
+
+const V = "?v=1";
+const BASE = "/media/capture-moka-pot";
+
+function failed(box, msg) {
+  box.classList.add("viewer--failed");
+  const p = box.querySelector(".viewer__status");
+  if (p) p.textContent = msg;
+}
+
+function srgbToLinear(c) {
+  return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+}
+
+function background(box) {
+  return new THREE.Color(getComputedStyle(box).backgroundColor);
+}
+
+// One viewer: renderer, camera (Z up), orbit controls, theme-aware background, renders only while on screen.
+function makeView(box) {
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.domElement.setAttribute("aria-hidden", "true");
+  box.prepend(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.background = background(box);
+  const camera = new THREE.PerspectiveCamera(32, 4 / 3, 0.005, 10);
+  camera.up.set(0, 0, 1);
+  camera.position.set(0.20, -0.23, 0.15);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.target.set(0, 0, 0.062);
+  controls.enableDamping = true;
+  controls.autoRotate = true;
+  controls.autoRotateSpeed = 1.2;
+  controls.minDistance = 0.12;
+  controls.maxDistance = 1.2;
+  controls.enableZoom = false;                     // the page scrolls under the wheel until the viewer is clicked
+  controls.addEventListener("start", () => { controls.autoRotate = false; controls.enableZoom = true; });
+  controls.update();
+
+  const resize = () => {
+    const w = box.clientWidth, h = box.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  };
+  new ResizeObserver(resize).observe(box);
+  resize();
+
+  const repaint = () => { scene.background = background(box); };
+  new MutationObserver(repaint).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", repaint);
+
+  const loop = () => { controls.update(); renderer.render(scene, camera); };
+  new IntersectionObserver(([e]) => renderer.setAnimationLoop(e.isIntersecting ? loop : null)).observe(box);
+  return { renderer, scene, camera, controls };
+}
+
+function onFirstView(box, start) {
+  const io = new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { io.disconnect(); start(); }
+  }, { rootMargin: "300px" });
+  io.observe(box);
+}
+
+async function splatViewer(box) {
+  const { renderer, scene } = makeView(box);
+  scene.add(new SparkRenderer({ renderer }));
+  const splat = new SplatMesh({ url: `${BASE}.splat${V}`, fileType: SplatFileType.SPLAT });
+  scene.add(splat);
+  await splat.initialized;
+  box.classList.add("viewer--ready");
+}
+
+async function meshViewer(box) {
+  const { scene } = makeView(box);
+  const info = await (await fetch(`${BASE}.json${V}`)).json();
+  const gltf = await new GLTFLoader().loadAsync(`${BASE}.glb${V}`);
+  const sky = new THREE.HemisphereLight(0xffffff, 0x8a8a8a, 2.2);
+  sky.position.set(0, 0, 1);                       // Z is up in this frame
+  scene.add(sky);
+  const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+  sun.position.set(0.4, -0.6, 1.0);
+  scene.add(sun);
+
+  const lidName = info.hinge.part;
+  let lid = null;
+  gltf.scene.traverse((o) => {
+    if (!o.isMesh) return;
+    const g = o.geometry;
+    g.computeVertexNormals();
+    const c = g.getAttribute("color");               // the GLB stores sRGB colours; glTF reads them as linear
+    if (c) {
+      const lin = new Float32Array(c.count * 3);
+      for (let i = 0; i < c.count; i++) {
+        lin[3 * i] = srgbToLinear(c.getX(i));
+        lin[3 * i + 1] = srgbToLinear(c.getY(i));
+        lin[3 * i + 2] = srgbToLinear(c.getZ(i));
+      }
+      g.setAttribute("color", new THREE.BufferAttribute(lin, 3));
+    }
+    o.material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, metalness: 0.1,
+                                                  side: THREE.DoubleSide });
+    if (o.name === lidName) lid = o;
+  });
+  scene.add(gltf.scene);
+
+  // The lid turns about the hinge line: a pivot group at the hinge point, rotated about the hinge axis.
+  const pivot = new THREE.Group();
+  pivot.position.fromArray(info.hinge.pivot);
+  gltf.scene.add(pivot);
+  if (lid) {
+    lid.position.sub(pivot.position);
+    pivot.add(lid);
+  }
+  const axis = new THREE.Vector3().fromArray(info.hinge.axis).normalize();
+  const p = new THREE.Vector3().fromArray(info.hinge.pivot);
+  const pin = new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints([p.clone().addScaledVector(axis, -0.04), p.clone().addScaledVector(axis, 0.04)]),
+    new THREE.LineBasicMaterial({ color: 0xd70015, depthTest: false }));
+  pin.renderOrder = 2;
+  scene.add(pin);
+
+  const slider = document.getElementById("lid-angle");
+  const out = document.getElementById("lid-angle-out");
+  const tint = document.getElementById("lid-tint");
+  const [lo, hi] = info.hinge.range_deg;
+  slider.min = lo; slider.max = hi; slider.disabled = false; tint.disabled = false;
+  const set = () => {
+    const deg = Number(slider.value);
+    pivot.quaternion.setFromAxisAngle(axis, THREE.MathUtils.degToRad(deg));
+    out.textContent = `${deg}°`;
+  };
+  slider.addEventListener("input", set);
+  tint.addEventListener("change", () => {
+    if (lid) lid.material.emissive.set(tint.checked ? 0x9a4a00 : 0x000000);
+  });
+  set();
+  box.classList.add("viewer--ready");
+}
+
+function start(id, fn) {
+  const box = document.getElementById(id);
+  if (!box) return;
+  const gl = document.createElement("canvas").getContext("webgl2");
+  if (!gl) { failed(box, "This browser has no WebGL 2, so the 3D view cannot run here."); return; }
+  onFirstView(box, () => fn(box).catch((e) => { console.error(e); failed(box, "The 3D view could not load."); }));
+}
+
+start("splat-view", splatViewer);
+start("mesh-view", meshViewer);

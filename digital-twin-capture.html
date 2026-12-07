@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>/* Theme: apply a stored Light/Dark pick before the first paint (theme.js) */(function(){var r=document.documentElement;try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){r.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t}}catch(e){}r.classList.add("theme-js")})()</script>
+<title>A moka pot from a phone recording — Pavel Bushuyeu</title>
+<meta name="description" content="A 20-second iPhone recording becomes a 3D object in metres, Gaussian splats and a physics asset whose lid turns on its hinge in Isaac Sim. A capture pipeline for digital twins in robot simulation, shown on one object.">
+<link rel="canonical" href="https://bushuyeu.com/digital-twin-capture">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A moka pot from a phone recording — Pavel Bushuyeu">
+<meta property="og:description" content="A 20-second iPhone recording becomes a 3D object in metres, Gaussian splats and a physics asset whose lid turns on its hinge in Isaac Sim. A capture pipeline for digital twins in robot simulation, shown on one object.">
+<meta property="og:url" content="https://bushuyeu.com/digital-twin-capture">
+<meta property="og:image" content="https://bushuyeu.com/media/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pavel Bushuyeu, AI researcher, University of Hawaiʻi at Mānoa">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bushuyeu.com/media/og-card.jpg">
+<link rel="icon" href="favicon-32.png?v=3" type="image/png" sizes="32x32">
+<link rel="icon" href="icon-512.png?v=3" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="alternate" type="application/rss+xml" title="Pavel Bushuyeu — News" href="https://bushuyeu.com/feed.xml">
+<link rel="stylesheet" href="style.css?v=34">
+<style>
+  /* The 3D viewers. The box stays light in both themes: the splats were trained against white, like a photo. */
+  .viewers { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 24px; }
+  .viewer { position: relative; aspect-ratio: 4 / 3; background: #f5f5f7; border-radius: 10px; overflow: hidden; }
+  .viewer canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  .viewer canvas:active { cursor: grabbing; }
+  .viewer__status { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 1em;
+                    font-size: 0.84rem; color: #6e6e73; text-align: center; pointer-events: none; }
+  .viewer--ready .viewer__status { display: none; }
+  .viewer--failed canvas { display: none; }
+  .lid-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 0.6em;
+                  font-size: 0.84rem; color: var(--ink-2); }
+  .lid-controls input[type="range"] { flex: 1 1 9rem; accent-color: var(--link); }
+  .lid-controls output { font-variant-numeric: tabular-nums; min-width: 3ch; }
+  .prose .steps li + li { margin-top: 0.6em; }
+  .prose .steps .t { color: var(--ink-3); font-size: 0.9em; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
+    "@sparkjsdev/spark": "https://cdn.jsdelivr.net/npm/@sparkjsdev/spark@2.4.0/dist/spark.module.js"
+  }
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebPage", "author": {"@type": "Person", "@id": "https://bushuyeu.com/#person", "name": "Pavel Bushuyeu", "url": "https://bushuyeu.com/"}}
+</script>
+<script type="module" src="media/digital-twin-capture.js?v=1"></script>
+<script src="faro.js" async></script>
+<script src="theme.js?v=2" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="topbar">
+      <nav class="eyebrow eyebrow-nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/research">Research</a>
+        <a href="/teaching">Teaching</a>
+        <a href="/product-management">Product management</a>
+        <a href="/services">Services</a>
+      </nav>
+      <button type="button" class="theme-switch" role="switch" aria-checked="false" aria-label="Dark mode" title="Dark mode">
+        <svg class="theme-switch__moon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M13.6 9.9A5.7 5.7 0 0 1 6.1 2.4a5.8 5.8 0 1 0 7.5 7.5z"/></svg>
+        <svg class="theme-switch__sun" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1.3v1.5M8 13.2v1.5M1.3 8h1.5M13.2 8h1.5M3.3 3.3l1 1M11.7 11.7l1 1M3.3 12.7l1-1M11.7 4.3l1-1"/></svg>
+      </button>
+    </div>
+    <h1>A moka pot from a phone recording</h1>
+    <p class="sub">A 20-second iPhone recording becomes a 3D object in metres, Gaussian splats you can turn around, and a physics asset whose lid opens on its hinge in a simulator. This is a capture pipeline for digital twins in robot simulation, shown on one object.</p>
+    <div class="meta">
+      <span>December 2026</span>
+      <span>iPhone LiDAR, VGGT, gsplat, Claude, Isaac Sim</span>
+      <span>Related: <a href="/projects">Projects</a></span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="prose">
+<h2>The object</h2>
+<p>Both views are made from the same recording. Drag to turn the object. Click a view once to zoom with the scroll wheel; on a phone, pinch.</p>
+<div class="viewers">
+  <figure>
+    <div class="viewer" id="splat-view">
+      <p class="viewer__status" role="status">Loading the splats (2.1 MB)…<noscript> The 3D view needs JavaScript.</noscript></p>
+    </div>
+    <figcaption>Gaussian splats: 66,939 Gaussians in the web copy. The web copy keeps one colour per Gaussian, so the shine that changes with the view angle is lost.</figcaption>
+  </figure>
+  <figure>
+    <div class="viewer" id="mesh-view">
+      <p class="viewer__status" role="status">Loading the mesh (0.8 MB)…<noscript> The 3D view needs JavaScript.</noscript></p>
+    </div>
+    <div class="lid-controls">
+      <label for="lid-angle">Lid angle</label>
+      <input type="range" id="lid-angle" min="0" max="100" step="1" value="0" disabled>
+      <output id="lid-angle-out" for="lid-angle">0°</output>
+      <label><input type="checkbox" id="lid-tint" disabled> Show the lid</label>
+    </div>
+    <figcaption>Mesh from VGGT points, 40,000 triangles, with the colours of the photos. The lid turns on the hinge (red line) that the pipeline found, within the joint range of the physics asset.</figcaption>
+  </figure>
+</div>
+
+<h2>Results</h2>
+<div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th>Value</th><th>Note</th></tr></thead>
+  <tbody>
+    <tr><td>Recording</td><td>20.5 s, 1,231 frames, 359° around the object</td><td>iPhone 14 Pro, Stray Scanner app</td></tr>
+    <tr><td>Size</td><td>117 mm high, 170 × 96 mm footprint</td><td>Handle and spout included</td></tr>
+    <tr><td>Scale check</td><td>6.7 mm RMS (11.6 mm max)</td><td>VGGT cameras against the phone’s ARKit cameras, 24 frames</td></tr>
+    <tr><td>Splats</td><td>20.0 dB PSNR on 52 held-out frames</td><td>16.2 dB before each held-out camera is aligned; 73,671 Gaussians, 7 min</td></tr>
+    <tr><td>Joint</td><td>Lid, revolute, 0° to 100°</td><td>Proposed by Claude from four views; the range is not measured</td></tr>
+    <tr><td>Simulator check</td><td>Pass</td><td>Isaac Sim 5.1, 9 s; details below</td></tr>
+  </tbody>
+</table></div>
+
+<h2>What the recording gives</h2>
+<p>The Stray Scanner app on an iPhone with LiDAR saves four things per recording: the video (1920 × 1440, 60 frames per second), a LiDAR depth map for each frame (256 × 192, with a confidence map), the camera pose that ARKit tracks for each frame, and the IMU readings. The pose and the depth are in metres. That is what makes the result metric: the image models below find the shape, and the phone’s own tracking sets its scale.</p>
+
+<h2>The steps</h2>
+<ol class="steps">
+  <li><b>LiDAR pass.</b> Fuse the depth maps into one surface (TSDF fusion), find the table plane, and set the object’s frame: metres, Z up, origin on the table under the object. A capture check grades the recording: how far around the object it went, the camera distance, the share of good depth, and blur. <span class="t">About 20 s on the CPU.</span></li>
+  <li><b>VGGT pass.</b> Pick 24 sharp frames from all around the object and give them to VGGT-1B, which returns a depth map and a camera for each frame. A similarity fit of the VGGT cameras onto the ARKit cameras puts the points in metres. Background removal (IS-Net) cuts the object out of each frame, and a Poisson surface turns the points into a mesh. <span class="t">35 s on one GPU, 5.2 GB.</span></li>
+  <li><b>Gaussian splats.</b> Train gsplat for 30,000 steps on 359 frames at 1440 × 1080, with the object masks, spherical harmonics of degree 3, and a small pose correction for each frame. 52 frames are held out for the score. <span class="t">7 min.</span></li>
+  <li><b>Joint.</b> Claude (the Fable model, run through Claude Code) gets four views of the object and marks the two ends of the hinge pin and the seam around the lid, in pixels. The pipeline lifts the marks to 3D with the VGGT depth, fits the hinge line, and takes the lid as the part above the seam. The app shows the joint, which a person confirms or corrects before the next step. <span class="t">About 5 min.</span></li>
+  <li><b>Physics asset.</b> Write a USD file with two rigid bodies (body and lid), collision meshes, the mass that the user types in, the inertia of a thin shell of that mass, and a revolute joint with its range.</li>
+  <li><b>Simulator check.</b> Load the asset in Isaac Sim 5.1, let it settle on a floor, drive the joint open and closed, and push the object to read back its mass. <span class="t">9 s, plus Isaac Sim start-up.</span></li>
+</ol>
+
+<h2>The simulator check</h2>
+<div class="scroll"><table>
+  <thead><tr><th>Test</th><th>Result</th><th>Numbers</th></tr></thead>
+  <tbody>
+    <tr><td>Settles on the floor</td><td>Pass</td><td>Drift 0.0002 mm, tilt 0.0001°</td></tr>
+    <tr><td>Lid joint</td><td>Pass</td><td>Target 90°, reached 90.5°, closed again to 0.0°; the body did not move</td></tr>
+    <tr><td>Mass in the solver</td><td>Pass</td><td>Typed 0.400 kg, measured by pushes 0.400 kg; turning inertia 1.01 × the expected value</td></tr>
+    <tr><td>Static check</td><td>Pass</td><td>2 bodies, no problems found</td></tr>
+  </tbody>
+</table></div>
+<p>The check shows that the asset is consistent: it stands, its joint works, and the solver uses the mass and inertia that were written. It does not show that the asset behaves like the real pot. That needs measurements of the real object.</p>
+
+<h2>Photos and splats on frames not used in training</h2>
+<figure>
+  <img src="media/capture-moka-pot-heldout.jpg?v=1" alt="Three views of a moka pot. Top row: frames of the recording with the background removed. Bottom row: the Gaussian splats rendered from the same three cameras. The renders match the shape and colours, with softer detail on the logo and on the handle." width="1080" height="960" loading="lazy">
+  <figcaption>Top: three held-out frames with the background removed. Bottom: the splats rendered from the same cameras, after the camera alignment.</figcaption>
+</figure>
+
+<h2>What is not right yet</h2>
+<ul>
+  <li><b>The mass is a placeholder.</b> The asset uses 400 g; the pot has not been weighed yet. The inertia assumes a thin shell of even thickness, which is a guess for a pot with a heavy base.</li>
+  <li><b>The joint range is a typical value.</b> The recording shows the lid closed only, so 100° comes from what this kind of pot usually allows, not from a measurement.</li>
+  <li><b>The phone was too close.</b> The camera was about 17 cm from the pot. The LiDAR is unreliable under about 25 cm, so the capture check warned, and the LiDAR surface that gives the table plane is thin. The scale does not depend on it: it comes from the ARKit cameras. The next recordings will be made from 30 to 60 cm.</li>
+  <li><b>Thin parts are rough.</b> The mesh is not closed, and the handle and the knob have streaks and holes. The splats look better than the mesh, but they blur the printed logo.</li>
+</ul>
+
+<h2>Next</h2>
+<p>Weigh the pot and measure the hinge, then record it again from a better distance. After that, the same pipeline goes to larger objects with more joints, such as cabinets and doors, which a robot in simulation has to open.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="backlink"><a href="/projects">← All projects</a></p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-cols">
+      <img class="footer-portrait" src="media/portrait.jpg" alt="Portrait of Pavel Bushuyeu" width="640" height="640" loading="lazy">
+      <nav aria-label="Site">
+        <h2 class="footer-h">Site</h2>
+        <ul>
+          <li><a href="/research">Research</a></li>
+          <li><a href="/teaching">Teaching</a></li>
+          <li><a href="/product-management">Product management</a></li>
+          <li><a href="/services">Services</a></li>
+          <li><a href="/projects">Projects</a></li>
+          <li><a href="/paper-review">Paper review</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Profiles">
+        <h2 class="footer-h">Elsewhere</h2>
+        <ul>
+          <li><a rel="noopener" target="_blank" href="https://linkedin.com/in/bushuyeu/">LinkedIn</a></li>
+          <li><a rel="noopener" target="_blank" href="https://github.com/bushuyeu">GitHub</a></li>
+          <li><a rel="noopener" target="_blank" href="https://huggingface.co/bushuyeu">Hugging Face</a></li>
+          <li><a rel="noopener" target="_blank" href="https://scholar.google.com/citations?user=ub3osgUAAAAJ">Google Scholar</a></li>
+          <li><a rel="noopener" target="_blank" href="https://orcid.org/0009-0009-7183-6714">ORCID</a></li>
+          <li><a rel="noopener" target="_blank" href="https://openreview.net/profile?id=~Pavel_Bushuyeu1">OpenReview</a></li>
+          <li><a rel="noopener" target="_blank" href="https://www.semanticscholar.org/author/2405429742">Semantic Scholar</a></li>
+          <li><a rel="noopener" target="_blank" href="https://www.researchgate.net/profile/Pavel-Bushuyeu">ResearchGate</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-h">Contact</h2>
+        <ul>
+          <li><a href="mailto:pavelbushuyeu@gmail.com">pavelbushuyeu@gmail.com</a></li>
+          <li><a rel="noopener" target="_blank" href="https://calendar.app.google/aTs1mDgEEfqNLnNf6">Schedule a call</a></li>
+          <li><a href="https://follow.it/pavel-bushuyeu-news" rel="noopener" target="_blank">Subscribe to updates</a></li>
+          <li><a href="/feed.xml">RSS feed</a></li>
+          <li><a href="Pavel-Bushuyeu-CV.pdf" download>Download Resume</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-base">© 2026 Pavel Bushuyeu</p>
+  </div>
+</footer>
+
+</body>
+</html>
