@@ -297,6 +297,17 @@
   <button type="button" class="lb__btn lb__close" id="lb-close" aria-label="Close">&#10005;</button>
 </div>
 <script>
+/* Retry a tile image that fails to load (for example a passing 503 from the GitHub Pages CDN): browsers do not
+   retry a failed <img>, so the tile would show only its alt text until a reload. Two tries, after 1.5 s and 3 s. */
+Array.prototype.forEach.call(document.querySelectorAll(".slice img"), function (im) {
+  var tries = 0;
+  im.addEventListener("error", function () {
+    if (tries >= 2) return;
+    tries++;
+    var src = im.getAttribute("src").split("?")[0] + "?retry=" + tries;
+    setTimeout(function () { im.src = src; }, 1500 * tries);
+  });
+});
 /* Full-screen viewer: arrows, arrow keys, swipe, Esc; #n opens photo n. Without JS the links open the image file. */
 (function () {
   var links = Array.prototype.slice.call(document.querySelectorAll(".slice a"));
