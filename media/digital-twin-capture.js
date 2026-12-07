@@ -32,9 +32,9 @@ function makeView(box) {
   scene.background = background(box);
   const camera = new THREE.PerspectiveCamera(32, 4 / 3, 0.005, 10);
   camera.up.set(0, 0, 1);
-  camera.position.set(0.20, -0.23, 0.15);
+  camera.position.set(0.24, -0.27, 0.19);
   const controls = new OrbitControls(camera, renderer.domElement);
-  controls.target.set(0, 0, 0.062);
+  controls.target.set(0, 0, 0.075);
   controls.enableDamping = true;
   controls.autoRotate = true;
   controls.autoRotateSpeed = 1.2;
