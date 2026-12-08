@@ -26,13 +26,14 @@ PAD_TOP, PAD_BOT, ROW_GAP = 10, 10, 34
 
 # id: (step number or None, title, detail text, link, kind)
 NODES = {
-    "rec":    (1, "Recording", "An iPhone video with LiDAR depth and ARKit camera poses, graded by 9 capture checks", "#step-1", "step"),
-    "lidar":  (None, "LiDAR fusion", "The table plane and the object’s frame, in meters", "#step-2", "sub"),
-    "vggt":   (None, "VGGT-1B", "Depth and cameras for 24 frames, fitted to the ARKit cameras; rembg keeps the object’s pixels", "#step-2", "sub"),
-    "points": (2, "Shape and scale", "The object’s points in meters: height and footprint", "#step-2", "step"),
-    "splats": (3, "Gaussian splats", "gsplat on the whole frames and ARKit cameras; the object is cut out with masks afterwards", "#step-3", "step"),
-    "mesh":   (4, "Mesh and lid joint", "A visual hull from the masks, colored from the photos; Claude marks the hinge and the lid on 4 views", "#step-4", "step"),
-    "asset":  (5, "Physics check", "Mesh, joint and mass as a USD asset; Isaac Sim tests it", "#step-5", "step"),
+    "rec":    (1, "Recording", "An iPhone video with LiDAR depth and ARKit camera poses", "#step-1", "step"),
+    "check":  (2, "Recording check", "9 rules on the camera path, the depth and the sharpness; they warn with advice", "#step-2", "step"),
+    "lidar":  (None, "LiDAR fusion", "The table plane and the object’s frame, in meters", "#step-3", "sub"),
+    "vggt":   (None, "VGGT-1B", "Depth and cameras for 24 frames, fitted to the ARKit cameras; rembg keeps the object’s pixels", "#step-3", "sub"),
+    "points": (3, "Shape and scale", "The object’s points in meters: height and footprint", "#step-3", "step"),
+    "splats": (4, "Gaussian splats", "gsplat on the whole frames and ARKit cameras; the object is cut out with masks afterwards", "#step-4", "step"),
+    "mesh":   (5, "Mesh and lid joint", "A visual hull from the masks, colored from the photos; Claude marks the hinge and the lid on 4 views", "#step-5", "step"),
+    "asset":  (6, "Physics check", "Mesh, joint and mass as a USD asset; Isaac Sim tests it", "#step-6", "step"),
 }
 OUT_LINKS = [("3D views below", "#pipeline"), ("VR headset", "/digital-twin-capture-vr")]
 LANE_LABEL = "whole frames and ARKit cameras"
@@ -40,11 +41,12 @@ LANE_LABEL = "whole frames and ARKit cameras"
 # rows top to bottom; columns 0 (left), 1 (middle), 2 (right)
 GRID = [  # (node, row, column, wide): steps 1-5 in the middle column
     ("rec", 1, 1, True),
-    ("lidar", 2, 0, False), ("vggt", 2, 2, False),
-    ("points", 3, 1, False),
-    ("splats", 4, 1, False),
-    ("mesh", 5, 1, False),
-    ("asset", 6, 1, False),
+    ("check", 2, 1, False),
+    ("lidar", 3, 0, False), ("vggt", 3, 2, False),
+    ("points", 4, 1, False),
+    ("splats", 5, 1, False),
+    ("mesh", 6, 1, False),
+    ("asset", 7, 1, False),
 ]
 
 MODES = {
@@ -161,8 +163,9 @@ def build(name):
                 f"L{lx:.1f},{yy - r:.1f} Q{lx:.1f},{yy:.1f} {lx + r:.1f},{yy:.1f} L{b['x'] - 1.5:.1f},{yy:.1f}")
 
     edges = [
-        down(bot(B["rec"], -B["rec"]["w"] * 0.3), top(B["lidar"])),    # LiDAR depth and poses
-        down(bot(B["rec"], B["rec"]["w"] * 0.3), top(B["vggt"])),       # frames and ARKit poses (for the fit)
+        down(bot(B["rec"]), top(B["check"])),                           # the recording is checked first
+        down(bot(B["check"], -side), top(B["lidar"])),                  # LiDAR depth and poses
+        down(bot(B["check"], side), top(B["vggt"])),                    # frames and ARKit poses (for the fit)
         down(bot(B["lidar"]), top(B["points"], -side)),                 # the object frame
         down(bot(B["vggt"]), top(B["points"], side)),                   # depth, cameras, rembg masks
         down(bot(B["points"]), top(B["splats"])),                       # starting points, the object's points for the cut
