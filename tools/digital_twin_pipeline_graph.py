@@ -26,9 +26,9 @@ PAD_TOP, PAD_BOT, ROW_GAP = 10, 10, 34
 # id: (step number or None, title, detail text, link, kind)
 NODES = {
     "rec":    (1, "Recording", "An iPhone video with LiDAR depth and ARKit camera poses, graded by 9 capture checks", "#step-1", "step"),
-    "lidar":  (None, "LiDAR fusion", "The table plane and the object’s frame, in metres", "#step-2", "sub"),
+    "lidar":  (None, "LiDAR fusion", "The table plane and the object’s frame, in meters", "#step-2", "sub"),
     "vggt":   (None, "VGGT-1B", "Depth and cameras for 24 frames, fitted to the ARKit cameras; rembg keeps the object’s pixels", "#step-2", "sub"),
-    "points": (2, "Shape and scale", "The object’s points in metres: height and footprint", "#step-2", "step"),
+    "points": (2, "Shape and scale", "The object’s points in meters: height and footprint", "#step-2", "step"),
     "splats": (3, "Gaussian splats", "gsplat on the whole frames and ARKit cameras; the object is cut out with masks afterwards", "#step-3", "step"),
     "mass":   (None, "Mass", "Claude estimates it from 4 views and the object’s size", "#step-5", "claude"),
     "mesh":   (4, "Mesh and lid joint", "A surface fused from the splats’ depth; Claude marks the hinge and the lid on 4 views", "#step-4", "step"),
@@ -160,7 +160,7 @@ def build(name):
     ]
 
     label = ("The pipeline: the recording's LiDAR depth gives the object's frame; VGGT gives depth and cameras fitted to "
-             "ARKit; together they give the object's points in metres. Gaussian splats are trained on the whole frames and "
+             "ARKit; together they give the object's points in meters. Gaussian splats are trained on the whole frames and "
              "the object is cut out with masks afterwards; their depth gives the mesh. Claude marks the lid's hinge and "
              "estimates the mass. The mesh, joint and mass make the physics asset that Isaac Sim tests.")
     out = [f'<svg class="pg pg--{name}" viewBox="0 0 {W} {H:.0f}" width="{W}" height="{H:.0f}" aria-labelledby="pg-title-{name}">',
