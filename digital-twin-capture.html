@@ -400,6 +400,28 @@
   <p class="verdict">Given everything the phone measured, MapAnything puts the cameras within 2.7–4.6 mm of ARKit on all three recordings, against 6.7–38 mm for VGGT, and it rescues the meeting-room recording. Where the LiDAR was in range, its heights agree with the LiDAR (112 and 113 mm against 111 and 110 mm), while VGGT gives 122–130 mm; a ruler on the real pot is the final check. From images alone it is worse than VGGT on these close-ups, and its own scale is far off (it needs a factor of 0.06–0.37). With depth but without poses its cameras broke (72–222 mm), for a reason not found yet. The point clouds are not cleaner: with everything, more stray points remain around the pot. Each run takes about 3.5 s and 8.8 GB on one GPU. Next: MapAnything with the phone’s poses and depth in step 3.</p>
 </div>
 
+<div class="test" id="test-7">
+  <h3>Test 7 — We replaced Claude Fable with Astra</h3>
+  <p><b>Change.</b> The two model steps of the pipeline, the joint proposal (step 4) and the mass estimate (step 6), go to Astra (OpenAI’s gpt-6-astra, through Codex) instead of Claude Fable (through Claude Code). Both get the same four views, the same prompt and the same answer format, and the joint marks are lifted to 3D by the same code. Recordings: take 4, take 5 and the first one. Astra’s account reached its usage limit after three of its six calls; the rest follows when the limit resets.</p>
+  <figure>
+    <img src="media/capture-moka-pot-test-models.jpg?v=1" alt="The moka pot's points from the side and from above, with two hinge lines drawn over them, red for Claude Fable and blue for Astra. The two lines almost coincide; both start at the top of the handle and run along the handle for about 50 mm." width="800" height="370" loading="lazy">
+    <figcaption>Take 4: the hinge each model proposed, lifted to 3D, over the pot’s points (mm). Red: Claude Fable. Blue: Astra.</figcaption>
+  </figure>
+  <div class="scroll"><table>
+    <thead><tr><th></th><th>Claude Fable</th><th>Astra</th></tr></thead>
+    <tbody>
+      <tr><td>Take 4: moving part</td><td>lid, revolute, 0–100°</td><td>lid with the black knob, revolute, 0–90°</td></tr>
+      <tr><td>Take 4: the two hinges</td><td colspan="2">axes 6° apart; midpoints 1.4 mm apart</td></tr>
+      <tr><td>Take 4: time for the joint</td><td>6.4 min</td><td>3.3 min</td></tr>
+      <tr><td>Take 4: mass</td><td>270 g (220–370), weight even</td><td>350 g (240–500), weight towards the base</td></tr>
+      <tr><td>Take 5: mass</td><td>270 g (210–360), weight even</td><td>300 g (220–420), weight towards the base</td></tr>
+      <tr><td>Take 5: moving part</td><td>lid, revolute, 0–100°</td><td>not run yet (usage limit)</td></tr>
+      <tr><td>First recording: mass</td><td>380 g (270–480), weight even</td><td>not run yet (usage limit)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="verdict">On the joint the two models agree almost exactly: the same part, a revolute hinge, and hinge lines 6° apart with their midpoints 1.4 mm apart; Astra was twice as fast. The agreement hides an error they share. The lifted hinge runs along the handle and is about 50 mm long, while the real pin is about 14 mm long and runs across the handle, about 75° from the line found. The models put their marks in the right place, the top of the handle, but lifting the marks with depth and fitting a line is too coarse for a pin this short. Next: take the axis direction from the pot’s geometry (across the handle, in the plane of the rim) and only its position from the marks. On the mass the models differ: Astra says 300–350 g with the weight towards the base, Fable 270–380 g spread evenly, and Fable’s estimates for this one pot ranged from 240 to 410 g across all of tonight’s runs. Neither can be checked until the pot is weighed.</p>
+</div>
+
 
 <h2>Fine-tuning studies</h2>
 <p>Three of the pipeline’s steps use a model that could learn from captures like this one. The first ran today (Test 5 above); the other two are designed and need data.</p>
@@ -448,6 +470,7 @@
   <li><b>One object.</b> Every number here comes from recordings of one moka pot; the tests use the first one. They show what to look at; they are not general results.</li>
   <li><b>The mass is not measured.</b> The study uses 400 g; uploads use Claude’s estimate, which gave 240, 290 and 410 g for the same pot in three runs. A kitchen scale settles it. The inertia assumes a thin shell of even thickness.</li>
   <li><b>The joint range is a typical value.</b> The recordings show the lid closed only.</li>
+  <li><b>The hinge runs the wrong way.</b> It sits at the top of the handle, as on the real pot, but its axis runs along the handle instead of across it (Test 7), so in the simulator the lid swings sideways rather than back.</li>
   <li><b>The first recording was too close</b> (about 17 cm) for the LiDAR to help much; the later ones follow the recording rules.</li>
   <li><b>Thin parts are rough.</b> The mesh is not closed, and the handle and knob have holes and streaks. The splats look better but blur the printed logo.</li>
 </ul>
