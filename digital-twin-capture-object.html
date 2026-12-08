@@ -40,6 +40,9 @@
                   font-size: 0.84rem; color: var(--ink-2); }
   .lid-controls input[type="range"] { flex: 1 1 9rem; accent-color: var(--link); }
   .lid-controls output { font-variant-numeric: tabular-nums; min-width: 3ch; }
+  .lid-play { font: inherit; font-size: 0.84rem; padding: 3px 12px; border-radius: 980px; border: 1px solid var(--hair);
+              background: var(--bg); color: var(--ink); cursor: pointer; }
+  .lid-play:disabled { opacity: 0.4; cursor: default; }
   /* The chain of steps: picture left, text right; one column on phones. */
   .prose .chain { list-style: none; padding: 0; margin-top: 1.2em; }
   .prose .chain .step { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px 28px;
@@ -93,7 +96,7 @@ window.DT_API = "https://receive-promote-zoloft-underwear.trycloudflare.com";
 window.DT_ID = new URLSearchParams(location.search).get("id") || "";
 window.DT_BASE = window.DT_API + "/files/" + encodeURIComponent(window.DT_ID) + "/web";
 </script>
-<script type="module" src="media/digital-twin-capture.js?v=2"></script>
+<script type="module" src="media/digital-twin-capture.js?v=3"></script>
 <script type="module" src="media/digital-twin-capture-object.js?v=2"></script>
 <script src="faro.js" async></script>
 <script src="theme.js?v=2" defer></script>
@@ -170,6 +173,7 @@ window.DT_BASE = window.DT_API + "/files/" + encodeURIComponent(window.DT_ID) + 
         <input type="range" id="lid-angle" min="0" max="100" step="1" value="0" disabled>
         <output id="lid-angle-out" for="lid-angle">0°</output>
         <label><input type="checkbox" id="lid-tint" disabled> Show it</label>
+        <button type="button" id="lid-play" class="lid-play" disabled>Open and close</button>
       </div>
     </div>
     <div class="step__text">

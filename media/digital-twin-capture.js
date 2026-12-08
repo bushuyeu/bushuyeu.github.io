@@ -74,7 +74,11 @@ function onFirstView(box, start) {
 async function splatViewer(box) {
   const { renderer, scene } = makeView(box);
   scene.add(new SparkRenderer({ renderer }));
-  const splat = new SplatMesh({ url: `${BASE}.splat${V}`, fileType: SplatFileType.SPLAT });
+  // a PLY with spherical harmonics keeps the shine that changes with the view angle; older captures have .splat only
+  let ply = false;
+  try { ply = !!((await (await fetch(`${BASE}.json${V}`)).json()).splat || {}).ply; } catch (e) { ply = false; }
+  const splat = ply ? new SplatMesh({ url: `${BASE}.ply${V}`, fileType: SplatFileType.PLY })
+                    : new SplatMesh({ url: `${BASE}.splat${V}`, fileType: SplatFileType.SPLAT });
   scene.add(splat);
   await splat.initialized;
   box.classList.add("viewer--ready");
@@ -145,7 +149,26 @@ async function meshViewer(box) {
     pivot.quaternion.setFromAxisAngle(axis, THREE.MathUtils.degToRad(deg));
     out.textContent = `${deg}°`;
   };
-  slider.addEventListener("input", set);
+  // "Open and close": the lid swings between closed and 90 % of its range until stopped or the slider is moved
+  const play = document.getElementById("lid-play");
+  let anim = null;
+  const stop = () => { if (anim) { cancelAnimationFrame(anim); anim = null; if (play) play.textContent = "Open and close"; } };
+  slider.addEventListener("input", () => { stop(); set(); });
+  if (play) {
+    play.disabled = false;
+    play.addEventListener("click", () => {
+      if (anim) { stop(); return; }
+      play.textContent = "Stop";
+      const t0 = performance.now();
+      const tick = (t) => {
+        const ph = ((t - t0) / 3000) % 1;                 // one open-close cycle every 3 s
+        slider.value = Math.round(lo + 0.9 * (hi - lo) * (1 - Math.cos(2 * Math.PI * ph)) / 2);
+        set();
+        anim = requestAnimationFrame(tick);
+      };
+      anim = requestAnimationFrame(tick);
+    });
+  }
   tint.addEventListener("change", () => {
     if (lid) lid.material.emissive.set(tint.checked ? 0x9a4a00 : 0x000000);
   });
