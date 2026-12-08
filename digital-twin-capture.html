@@ -140,8 +140,8 @@
     <h1>Real objects to simulation</h1>
     <div class="meta">
       <span>December 2026</span>
-      <a class="pill-link" href="https://github.com/haw-ai-i/heco/tree/capture-app/issue-11/digital-twins/capture-app" rel="noopener" target="_blank" style="gap:7px" aria-label="The pipeline's code on GitHub"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5"/></svg>Code</a>
-      <a class="pill-link" href="https://apps.apple.com/us/app/stray-scanner/id1557051662" rel="noopener" target="_blank" style="gap:7px" aria-label="Stray Scanner, the recording app, on the App Store"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="1.5" width="7" height="13" rx="1.5"/><path d="M7 12.5h2"/></svg>Stray Scanner</a>
+      <a class="pill-link" href="https://github.com/haw-ai-i/heco/tree/capture-app/issue-11/digital-twins/capture-app" rel="noopener" target="_blank" style="gap:7px" aria-label="The pipeline’s code on GitHub (opens in a new tab)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5"/></svg>GitHub</a>
+      <a class="pill-link" href="https://apps.apple.com/us/app/stray-scanner/id1557051662" rel="noopener" target="_blank" style="gap:7px" aria-label="Stray Scanner, the camera app, on the App Store (opens in a new tab)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="4.5" width="13" height="9" rx="2"/><path d="M5.5 4.5 6.5 2.5h3l1 2"/><circle cx="8" cy="9" r="2.3"/></svg>Camera app</a>
     </div>
     <figure class="pg-figure">
 <svg class="pg pg--desk" viewBox="0 0 760 688" width="760" height="688" aria-labelledby="pg-title-desk">
@@ -285,7 +285,6 @@
         </tbody>
       </table></div>
       <p><b>Capture checks.</b> Nine rule-based checks grade each recording. Eight run after the LiDAR fusion, before VGGT. The ninth compares the VGGT and ARKit cameras after step 2. The checks warn but do not stop the processing.</p>
-      <p><b>Recording conditions matter.</b> Only takes 4 and 5 pass every check (about 25 cm, 25–40° down, one slow circle). Six meeting-room recordings (36–46 cm, low angles) score lower, and the visual hull fails on them (<a href="#test-15">Ablation 15</a>). Distance, angle and speed changed together, so the cause is not isolated.</p>
       <div class="scroll"><table>
         <thead><tr><th>Check</th><th>This recording</th><th>Limit</th><th>Result</th></tr></thead>
         <tbody>
@@ -806,7 +805,6 @@
   <thead><tr><th>Finding</th><th>Numbers</th><th>Where</th></tr></thead>
   <tbody>
     <tr><td><b>The pipeline runs end to end.</b> Nothing is measured on the real pot yet, so shape, mass and motion are not checked.</td><td>Take 4 splats score 21.2 dB inside the object mask at fitted held-out cameras, 16.3 dB at ARKit cameras. The simulator drives a solid lid.</td><td>Steps 1–5</td></tr>
-    <tr><td><b>Recording conditions matter.</b> Distance, angle and speed changed together, so the cause is not isolated.</td><td>Only takes 4 and 5 pass every check (about 25 cm, 25–40° down, one slow circle). Six meeting-room recordings (36–46 cm, low angles) scored 13.1–16.5 dB with the object cut out before training. With the current training (whole frames, LiDAR depth), rooms 2 and 6 score 20.6 and 19.7 dB. Take 4 scores 19.2 dB with the background removed before training (Ablation 1).</td><td><a href="#step-1">Step 1</a></td></tr>
     <tr><td><b>Cutting the object out after reconstruction scored higher on these recordings.</b></td><td>Splats +1.6 dB on take 4 and +2.3–2.6 dB on the first recording. VGGT’s cameras are 2.4 times closer to ARKit with full frames.</td><td><a href="#test-1">Ablations 1</a>, <a href="#test-2">2</a></td></tr>
     <tr><td><b>On this shiny pot, the masks give a cleaner mesh than depth.</b> A visual comparison, not a measured accuracy.</td><td>The visual hull from 606 masks is closed and shows the walls, the waist, the handle and the knob. The mesh from fused splat depth has drips and holes.</td><td><a href="#test-9">Ablation 9</a></td></tr>
     <tr><td><b>Two recordings give the same hull within about 1 mm.</b> Repeatability, not accuracy.</td><td>Take 4 and take 5: heights 131.0 and 130.7 mm, volumes 366.3 and 363.4 cm³, mean surface distance 0.86 mm.</td><td><a href="#test-13">Ablation 13</a></td></tr>
