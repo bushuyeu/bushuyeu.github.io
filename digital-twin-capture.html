@@ -261,7 +261,7 @@
       <tr><td>SSIM</td><td>Image similarity from local structure (higher is closer)</td></tr>
       <tr><td>Stray Scanner</td><td>The iPhone app that records the video, LiDAR depth and ARKit poses</td></tr>
       <tr><td>USD</td><td>The scene file that Isaac Sim loads</td></tr>
-      <tr><td>VGGT</td><td>A model that predicts depth and cameras from images</td></tr>
+      <tr><td>VGGT</td><td>A pretrained model that estimates, from images alone, the depth of every pixel and the camera of each frame (where it stood, which way it pointed, how wide it saw), without scale</td></tr>
       <tr><td>Visual hull</td><td>The space that falls inside the object’s outline in every view</td></tr>
       <tr><td>Voxel</td><td>A small cube in a 3D grid</td></tr>
     </tbody>
@@ -344,7 +344,7 @@
     <div class="step__text">
       <h3><span class="step__n">3</span> Shape and scale</h3>
       <p><b>LiDAR fusion</b> merges the depth maps along the ARKit poses into a coarse surface on a 4 mm grid. It gives the table plane and the object frame (meters, Z up, origin on the table under the point the cameras look at).</p>
-      <p><b>VGGT-1B</b> predicts depth and a camera for each of 24 sharp frames from around the object, without scale. A similarity fit to the ARKit cameras puts them in meters, 7.8 mm RMS apart. Then rembg picks the object’s pixels, and their confident depth gives 62,557 points in the object frame. The footprint is 130 × 80 mm with the handle and spout. The step takes 18 s and 5.2 GB on one GPU.</p>
+      <p><b>VGGT-1B</b>, a pretrained model, looks at 24 sharp frames from around the object. For each frame it estimates the depth of every pixel and the camera: where the phone stood, which way it pointed and how wide it saw. Images alone do not show size, so this result has no scale. A similarity fit of VGGT’s cameras to the ARKit cameras, which are in meters, gives the scale. After the fit, the two camera paths are 7.8 mm apart (RMS). Then rembg picks the object’s pixels, and their confident depth gives 62,557 points in the object frame. The footprint is 130 × 80 mm with the handle and spout. The step takes 18 s and 5.2 GB on one GPU.</p>
     </div>
     <div class="step__wide">
       <div class="scroll"><table>
