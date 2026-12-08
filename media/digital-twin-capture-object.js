@@ -48,7 +48,6 @@ async function load() {
   if (j.status === "failed") $("obj-progress").hidden = false;
 
   video("v-original", "dl-original", f, "original.mp4", "original_poster.jpg", "Original recording");
-  video("v-object", "dl-object", f, "object.mp4", "object_poster.jpg", "Background removed");
   video("v-isaac", "dl-isaac", f, "isaac.mp4", "isaac_poster.jpg", "Isaac Sim clip");
 
   $("obj-checks").innerHTML = table(["Check", "Value", "Limit", "Result"], (j.checks || []).map((r) =>

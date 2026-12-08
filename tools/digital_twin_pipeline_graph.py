@@ -29,24 +29,23 @@ NODES = {
     "lidar":  (None, "LiDAR fusion", "The table plane and the object’s frame, in metres", "#step-2", "sub"),
     "vggt":   (None, "VGGT-1B", "Depth and cameras for 24 frames, fitted to the ARKit cameras; rembg keeps the object’s pixels", "#step-2", "sub"),
     "points": (2, "Shape and scale", "The object’s points in metres: height and footprint", "#step-2", "step"),
-    "masks":  (3, "Background removed", "rembg on each frame, kept where the object’s points project", "#step-3", "step"),
-    "mass":   (None, "Mass", "Claude estimates it from 4 views and the mesh’s size", "#step-6", "claude"),
-    "mesh":   (5, "Mesh and lid joint", "Poisson mesh; Claude marks the hinge and the lid on 4 views", "#step-5", "step"),
-    "splats": (4, "Gaussian splats", "gsplat on the frames and ARKit cameras, inside the masks, from the object’s points", "#step-4", "step"),
-    "asset":  (6, "Physics check", "Mesh, joint and mass as a USD asset; Isaac Sim tests it", "#step-6", "step"),
+    "splats": (3, "Gaussian splats", "gsplat on the whole frames and ARKit cameras; the object is cut out with masks afterwards", "#step-3", "step"),
+    "mass":   (None, "Mass", "Claude estimates it from 4 views and the object’s size", "#step-5", "claude"),
+    "mesh":   (4, "Mesh and lid joint", "A surface fused from the splats’ depth; Claude marks the hinge and the lid on 4 views", "#step-4", "step"),
+    "asset":  (5, "Physics check", "Mesh, joint and mass as a USD asset; Isaac Sim tests it", "#step-5", "step"),
     "out":    (None, "Results", None, None, "out"),
 }
 OUT_LINKS = [("3D views below", "#pipeline"), ("VR headset", "/digital-twin-capture-vr")]
-LANE_LABEL = "frames and ARKit cameras"
+LANE_LABEL = "whole frames and ARKit cameras"
 
 # rows top to bottom; columns 0 (left), 1 (middle), 2 (right)
 GRID = [  # (node, row, column, wide)
     ("rec", 1, 1, True),
     ("lidar", 2, 0, False), ("vggt", 2, 1, False),
     ("points", 3, 1, False),
-    ("masks", 4, 0, False), ("mass", 4, 1, False), ("mesh", 4, 2, False),
-    ("splats", 5, 0, False), ("asset", 5, 1, False),
-    ("out", 6, 1, False),
+    ("splats", 4, 0, False), ("mass", 4, 2, False),
+    ("mesh", 5, 1, False),
+    ("out", 6, 0, False), ("asset", 6, 1, False),
 ]
 
 MODES = {
@@ -148,31 +147,30 @@ def build(name):
         down(bot(B["rec"]), top(B["vggt"])),                            # frames and ARKit poses (for the fit)
         down(bot(B["lidar"]), top(B["points"], -side)),                 # the object frame
         down(bot(B["vggt"]), top(B["points"])),                         # depth, cameras, rembg masks
-        down(bot(B["points"], -side), top(B["masks"])),                 # the points, projected into each frame
-        down(bot(B["points"]), top(B["mass"])),                         # the mesh's size
-        down(bot(B["points"], side), top(B["mesh"])),                   # points -> Poisson mesh; point maps lift the marks
-        lane_to(B["masks"]),                                            # frames for rembg
-        lane_to(B["splats"]),                                           # frames and ARKit cameras
-        down(bot(B["masks"]), top(B["splats"])),                        # the masks
-        down(bot(B["mass"]), top(B["asset"])),                          # the mass
-        down(bot(B["mesh"], -side), top(B["asset"], side)),             # mesh and joint
-        down(bot(B["asset"]), top(B["out"])),                           # Isaac Sim clip
-        down_then_side(bot(B["splats"]), B["out"]),                     # splats for the views and VR
-        down_then_side(bot(B["mesh"], side), B["out"]),                 # mesh split by the joint, for the views and VR
+        down(bot(B["points"], -side), top(B["splats"])),                # starting points, the object's points for the cut
+        down(bot(B["points"], side), top(B["mass"])),                   # height, footprint; area and hull of a mesh
+        down(bot(B["points"]), top(B["mesh"])),                         # VGGT's point maps lift Claude's marks
+        lane_to(B["splats"]),                                           # whole frames and ARKit cameras
+        down(bot(B["splats"]), top(B["mesh"], -side)),                  # the splats' depth -> the mesh
+        down(bot(B["mesh"]), top(B["asset"])),                          # mesh and joint
+        down_then_side(bot(B["mass"]), B["asset"]),                     # the mass
+        down(bot(B["splats"], -side), top(B["out"], -side)),            # splats for the views and VR
+        down(bot(B["mesh"], -side), top(B["out"], side)),               # mesh split by the joint, for the views and VR
+        f"M{B['asset']['x']:.1f},{ym(B['asset']):.1f} L{B['out']['x'] + B['out']['w'] + 1.5:.1f},{ym(B['out']):.1f}",  # clip
     ]
 
     label = ("The pipeline: the recording's LiDAR depth gives the object's frame; VGGT gives depth and cameras fitted to "
-             "ARKit; together they give the object's points in metres. The points give the background masks, the mesh, "
-             "Claude's lid joint and Claude's mass estimate. The frames, ARKit cameras, masks and points give the Gaussian "
-             "splats. The mesh, joint and mass make the physics asset that Isaac Sim tests.")
+             "ARKit; together they give the object's points in metres. Gaussian splats are trained on the whole frames and "
+             "the object is cut out with masks afterwards; their depth gives the mesh. Claude marks the lid's hinge and "
+             "estimates the mass. The mesh, joint and mass make the physics asset that Isaac Sim tests.")
     out = [f'<svg class="pg pg--{name}" viewBox="0 0 {W} {H:.0f}" width="{W}" height="{H:.0f}" aria-labelledby="pg-title-{name}">',
            f'<title id="pg-title-{name}">{label}</title>',
            f'<defs><marker id="pg-arrow-{name}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" '
            f'orient="auto-start-reverse"><path class="pg-arrowhead" d="M0,1 L9,5 L0,9 z"/></marker></defs>']
     for d in edges:
         out.append(f'<path class="pg-edge" d="{d}" marker-end="url(#pg-arrow-{name})"/>')
-    # the lane's label, read bottom to top, left of the lane, between the recording and box 2
-    ly = (ym(B["rec"]) + ym(B["masks"])) / 2
+    # the lane's label, read bottom to top, left of the lane, between the recording and the splats
+    ly = (ym(B["rec"]) + ym(B["splats"])) / 2
     out.append(f'<text class="pg-lane" style="font-size:{m["lab"]}px" text-anchor="middle" '
                f'transform="translate({m["lane"] - 4.5:.1f},{ly:.1f}) rotate(-90)">{LANE_LABEL}</text>')
     ts, ds = f' style="font-size:{m["t"]}px"', f' style="font-size:{m["d"]}px"'
