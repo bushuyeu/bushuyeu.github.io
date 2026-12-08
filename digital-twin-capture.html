@@ -295,7 +295,8 @@
   <thead><tr><th>Method</th><th>Result</th></tr></thead>
   <tbody>
     <tr><td>Apple Object Capture (RealityKit, on the Mac)</td><td>A mesh in 44 s, but its cameras fit ARKit with 126 mm RMS error, so it cannot be placed in the object frame</td></tr>
-    <tr><td>Visual hull on the six meeting-room recordings</td><td>The pot mostly carved away, 0.1–114 cm³ against 366 cm³. rembg misses the bright base against the white wall in most frames, so the vote removes it. Retraining rooms 2 and 6 with tonight’s settings gives the same. The pipeline now checks that the hull holds VGGT’s points (85 % on takes 4 and 5, 0–32 % here) and keeps the fused mesh when it does not</td></tr>
+    <tr><td>Visual hull on the six meeting-room recordings</td><td>The pot mostly carved away, 0.1–114 cm³ against 366 cm³. rembg misses the bright base against the white wall in most frames, so the vote removes it. Retraining rooms 2 and 6 with tonight’s settings gives the same. SAM 2.1 masks, tracked through the video, keep the whole pot, but room 2’s hull still fails, so its cameras disagree too. The pipeline now checks that the hull holds VGGT’s points (85 % on takes 4 and 5, 0–32 % here) and keeps the fused mesh when it does not</td></tr>
+    <tr><td>SAM 2.1 masks instead of rembg, takes 4 and 5</td><td>The same masks (IoU 0.96 and 0.94) and the same hulls: the two takes agree within 0.84 mm against 0.86 mm with rembg</td></tr>
     <tr><td>2DGS mesh</td><td>Open3D crashed while fusing its depth, on two machines. No mesh to compare</td></tr>
     <tr><td>Carving the hull with LiDAR and fused splat depth (10 mm margin)</td><td>44 of 364,410 cells removed</td></tr>
     <tr><td>Carving the hull with LiDAR alone</td><td>7,445 cells removed, the knob among them</td></tr>
@@ -762,7 +763,7 @@
     <tr><td>The joint range is a typical value</td><td>The recordings show the lid closed only.</td><td>Measure the opening range (A6)</td></tr>
     <tr><td>The hinge direction is a rule</td><td>The axis follows the rim at Claude’s marks. The real hinge is not measured yet (Test 7).</td><td>Measure the hinge (A6)</td></tr>
     <tr><td>The mesh accuracy is not measured</td><td>The hull cannot see hollows that no outline shows, and no outline carves the space just above the rim. The bottom is flat.</td><td>Calipers, a view from above, 2DGS, MILo (A5)</td></tr>
-    <tr><td>The hull is only as good as the masks</td><td>On the meeting-room recordings rembg misses the bright base against the white wall, the hull fails the point check, and the pipeline falls back to the fused mesh with its drips.</td><td>SAM 2.1 masks (A3)</td></tr>
+    <tr><td>The hull needs good masks and consistent cameras</td><td>On the meeting-room recordings rembg misses the bright base, and even with SAM 2.1 masks the hull fails the point check. The pipeline falls back to the fused mesh with its drips.</td><td>The recording rules, A4</td></tr>
     <tr><td>The splats blur fine detail</td><td>The printed logo blurs.</td><td>PPISP, FlashSplat (A8)</td></tr>
     <tr><td>The first recording was too close</td><td>About 17 cm, so the LiDAR helped little. Later recordings varied in distance, angle and speed, and only takes 4 and 5 pass every check.</td><td>The recording rules, A4</td></tr>
   </tbody>
