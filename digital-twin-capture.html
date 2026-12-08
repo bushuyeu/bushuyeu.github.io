@@ -227,82 +227,22 @@
 </details>
 
 <h2 id="overnight">What changed on December 8</h2>
-<p>One night of work on take 4: a closed mesh, a solid lid and cleaner splats. The pipeline for new uploads makes the same changes. Nothing is checked against the real pot yet.</p>
+<p>One night of work on how the pot looks and how its lid opens. Each frame below is the Isaac Sim check of take 4 at the same moment, with the lid open. Each step is a test further down. Nothing is checked against the real pot yet.</p>
 <figure>
-  <img src="media/capture-moka-pot-isaac-overnight.jpg?v=1" alt="Two frames of the Isaac Sim clip with the lid open. Left, before: a crumpled, lumpy shell with holes, and the lid is a ragged thin sheet. Right, after: a clean moka pot body with a flat top, and the lid is a solid disc with the knob." width="962" height="701" loading="lazy">
-  <figcaption>Isaac Sim with the lid open. Left, the mesh from fused splat depth, a thin shell. Right, the visual hull with a solid lid.</figcaption>
+  <img src="media/capture-moka-pot-steps-isaac.jpg?v=1" alt="Six frames of the moka pot in Isaac Sim with the lid open, in a grid of three by two, labeled A to F. A, December 7: a crumpled shell with holes and a ragged sheet for a lid. B, depth training and a voxel lid: straighter walls but drips, and a lumpy lid. C, visual hull and exact lid: a clean pot body and a solid disc with the knob, with fan-shaped shading on the flat cut faces. D, sharp edges: a crisp rim, fans still on the cut faces. E, plain cut faces. F, mask holes filled: the same as E, the asset on this page now." width="1443" height="1490" loading="lazy">
+  <figcaption>Take 4 in Isaac Sim, lid open, after each step. F is the asset on this page now.</figcaption>
 </figure>
 <div class="scroll"><table>
-  <thead><tr><th>Change</th><th>Before</th><th>Now</th></tr></thead>
+  <thead><tr><th>Step</th><th>Change</th><th>Result</th><th>Test</th></tr></thead>
   <tbody>
-    <tr><td><a href="#step-4">Mesh</a></td><td>Mesh from fused splat depth, with drips, holes and fins</td><td>Carved with the object masks of 606 frames (visual hull). Closed, 94,056 triangles, 97 s on a laptop CPU</td></tr>
-    <tr><td><a href="#step-4">Hinge</a></td><td>At Claude’s marks, along the rim</td><td>The same, moved up or out when the lid would swing into the body (take 5: 8 mm up)</td></tr>
-    <tr><td>Mesh color</td><td>From the splats</td><td>The median of the photos that see each point face on (median 37 photos). 76.5 % of the points are seen face on</td></tr>
-    <tr><td><a href="#step-4">Lid</a></td><td>A thin cap cut from the shell</td><td>A solid piece cut from the closed mesh, with a flat underside. 41.2 g of Claude’s unweighed 240 g</td></tr>
-    <tr><td><a href="#step-3">Splats</a></td><td>20.8 dB at fitted cameras, 16.1 dB at ARKit cameras</td><td>21.2 dB and 16.3 dB. The splats also fit the LiDAR depth (weight 0.2)</td></tr>
-    <tr><td><a href="#step-3">Splats on the web</a></td><td>One color per Gaussian, cut with VGGT’s points, streaks at the base (0.6 MB)</td><td>Color that changes with the view angle. Cut with the hull, then the object’s Gaussians train 62 s alone (23,504 Gaussians, 5.5 MB)</td></tr>
-    <tr><td>3D views</td><td>The pot small in the frame</td><td>The views frame the pot. “Open and close” plays the lid</td></tr>
-    <tr><td><a href="#step-5">Isaac Sim look</a></td><td>Smooth shading across every edge</td><td>Edges sharper than 60° stay sharp</td></tr>
+    <tr><td>A → B</td><td>The splats also fit the LiDAR depth. The lid is cut from voxels as a solid</td><td>Straighter walls, but drips, a hole and a ragged lid remain</td><td><a href="#test-8">8</a></td></tr>
+    <tr><td>B → C</td><td>The mesh is carved from the object masks (visual hull). The lid is cut exactly from it</td><td>Clean walls, waist, handle and knob. A solid lid with the knob</td><td><a href="#test-9">9</a>, <a href="#test-10">10</a></td></tr>
+    <tr><td>C → D</td><td>Edges sharper than 60° keep their shading</td><td>A crisp rim. Fans of light remain on the cut faces</td><td><a href="#test-11">11</a></td></tr>
+    <tr><td>D → E</td><td>The cut faces take one color</td><td>Plain cut faces</td><td><a href="#test-11">11</a></td></tr>
+    <tr><td>E → F</td><td>Holes in the masks are filled before carving</td><td>No dent at the logo (+4.7 cm³)</td><td><a href="#test-13">13</a></td></tr>
   </tbody>
 </table></div>
-<figure>
-  <img src="media/capture-moka-pot-mesh-overnight.jpg?v=1" alt="Three meshes of the moka pot from two sides, colored. Left, the mesh on this page before December 8: lumpy, with holes and a skirt of the table. Middle, the mesh fused from the depth-trained splats: straighter walls but vertical drips and a hole in the back. Right, the visual hull: clean octagonal walls, the waist, the handle and the knob, with a smooth top." width="1410" height="929" loading="lazy">
-  <figcaption>Take 4 from two sides. Left, the mesh before December 8. Middle, the mesh from fused splat depth after LiDAR training. Right, the visual hull.</figcaption>
-</figure>
-<figure>
-  <img src="media/capture-moka-pot-splat-refine.jpg?v=1" alt="Three held-out frames of the moka pot in three rows. Top, the photos with the background removed. Middle, the object splats before refinement, with gray streaks that fan out from the lower chamber toward the table. Bottom, the object splats after refinement, without those streaks." width="1034" height="1612" loading="lazy">
-  <figcaption>Take 4, three held-out frames. Top, the photos. Middle, the object splats before refinement. Bottom, after refinement.</figcaption>
-</figure>
-<p><b>Splat variants.</b> Thirteen training runs on take 4, before the object refinement. Fitted and ARKit are the object-mask PSNR at the two kinds of held-out cameras (<a href="#step-3">step 3</a>).</p>
-<div class="scroll"><table>
-  <thead><tr><th>Variant</th><th class="num">Fitted</th><th class="num">ARKit</th><th class="num">Gaussians</th></tr></thead>
-  <tbody>
-    <tr><td>Baseline</td><td class="num">20.84 dB</td><td class="num">16.14 dB</td><td class="num">502,373</td></tr>
-    <tr><td><b>+ LiDAR depth, weight 0.2 (now)</b></td><td class="num"><b>21.19 dB</b></td><td class="num"><b>16.32 dB</b></td><td class="num">556,735</td></tr>
-    <tr><td>+ LiDAR depth, weight 0.5</td><td class="num">21.00 dB</td><td class="num">16.23 dB</td><td class="num">607,237</td></tr>
-    <tr><td>+ LiDAR depth, weight 1.0</td><td class="num">20.71 dB</td><td class="num">16.18 dB</td><td class="num">662,996</td></tr>
-    <tr><td>+ depth 0.2, frames at 1920 wide</td><td class="num">21.00 dB</td><td class="num">16.30 dB</td><td class="num">524,670</td></tr>
-    <tr><td>+ depth 0.2 and antialiasing</td><td class="num">21.27 dB</td><td class="num">16.17 dB</td><td class="num">568,588</td></tr>
-    <tr><td>AbsGS (growth by absolute gradient)</td><td class="num">20.76 dB</td><td class="num">16.45 dB</td><td class="num">246,401</td></tr>
-    <tr><td>+ depth 0.2 and AbsGS</td><td class="num">21.08 dB</td><td class="num">16.44 dB</td><td class="num">247,636</td></tr>
-    <tr><td>+ depth 0.2 and MCMC densification</td><td class="num">21.48 dB</td><td class="num">15.68 dB</td><td class="num">247,233</td></tr>
-    <tr><td>2DGS (flat Gaussians)</td><td class="num">20.14 dB</td><td class="num">16.17 dB</td><td class="num">645,330</td></tr>
-    <tr><td>Per-frame color correction</td><td class="num">19.80 dB</td><td class="num">16.47 dB</td><td class="num">499,389</td></tr>
-    <tr><td>MCMC alone</td><td colspan="3">diverged after 10,000 steps</td></tr>
-    <tr><td>+ depth 0.2, 60,000 steps</td><td colspan="3">crashed after 45 min with a singular camera matrix</td></tr>
-  </tbody>
-</table></div>
-<p>Several variants raise both scores a little. The pipeline uses LiDAR depth at weight 0.2, the simplest of them. On take 5 it gives less: 21.81 → 22.05 dB at fitted cameras and 16.44 → 16.49 dB at ARKit cameras. Depth + MCMC scores highest at fitted cameras, but after the cut it scores lower than depth alone:</p>
-<div class="scroll"><table>
-  <thead><tr><th>Cut to the object, three held-out frames</th><th class="num">Gaussians on the object</th><th class="num">PSNR</th></tr></thead>
-  <tbody>
-    <tr><td>Depth 0.2</td><td class="num">19,410</td><td class="num">14.54 dB</td></tr>
-    <tr><td>Depth 0.2 and MCMC</td><td class="num">9,093</td><td class="num">12.68 dB</td></tr>
-  </tbody>
-</table></div>
-<p><b>Two recordings, one shape.</b> The pipeline for uploads ran the new steps on take 5, another recording of the same pot, in 13.4 min (splats 11 min, hull 57 s, refinement 53 s). Its hull, aligned to take 4’s by a turn about the vertical and a shift:</p>
-<div class="scroll"><table>
-  <thead><tr><th>Visual hull</th><th class="num">Take 4</th><th class="num">Take 5</th></tr></thead>
-  <tbody>
-    <tr><td>Height</td><td class="num">131.0 mm</td><td class="num">130.7 mm</td></tr>
-    <tr><td>Volume</td><td class="num">366.3 cm³</td><td class="num">363.4 cm³</td></tr>
-    <tr><td>Distance between the surfaces: mean, 90th percentile, largest</td><td class="num" colspan="2">0.86 mm, 1.40 mm, 3.3 mm</td></tr>
-  </tbody>
-</table></div>
-<p>This shows that the method repeats, not that the shape is right. Both hulls share the same blind spots. The rest of the upload path then ran on take 5 by itself in 10.5 min: Claude named the pot and proposed the lid joint (0–100°) and 250 g, and the Isaac Sim check passed with a solid lid of 41.9 g (take 4: 41.2 g).</p>
-<p><b>Negative results.</b></p>
-<div class="scroll"><table>
-  <thead><tr><th>Method</th><th>Result</th></tr></thead>
-  <tbody>
-    <tr><td>Apple Object Capture (RealityKit, on the Mac)</td><td>A mesh in 44 s, but its cameras fit ARKit with 126 mm RMS error, so it cannot be placed in the object frame</td></tr>
-    <tr><td>Visual hull on the six meeting-room recordings</td><td>The pot mostly carved away, 0.1–114 cm³ against 366 cm³. rembg misses the bright base against the white wall in most frames, so the vote removes it. Retraining rooms 2 and 6 with the current settings gives the same. SAM 2.1 masks, tracked through the video, keep the whole pot, but room 2’s hull still fails, so its cameras disagree too. The pipeline now checks that the hull holds VGGT’s points (85 % on takes 4 and 5, 0–32 % here) and keeps the fused mesh when it does not</td></tr>
-    <tr><td>SAM 2.1 masks instead of rembg, takes 4 and 5</td><td>The same masks (IoU 0.96 and 0.94) and the same hulls: the two takes agree within 0.84 mm against 0.86 mm with rembg</td></tr>
-    <tr><td>2DGS mesh</td><td>Open3D crashed while fusing its depth, on two machines. No mesh to compare</td></tr>
-    <tr><td>Carving the hull with LiDAR and fused splat depth (10 mm margin)</td><td>44 of 364,410 cells removed</td></tr>
-    <tr><td>Carving the hull with LiDAR alone</td><td>7,445 cells removed, the knob among them</td></tr>
-    <tr><td>Carving the hull with VGGT’s depth (6 mm margin)</td><td>2,449 cells removed (0.7 %), all at 20–105 mm, none above the rim</td></tr>
-  </tbody>
-</table></div>
+<p><b>Not visible in the frames.</b> The splats on the web train alone after the cut (<a href="#test-12">Test 12</a>). Take 5 runs the whole pipeline and gives the same shape within about 1 mm (<a href="#test-13">Test 13</a>). The hinge moves when the lid would swing into the body (<a href="#test-14">Test 14</a>). On poor recordings the pipeline keeps the older mesh (<a href="#test-15">Test 15</a>).</p>
 <p><b>Machines.</b> The RTX 5090 of the lab (shared), an RTX 3090 at ʻIolani, NCSA Delta (A100), UH’s KOA cluster (V100) and a MacBook Pro (M4 Pro) for the hull.</p>
 
 <h2>Findings</h2>
@@ -313,7 +253,7 @@
     <tr><td><b>Recording conditions matter.</b> Distance, angle and speed changed together, so the cause is not isolated.</td><td>Only takes 4 and 5 pass every check (about 25 cm, 25–40° down, one slow circle). Six meeting-room recordings (36–46 cm, low angles) scored 13.1–16.5 dB with the object cut out before training. With the current training (whole frames, LiDAR depth), rooms 2 and 6 score 20.6 and 19.7 dB. Take 4 scores 19.2 dB with the background removed before training (Test 1).</td><td><a href="#step-1">Step 1</a></td></tr>
     <tr><td><b>Cutting the object out after reconstruction scored higher on these recordings.</b></td><td>Splats +1.6 dB on take 4 and +2.3–2.6 dB on the first recording. VGGT’s cameras are 2.4 times closer to ARKit with full frames.</td><td><a href="#test-1">Tests 1</a>, <a href="#test-2">2</a></td></tr>
     <tr><td><b>On this shiny pot, the masks give a cleaner mesh than depth.</b> A visual comparison, not a measured accuracy.</td><td>The visual hull from 606 masks is closed and shows the walls, the waist, the handle and the knob. The mesh from fused splat depth has drips and holes.</td><td><a href="#step-4">Step 4</a></td></tr>
-    <tr><td><b>Two recordings give the same hull within about 1 mm.</b> Repeatability, not accuracy.</td><td>Take 4 and take 5: heights 131.0 and 130.7 mm, volumes 366.3 and 363.4 cm³, mean surface distance 0.86 mm.</td><td><a href="#overnight">Overnight</a></td></tr>
+    <tr><td><b>Two recordings give the same hull within about 1 mm.</b> Repeatability, not accuracy.</td><td>Take 4 and take 5: heights 131.0 and 130.7 mm, volumes 366.3 and 363.4 cm³, mean surface distance 0.86 mm.</td><td><a href="#test-13">Test 13</a></td></tr>
     <tr><td><b>The LiDAR likely misses the thin black knob.</b> The real height is not measured.</td><td>The rim is at 105–107 mm in every source. Knob top: LiDAR 110 mm, VGGT 124 mm, fused splat depth 133 mm, hull 131 mm.</td><td><a href="#step-2">Step 2</a></td></tr>
     <tr><td><b>The per-frame camera correction gave no clear gain</b> at fitted held-out cameras.</td><td>20.2 against 20.1 dB.</td><td><a href="#test-3">Test 3</a></td></tr>
     <tr><td><b>Fine-tuning a mask model gave no measurable IoU gain</b> against generated masks, which have errors.</td><td>0.803 against 0.803 IoU.</td><td><a href="#test-5">Test 5</a></td></tr>
@@ -397,7 +337,7 @@
         <li>at least 2 mm above the table,</li>
         <li>inside the object mask in at least 80 % of the frames that see it (rembg’s mask, kept where the object’s points project).</li>
       </ul>
-      <p>Then the kept Gaussians train 3,000 more steps alone, over random background colors, against the hull’s outline in each frame (62 s). This removes most of the streaks at the base (<a href="#overnight">figure</a>).</p>
+      <p>Then the kept Gaussians train 3,000 more steps alone, over random background colors, against the hull’s outline in each frame (62 s). This removes most of the streaks at the base (<a href="#test-12">Test 12</a>).</p>
     </div>
     <div class="step__wide">
       <div class="scroll"><table>
@@ -432,7 +372,7 @@
     </div>
     <div class="step__text">
       <h3><span class="step__n">4</span> Mesh and lid joint</h3>
-      <p><b>Mesh.</b> The masks give the shape, not the depth. The pipeline carves a 1 mm grid with the object masks of all 606 frames. A cell stays if it falls inside the mask in at least 90 % of the frames that see it (a visual hull). Holes inside a mask, such as the dark logo that rembg drops, are filled first. Each point takes the median color of the photos that see it face on. The mesh is closed, 94,056 triangles and 131 mm tall, and takes 97 s on a laptop CPU. The splats’ fused depth was wrong on the shiny metal (drips and holes, <a href="#overnight">figure</a>).</p>
+      <p><b>Mesh.</b> The masks give the shape, not the depth. The pipeline carves a 1 mm grid with the object masks of all 606 frames. A cell stays if it falls inside the mask in at least 90 % of the frames that see it (a visual hull). Holes inside a mask, such as the dark logo that rembg drops, are filled first. Each point takes the median color of the photos that see it face on. The mesh is closed, 94,056 triangles and 131 mm tall, and takes 97 s on a laptop CPU. The splats’ fused depth was wrong on the shiny metal (drips and holes, <a href="#test-9">Test 9</a>).</p>
       <p class="aside">The hull is an outer bound. It cannot see hollows that no outline shows. No camera looked down on the lid, so no outline carves the space just above the rim. The LiDAR, the fused splat depth and VGGT do not show that space as empty either. No camera sees the bottom, so it is flat.</p>
       <p><b>Joint.</b> Claude (Fable, through Claude Code) marks the ends of the hinge pin and the seam of the lid on four views. VGGT’s depth lifts the marks to 3D. The lid is the part of the closed mesh inside a cylinder above the seam (16,674 triangles), cut by Boolean operations into a solid piece with a flat underside. The simulator does not collide the lid with the body, so the pipeline checks the opening itself. If the lid would swing into the body, the hinge moves out or up by the smallest shift that clears it (take 4: none, take 5: 8 mm up). The hinge (red) sits at Claude’s marks and runs along the rim, because on take 4 the line through the marks is about 64° off the rim tangent (<a href="#test-7">Test 7</a>). Claude proposes a revolute lid joint, 0–95°. The range is a typical value, because the recording shows the lid closed only.</p>
     </div>
@@ -486,6 +426,14 @@
     <tr><td><a href="#test-5">5</a></td><td>Mask model fine-tuned on 3D masks</td><td>trained on another, scored on the first</td></tr>
     <tr><td><a href="#test-6">6</a></td><td>MapAnything instead of VGGT</td><td>first, take 4, meeting room 2</td></tr>
     <tr><td><a href="#test-7">7</a></td><td>Astra instead of Claude</td><td>take 4, take 5, first</td></tr>
+    <tr><td><a href="#test-8">8</a></td><td>LiDAR depth in the splat training, and other splat variants</td><td>take 4, take 5</td></tr>
+    <tr><td><a href="#test-9">9</a></td><td>Mesh from the masks instead of fused depth</td><td>take 4</td></tr>
+    <tr><td><a href="#test-10">10</a></td><td>Lid cut exactly from the closed mesh, and its mass</td><td>take 4</td></tr>
+    <tr><td><a href="#test-11">11</a></td><td>Shading of the cut faces and edges</td><td>take 4</td></tr>
+    <tr><td><a href="#test-12">12</a></td><td>Object splats trained alone after the cut</td><td>take 4, take 5</td></tr>
+    <tr><td><a href="#test-13">13</a></td><td>Mask holes filled, and a second recording</td><td>take 4, take 5</td></tr>
+    <tr><td><a href="#test-14">14</a></td><td>Hinge moved when the lid would swing into the body</td><td>take 4, take 5</td></tr>
+    <tr><td><a href="#test-15">15</a></td><td>The visual hull on poor recordings, and SAM 2.1 masks</td><td>meeting rooms 1–6, take 4, take 5</td></tr>
   </tbody>
 </table></div>
 <p><b>How the splats are scored.</b></p>
@@ -658,6 +606,174 @@
   </table></div>
   <p class="verdict">The real pin runs across the handle, tangent to the rim. The marks sit at the top of the handle, the right place, so the pipeline keeps their position and takes the axis along the rim (step 4).</p>
   <p class="verdict"><b>Mass.</b> The models differ. Astra gives 300–400 g with the weight toward the base, which fits a moka pot’s thick boiler. Claude gives 270–380 g spread evenly, and 240–410 g for this pot across all runs. Only a scale can check either. These are single runs through two agent tools, so the times are wall times, not a benchmark.</p>
+</div>
+
+<div class="test" id="test-8">
+  <h3>Test 8. LiDAR depth in the splat training</h3>
+  <p><b>Change.</b> The splats also fit the iPhone’s LiDAR depth: the rendered depth is pulled toward the high-confidence LiDAR depth within 1.5 m, relative to the depth, with weight 0.2. Other variants ran alongside, one or two changes each. Scores are the object-mask PSNR at fitted and at ARKit held-out cameras, before the refinement of Test 12.</p>
+  <div class="scroll"><table>
+  <thead><tr><th>Variant</th><th class="num">Fitted</th><th class="num">ARKit</th><th class="num">Gaussians</th></tr></thead>
+  <tbody>
+    <tr><td>Baseline</td><td class="num">20.84 dB</td><td class="num">16.14 dB</td><td class="num">502,373</td></tr>
+    <tr><td><b>+ LiDAR depth, weight 0.2 (now)</b></td><td class="num"><b>21.19 dB</b></td><td class="num"><b>16.32 dB</b></td><td class="num">556,735</td></tr>
+    <tr><td>+ LiDAR depth, weight 0.5</td><td class="num">21.00 dB</td><td class="num">16.23 dB</td><td class="num">607,237</td></tr>
+    <tr><td>+ LiDAR depth, weight 1.0</td><td class="num">20.71 dB</td><td class="num">16.18 dB</td><td class="num">662,996</td></tr>
+    <tr><td>+ depth 0.2, frames at 1920 wide</td><td class="num">21.00 dB</td><td class="num">16.30 dB</td><td class="num">524,670</td></tr>
+    <tr><td>+ depth 0.2 and antialiasing</td><td class="num">21.27 dB</td><td class="num">16.17 dB</td><td class="num">568,588</td></tr>
+    <tr><td>AbsGS (growth by absolute gradient)</td><td class="num">20.76 dB</td><td class="num">16.45 dB</td><td class="num">246,401</td></tr>
+    <tr><td>+ depth 0.2 and AbsGS</td><td class="num">21.08 dB</td><td class="num">16.44 dB</td><td class="num">247,636</td></tr>
+    <tr><td>+ depth 0.2 and MCMC densification</td><td class="num">21.48 dB</td><td class="num">15.68 dB</td><td class="num">247,233</td></tr>
+    <tr><td>2DGS (flat Gaussians)</td><td class="num">20.14 dB</td><td class="num">16.17 dB</td><td class="num">645,330</td></tr>
+    <tr><td>Per-frame color correction</td><td class="num">19.80 dB</td><td class="num">16.47 dB</td><td class="num">499,389</td></tr>
+    <tr><td>MCMC alone</td><td colspan="3">diverged after 10,000 steps</td></tr>
+    <tr><td>+ depth 0.2, 60,000 steps</td><td colspan="3">crashed after 45 min with a singular camera matrix</td></tr>
+  </tbody>
+</table></div>
+  <p>On take 5, depth at weight 0.2 gives 21.81 → 22.05 dB at fitted cameras and 16.44 → 16.49 dB at ARKit cameras. Depth + MCMC scores highest at fitted cameras, but after the cut it keeps fewer Gaussians on the pot and scores lower:</p>
+  <div class="scroll"><table>
+  <thead><tr><th>Cut to the object, three held-out frames</th><th class="num">Gaussians on the object</th><th class="num">PSNR</th></tr></thead>
+  <tbody>
+    <tr><td>Depth 0.2</td><td class="num">19,410</td><td class="num">14.54 dB</td></tr>
+    <tr><td>Depth 0.2 and MCMC</td><td class="num">9,093</td><td class="num">12.68 dB</td></tr>
+  </tbody>
+</table></div>
+  <p class="verdict">Several variants raise both scores a little. The pipeline uses depth at weight 0.2, the simplest of them, and its fused mesh has straighter walls (step B). The gains are a few tenths of a dB, and two unchanged runs differ by 0.12 dB.</p>
+</div>
+
+<div class="test" id="test-9">
+  <h3>Test 9. Mesh from the masks instead of fused depth</h3>
+  <p><b>Change.</b> The mesh is carved from the object masks of all 606 frames (a visual hull), instead of fusing the splats’ rendered depth. A cell of a 1 mm grid stays if it falls inside the mask in at least 90 % of the frames that see it. Each point takes the median color of the photos that see it face on.</p>
+  <figure>
+    <img src="media/capture-moka-pot-mesh-overnight.jpg?v=1" alt="Three meshes of the moka pot from two sides, colored. Left, the mesh on this page before December 8: lumpy, with holes and a skirt of the table. Middle, the mesh from fused splat depth after LiDAR training: straighter walls but vertical drips and a hole in the back. Right, the visual hull: clean octagonal walls, the waist, the handle and the knob, with a smooth top." width="1410" height="929" loading="lazy">
+    <figcaption>Take 4 from two sides. Left, the mesh before December 8. Middle, the mesh from fused splat depth after LiDAR training. Right, the visual hull.</figcaption>
+  </figure>
+  <div class="scroll"><table>
+    <thead><tr><th>Mesh method</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>Fused splat depth (before)</td><td>Drips, a hole in the back, fins on the top. Knob top at 133 mm</td></tr>
+      <tr><td>Fused depth of 2DGS splats</td><td>Open3D crashed while fusing, on two machines. No mesh to compare</td></tr>
+      <tr><td>Apple Object Capture (RealityKit, on the Mac)</td><td>A mesh in 44 s, but its cameras fit ARKit with 126 mm RMS error, so it cannot be placed in the object frame</td></tr>
+      <tr><td><b>Visual hull (now)</b></td><td><b>Closed, 94,056 triangles, 131 mm tall, 366 cm³, 97 s on a laptop CPU</b></td></tr>
+    </tbody>
+  </table></div>
+  <p>The cameras sat at about the rim’s height, so no outline can carve the space just above the rim. Depth did not carve it either:</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Carving the hull with depth</th><th>Cells removed</th></tr></thead>
+    <tbody>
+      <tr><td>LiDAR and fused splat depth together (10 mm margin)</td><td>44 of 364,410</td></tr>
+      <tr><td>LiDAR alone</td><td>7,445, the knob among them</td></tr>
+      <tr><td>VGGT’s depth (6 mm margin)</td><td>2,449 (0.7 %), all at 20–105 mm, none above the rim</td></tr>
+    </tbody>
+  </table></div>
+  <p class="verdict">On this shiny pot the masks give a cleaner mesh than depth, judged by eye. No accuracy is measured. Reflections that the splats place behind the metal are the likely cause of the drips, but that is inferred, not measured.</p>
+</div>
+
+<div class="test" id="test-10">
+  <h3>Test 10. Lid cut exactly from the closed mesh</h3>
+  <p><b>Change.</b> The lid is the part of the closed hull inside a cylinder above the seam, cut by Boolean operations (manifold3d). Before, the shell was filled voxel by voxel (1.2 mm) and the lid was cut from the voxels.</p>
+  <div class="scroll"><table>
+    <thead><tr><th></th><th>Voxel solid (step B)</th><th>Exact cut (steps C–F)</th></tr></thead>
+    <tbody>
+      <tr><td>Surface</td><td>Re-meshed from voxels, with terraces</td><td>The hull’s own surface</td></tr>
+      <tr><td>Lid</td><td>A ragged piece, 15,112 triangles</td><td>A disc with the knob, 16,674 triangles</td></tr>
+      <tr><td>Body and lid closed</td><td>yes</td><td>yes</td></tr>
+    </tbody>
+  </table></div>
+  <p>The mass model spreads 240 g over the surface as a thin shell. The two flat cut faces are not on the real pot, whose upper chamber is open under the lid.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Mass of 240 g (Claude’s estimate)</th><th class="num">Body</th><th class="num">Lid</th></tr></thead>
+    <tbody>
+      <tr><td>Cut faces counted</td><td class="num">181.1 g</td><td class="num">58.9 g</td></tr>
+      <tr><td>Cut faces without mass (now)</td><td class="num">198.8 g</td><td class="num">41.2 g</td></tr>
+    </tbody>
+  </table></div>
+  <p class="verdict">The exact cut keeps the hull’s surface and gives two closed parts. Without mass on the flat faces the lid is 41 g, but that splits Claude’s unweighed estimate, it is not a measurement.</p>
+</div>
+
+<div class="test" id="test-11">
+  <h3>Test 11. Shading of the cut faces and edges</h3>
+  <p><b>Change.</b> Two changes to the USD asset, steps C to E in the figure at the top of <a href="#overnight">What changed</a>. First, each corner of a triangle gets a normal that averages only the faces within 60° of its own, instead of one normal per vertex. Then the flat cut faces take one color, the median of their part.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Step</th><th>Cut faces</th><th>Rim</th></tr></thead>
+    <tbody>
+      <tr><td>C, one normal per vertex</td><td>Fans of light and dark</td><td>Blurred</td></tr>
+      <tr><td>D, normals within 60°</td><td>Color streaks along the long triangles</td><td>Sharp</td></tr>
+      <tr><td>E, one color on the cut faces</td><td>Plain</td><td>Sharp</td></tr>
+    </tbody>
+  </table></div>
+  <p class="verdict">This changes the look only. The simulator does not use normals or colors. A unit test checks the normals: a box keeps its face normals, and a sphere’s normals stay within 0.7° of the true ones.</p>
+</div>
+
+<div class="test" id="test-12">
+  <h3>Test 12. Object splats trained alone after the cut</h3>
+  <p><b>Change.</b> After the 3D cut, the kept Gaussians train 3,000 more steps alone, over a random background color, against the hull’s outline in each frame. The cameras stay fixed, and no Gaussians are added.</p>
+  <figure>
+    <img src="media/capture-moka-pot-splat-refine.jpg?v=1" alt="Three held-out frames of the moka pot in three rows. Top, the photos with the background removed. Middle, the object splats before refinement, with gray streaks that fan out from the lower chamber toward the table. Bottom, the object splats after refinement, without those streaks." width="1034" height="1612" loading="lazy">
+    <figcaption>Take 4, three held-out frames. Top, the photos. Middle, the object splats before refinement. Bottom, after refinement.</figcaption>
+  </figure>
+  <div class="scroll"><table>
+    <thead><tr><th>Held-out frames, before → after</th><th class="num">Take 4</th><th class="num">Take 5</th></tr></thead>
+    <tbody>
+      <tr><td>PSNR inside the hull’s outline</td><td class="num">19.92 → 20.00 dB</td><td class="num">19.58 → 20.72 dB</td></tr>
+      <tr><td>PSNR of the whole frame on white</td><td class="num">22.54 → 29.48 dB</td><td class="num">24.37 → 30.17 dB</td></tr>
+      <tr><td>Time on the RTX 5090</td><td class="num">62 s</td><td class="num">53 s</td></tr>
+    </tbody>
+  </table></div>
+  <p class="verdict">The refinement removes the streaks at the base and the haze around the pot. Inside the pot it gains 0.1 dB on take 4 and 1.1 dB on take 5. The web copy uses the refined Gaussians.</p>
+</div>
+
+<div class="test" id="test-13">
+  <h3>Test 13. Mask holes filled, and a second recording</h3>
+  <p><b>Change.</b> rembg drops the dark logo from some masks, so the vote carved a dent along the rays through those holes. Each mask’s holes are now filled before carving. A real gap, such as the handle loop, shows as background in most views and still goes. Then take 5, another recording of the same pot, ran through the whole upload pipeline.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Visual hull</th><th class="num">Holes in the masks</th><th class="num">Holes filled (now)</th></tr></thead>
+    <tbody>
+      <tr><td>Take 4 volume</td><td class="num">361.6 cm³</td><td class="num">366.3 cm³</td></tr>
+      <tr><td>Take 5 volume</td><td class="num">344.4 cm³</td><td class="num">363.4 cm³</td></tr>
+      <tr><td>Take 4 against take 5, mean surface distance</td><td class="num">1.26 mm</td><td class="num">0.86 mm</td></tr>
+      <tr><td>Take 4 against take 5, largest distance</td><td class="num">25.6 mm</td><td class="num">3.3 mm</td></tr>
+    </tbody>
+  </table></div>
+  <p>The hulls are aligned by a turn about the vertical and a shift. Heights are 131.0 and 130.7 mm. On take 5 the splat step took 13.4 min (training 11 min, hull 57 s, refinement 53 s). The rest of the pipeline took 10.5 min by itself: Claude named the pot and proposed the lid joint (0–100°) and 250 g, and the Isaac Sim check passed with a lid of 41.9 g.</p>
+  <p class="verdict">Two recordings give the same hull within about 1 mm. This shows that the method repeats, not that the shape is right, because both hulls share the same blind spots.</p>
+</div>
+
+<div class="test" id="test-14">
+  <h3>Test 14. Hinge moved when the lid would swing into the body</h3>
+  <p><b>Change.</b> The simulator does not collide a joint’s two parts, so the check cannot see a lid that swings into the body. The pipeline now opens the solid lid at six angles up to the end of its range and measures its overlap with the body. Above 0.1 cm³, it moves the hinge axis up or out by the smallest shift, in 1 mm steps.</p>
+  <figure>
+    <img src="media/capture-moka-pot-test-hinge.jpg?v=1" alt="Two Isaac Sim frames of take 5 with the lid open. Left, with the hinge at Claude's marks, the lid's lower edge sinks behind the rim into the body. Right, with the hinge 8 mm higher, the lid rests on the rim." width="932" height="726" loading="lazy">
+    <figcaption>Take 5 in Isaac Sim, lid open. Left, the hinge at Claude’s marks. Right, 8 mm higher.</figcaption>
+  </figure>
+  <div class="scroll"><table>
+    <thead><tr><th>Lid overlap with the body</th><th class="num">At Claude’s marks</th><th>Shift</th><th class="num">After</th></tr></thead>
+    <tbody>
+      <tr><td>Take 4</td><td class="num">0.05 cm³</td><td>none</td><td class="num">0.05 cm³</td></tr>
+      <tr><td>Take 5</td><td class="num">1.99 cm³</td><td>8 mm up</td><td class="num">0.04 cm³</td></tr>
+    </tbody>
+  </table></div>
+  <p class="verdict">On take 5, Claude’s marks put the hinge 1.8 mm under the cut, and the lid’s back corner swept into the body. The moved hinge sits at the rim’s height, where a moka pot’s pin is. The real hinge is not measured.</p>
+</div>
+
+<div class="test" id="test-15">
+  <h3>Test 15. The visual hull on poor recordings, and SAM 2.1 masks</h3>
+  <p><b>Change.</b> The hull ran on the six meeting-room recordings (36–46 cm, low angles), first from their earlier splat runs, then on rooms 2 and 6 retrained with the current settings. Room 2 then got masks from <a href="https://arxiv.org/abs/2408.00714" rel="noopener" target="_blank">SAM 2.1</a>, tracked through the video from box prompts every 30 frames. Takes 4 and 5 got SAM 2.1 masks too.</p>
+  <figure>
+    <img src="media/capture-moka-pot-test-masks.jpg?v=1" alt="Three frames of meeting room 2 in two rows, with the mask in red. Top row, rembg: the mask misses the bright lower chamber in two frames, and in the middle frame it covers part of a beach painting and not the pot's base. Bottom row, SAM 2.1: the mask covers the whole pot in all three frames and leaves out the painting." width="1074" height="612" loading="lazy">
+    <figcaption>Meeting room 2, three frames, mask in red. Top, rembg. Bottom, SAM 2.1.</figcaption>
+  </figure>
+  <div class="scroll"><table>
+    <thead><tr><th>Recording and masks</th><th class="num">Hull at the 90 % vote</th><th class="num">VGGT points held</th></tr></thead>
+    <tbody>
+      <tr><td>Take 4 and take 5, rembg</td><td class="num">366.3, 363.4 cm³</td><td class="num">85 %</td></tr>
+      <tr><td>Take 4 and take 5, SAM 2.1</td><td class="num">365.6, 369.9 cm³</td><td class="num">85 %</td></tr>
+      <tr><td>Meeting rooms 1–6, earlier runs, rembg</td><td class="num">0.1–114 cm³</td><td class="num">room 1: 0 %</td></tr>
+      <tr><td>Rooms 2 and 6, current training, rembg</td><td class="num">most of the pot carved away</td><td class="num">0.3 %, 4 %</td></tr>
+      <tr><td>Room 2, current training, SAM 2.1</td><td class="num">most of the pot carved away</td><td class="num">5 %</td></tr>
+    </tbody>
+  </table></div>
+  <p>On takes 4 and 5, SAM 2.1’s masks overlap rembg’s at IoU 0.96 and 0.94, and the two takes agree within 0.84 mm (0.86 mm with rembg). The retrained meeting rooms score much higher than before: 20.6 and 19.7 dB at fitted cameras.</p>
+  <p class="verdict">The hull needs good masks and consistent cameras. SAM 2.1 keeps the bright base that rembg drops and leaves out the painting, but room 2’s hull still fails, so its cameras disagree too. On takes 4 and 5 SAM 2.1 changes nothing measurable. The pipeline stays on rembg and checks that the hull holds VGGT’s points. Below 60 % at votes of 90, 75 and 60 %, it keeps the fused mesh.</p>
 </div>
 
 
