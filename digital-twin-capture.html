@@ -250,6 +250,8 @@
     <div class="step__text">
       <h3><span class="step__n">1</span> Original recording</h3>
       <p><a href="https://apps.apple.com/us/app/stray-scanner/id1557051662" rel="noopener" target="_blank">Stray Scanner</a> on an iPhone 14 Pro, held by hand, one circle around the pot.</p>
+    </div>
+    <div class="step__wide">
       <div class="scroll"><table>
         <tbody>
           <tr><td>Length</td><td>30.3 s</td></tr>
@@ -258,8 +260,6 @@
           <tr><td>Camera poses</td><td>ARKit, one per frame</td></tr>
         </tbody>
       </table></div>
-    </div>
-    <div class="step__wide">
       <p><b>Capture checks.</b> Nine rule-based checks grade each recording. Eight run after the LiDAR fusion, before VGGT. The ninth compares the VGGT and ARKit cameras after step 2. The checks warn but do not stop the processing.</p>
       <div class="scroll"><table>
         <thead><tr><th>Check</th><th>This recording</th><th>Limit</th><th>Result</th></tr></thead>
@@ -285,6 +285,8 @@
       <h3><span class="step__n">2</span> Shape and scale</h3>
       <p><b>LiDAR fusion</b> merges the depth maps along the ARKit poses into a coarse surface on a 4 mm grid. It gives the table plane and the object frame (meters, Z up, origin on the table under the point the cameras look at).</p>
       <p><b>VGGT-1B</b> predicts depth and a camera for each of 24 sharp frames from around the object, without scale. A similarity fit to the ARKit cameras puts them in meters, 7.8 mm RMS apart. Then rembg picks the object’s pixels, and their confident depth gives 62,557 points in the object frame. The footprint is 130 × 80 mm with the handle and spout. The step takes 18 s and 5.2 GB on one GPU.</p>
+    </div>
+    <div class="step__wide">
       <div class="scroll"><table>
         <thead><tr><th>Height of the pot</th><th class="num">mm</th></tr></thead>
         <tbody>
@@ -309,6 +311,8 @@
         <li>at least 10 mm above the table,</li>
         <li>inside the object mask in at least 80 % of the frames that see it (rembg’s mask, kept where the object’s points project).</li>
       </ul>
+    </div>
+    <div class="step__wide">
       <div class="scroll"><table>
         <tbody>
           <tr><td>Object-mask PSNR, 76 held-out frames, fitted cameras</td><td class="num">20.8 dB</td></tr>
