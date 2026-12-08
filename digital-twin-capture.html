@@ -259,23 +259,33 @@
 <h2 id="overnight">Steps to the current asset</h2>
 <p>How the pot’s look and its lid changed, step by step. Each frame below is the Isaac Sim check of take 4 at the same moment, with the lid open. Each step is a test further down. Nothing is checked against the real pot yet.</p>
 <figure>
-  <img src="media/capture-moka-pot-steps-isaac.jpg?v=3" alt="Six frames of the moka pot in Isaac Sim with the lid open, in a grid of three by two, labeled A to F. A, fused depth and a thin lid: a crumpled shell with holes and a ragged sheet for a lid. B, depth training and a voxel lid: straighter walls but drips, and a lumpy lid. C, visual hull and exact lid: a clean pot body and a solid disc with the knob, with fan-shaped shading on the flat cut faces. D, sharp edges: a crisp rim, fans still on the cut faces. E, plain cut faces. F, mask holes filled: the same as E, the asset on this page now." width="1443" height="1490" loading="lazy">
-  <figcaption>Take 4 in Isaac Sim, lid open, after each step. Red boxes in D–F mark what changed from the panel before. F is the asset on this page now.</figcaption>
-</figure>
-<figure>
-  <img src="media/capture-moka-pot-steps-closeup.jpg?v=1" alt="Close-ups in three rows. Row one, C and D: the lid's rim band and the body's top edge are soft in C and crisp in D. Row two, D and E: the flat cut faces of the lid and the body show fan-shaped streaks of light in D and are plain in E. Row three, E and F, on the mesh seen from the handle side: in E a dark groove runs behind the handle; in F it is filled, and red marks where the surface moved, up to 3.7 mm." width="1182" height="2446" loading="lazy">
-  <figcaption>Close-ups of steps D to F. Top, the edges sharpen. Middle, the cut faces go plain. Bottom, on the mesh, the groove behind the handle fills (red, up to 3.7 mm).</figcaption>
+  <img src="media/capture-moka-pot-steps-isaac.jpg?v=4" alt="Three frames of the moka pot in Isaac Sim with the lid open, labeled A to C. A, fused depth and a thin lid: a crumpled shell with holes and a ragged sheet for a lid. B, depth training and a voxel lid: straighter walls but drips, and a lumpy lid. C, the visual hull and an exact lid, the asset now: a clean pot body and a solid disc with the knob." width="1443" height="739" loading="lazy">
+  <figcaption>Take 4 in Isaac Sim, lid open, after each step. C is the asset on this page now.</figcaption>
 </figure>
 <div class="scroll"><table>
   <thead><tr><th>Step</th><th>Change</th><th>Result</th><th>Test</th></tr></thead>
   <tbody>
     <tr><td>A → B</td><td>The splats also fit the LiDAR depth. The lid is cut from voxels as a solid</td><td>Straighter walls, but drips, a hole and a ragged lid remain</td><td><a href="#test-8">8</a></td></tr>
-    <tr><td>B → C</td><td>The mesh is carved from the object masks (visual hull). The lid is cut exactly from it</td><td>Clean walls, waist, handle and knob. A solid lid with the knob</td><td><a href="#test-9">9</a>, <a href="#test-10">10</a></td></tr>
-    <tr><td>C → D</td><td>Edges sharper than 60° keep their shading</td><td>A crisp rim. Fans of light remain on the cut faces</td><td><a href="#test-11">11</a></td></tr>
-    <tr><td>D → E</td><td>The cut faces take one color</td><td>Plain cut faces</td><td><a href="#test-11">11</a></td></tr>
-    <tr><td>E → F</td><td>Holes in the masks are filled before carving</td><td>The groove behind the handle fills (+4.7 cm³)</td><td><a href="#test-13">13</a></td></tr>
+    <tr><td>B → C</td><td>The mesh is carved from the object masks (visual hull). The lid is cut exactly from it</td><td>Clean walls, waist, handle and knob. A solid lid with the knob. Three smaller fixes follow (ablations below)</td><td><a href="#test-9">9</a>, <a href="#test-10">10</a></td></tr>
   </tbody>
 </table></div>
+<h3 id="ablations">Ablations</h3>
+<p>Three smaller fixes on top of step C. Each pair shows the current asset without the fix and with it. Red boxes mark where they differ.</p>
+<p><b>1. Sharp edges.</b> Without the fix, each vertex has one normal, the average of all faces around it, so the shading blurs across the edges. With it, each corner of a triangle averages only the faces within 60° of its own, so the lid’s rim and the body’s top edge stay sharp (<a href="#test-11">Test 11</a>).</p>
+<figure>
+  <img src="media/capture-moka-pot-ablation-edges.jpg?v=1" alt="Close-up of the open lid and the body's top edge in Isaac Sim, without and with the fix. Without it, the lid's rim band and the body's top edge are soft and blend into the faces around them. With it, both edges are crisp." width="1182" height="766" loading="lazy">
+  <figcaption>The lid’s rim band and the body’s top edge, without and with the fix.</figcaption>
+</figure>
+<p><b>2. One color on the cut faces.</b> Without the fix, the flat cut faces take the colors of the rim vertices, which streak along their long thin triangles into fans of light. With it, each cut face takes its part’s median color (<a href="#test-11">Test 11</a>).</p>
+<figure>
+  <img src="media/capture-moka-pot-ablation-cutcolor.jpg?v=1" alt="Close-up of the open lid and the body's top in Isaac Sim, without and with the fix. Without it, both flat cut faces show fan-shaped streaks of light. With it, both are plain." width="1182" height="766" loading="lazy">
+  <figcaption>The cut faces of the lid and the body, without and with the fix.</figcaption>
+</figure>
+<p><b>3. Mask holes filled.</b> Without the fix, rembg drops dark parts such as the black handle from some masks, and the vote carves a groove behind the handle. With it, each mask’s holes are filled before carving. The volume grows by 4.7 cm³, and the surface moves by up to 3.7 mm (<a href="#test-13">Test 13</a>).</p>
+<figure>
+  <img src="media/capture-moka-pot-ablation-maskfill.jpg?v=1" alt="The visual hull seen from the handle side, without and with the fix. Without it, a dark groove runs behind the handle. With it, the groove is filled, and red marks where the surface moved, up to 3.7 mm." width="913" height="766" loading="lazy">
+  <figcaption>The visual hull from the handle side, without and with the fix. Red marks where the surface moved.</figcaption>
+</figure>
 <p><b>Not visible in the frames.</b> The splats on the web train alone after the cut (<a href="#test-12">Test 12</a>). Take 5 runs the whole pipeline and gives the same shape within about 1 mm (<a href="#test-13">Test 13</a>). The hinge moves when the lid would swing into the body (<a href="#test-14">Test 14</a>). On poor recordings the pipeline keeps the older mesh (<a href="#test-15">Test 15</a>).</p>
 <p><b>Machines.</b> The RTX 5090 of the lab (shared), an RTX 3090 at ʻIolani, NCSA Delta (A100), UH’s KOA cluster (V100) and a MacBook Pro (M4 Pro) for the hull.</p>
 
@@ -706,7 +716,7 @@
   <h3>Test 10. Lid cut exactly from the closed mesh</h3>
   <p><b>Change.</b> The lid is the part of the closed hull inside a cylinder above the seam, cut by Boolean operations (manifold3d). Before, the shell was filled voxel by voxel (1.2 mm) and the lid was cut from the voxels.</p>
   <div class="scroll"><table>
-    <thead><tr><th></th><th>Voxel solid (step B)</th><th>Exact cut (steps C–F)</th></tr></thead>
+    <thead><tr><th></th><th>Voxel solid (step B)</th><th>Exact cut (step C)</th></tr></thead>
     <tbody>
       <tr><td>Surface</td><td>Re-meshed from voxels, with terraces</td><td>The hull’s own surface</td></tr>
       <tr><td>Lid</td><td>A ragged piece, 15,112 triangles</td><td>A disc with the knob, 16,674 triangles</td></tr>
@@ -726,13 +736,13 @@
 
 <div class="test" id="test-11">
   <h3>Test 11. Shading of the cut faces and edges</h3>
-  <p><b>Change.</b> Two changes to the USD asset, steps C to E in the figure at the top of <a href="#overnight">Steps to the current asset</a>. First, each corner of a triangle gets a normal that averages only the faces within 60° of its own, instead of one normal per vertex. Then the flat cut faces take one color, the median of their part.</p>
+  <p><b>Change.</b> Two changes to the USD asset, ablations 1 and 2 under <a href="#ablations">Steps to the current asset</a>. First, each corner of a triangle gets a normal that averages only the faces within 60° of its own, instead of one normal per vertex. Then the flat cut faces take one color, the median of their part.</p>
   <div class="scroll"><table>
-    <thead><tr><th>Step</th><th>Cut faces</th><th>Rim</th></tr></thead>
+    <thead><tr><th>Shading</th><th>Cut faces</th><th>Rim</th></tr></thead>
     <tbody>
-      <tr><td>C, one normal per vertex</td><td>Fans of light and dark</td><td>Blurred</td></tr>
-      <tr><td>D, normals within 60°</td><td>Color streaks along the long triangles</td><td>Sharp</td></tr>
-      <tr><td>E, one color on the cut faces</td><td>Plain</td><td>Sharp</td></tr>
+      <tr><td>One normal per vertex</td><td>Fans of light and dark</td><td>Blurred</td></tr>
+      <tr><td>Normals within 60°</td><td>Color streaks along the long triangles</td><td>Sharp</td></tr>
+      <tr><td>Normals within 60° and one color on the cut faces (now)</td><td>Plain</td><td>Sharp</td></tr>
     </tbody>
   </table></div>
   <p class="verdict">This changes the look only. The simulator does not use normals or colors. A unit test checks the normals: a box keeps its face normals, and a sphere’s normals stay within 0.7° of the true ones.</p>
@@ -758,7 +768,7 @@
 
 <div class="test" id="test-13">
   <h3>Test 13. Mask holes filled, and a second recording</h3>
-  <p><b>Change.</b> rembg drops dark parts, such as the black handle, from some masks, so the vote carved a groove behind the handle along the rays through those holes (up to 3.7 mm deep, close-up at the top). Each mask’s holes are now filled before carving. A real gap, such as the handle loop, shows as background in most views and still goes. Then take 5, another recording of the same pot, ran through the whole upload pipeline.</p>
+  <p><b>Change.</b> rembg drops dark parts, such as the black handle, from some masks, so the vote carved a groove behind the handle along the rays through those holes (up to 3.7 mm deep, <a href="#ablations">ablation 3</a>). Each mask’s holes are now filled before carving. A real gap, such as the handle loop, shows as background in most views and still goes. Then take 5, another recording of the same pot, ran through the whole upload pipeline.</p>
   <div class="scroll"><table>
     <thead><tr><th>Visual hull</th><th class="num">Holes in the masks</th><th class="num">Holes filled (now)</th></tr></thead>
     <tbody>
