@@ -131,7 +131,7 @@ window.DT_BASE = window.DT_API + "/files/" + encodeURIComponent(window.DT_ID) + 
 <p id="obj-offline" class="note" hidden>The processing server is offline right now, so this upload cannot be shown. It runs on Pavel’s computer; try again later.</p>
 <p id="obj-progress" class="note" hidden></p>
 <ol class="chain">
-  <li class="step">
+  <li class="step" id="step-1">
     <div class="step__visual">
       <video id="v-original" class="clip clip--portrait" controls muted playsinline loop preload="metadata"></video>
       <p class="dl" id="dl-original"></p>
@@ -142,27 +142,37 @@ window.DT_BASE = window.DT_API + "/files/" + encodeURIComponent(window.DT_ID) + 
       <div id="obj-checks"></div>
     </div>
   </li>
-  <li class="step">
+  <li class="step" id="step-2">
+    <div class="step__visual">
+      <div class="viewer" id="points-view"><p class="viewer__status" role="status">Loading the points…</p></div>
+    </div>
+    <div class="step__text">
+      <h3><span class="step__n">2</span> Shape and scale</h3>
+      <p>VGGT-1B on 24 sharp frames, put in metres by a fit of its cameras onto the phone’s ARKit cameras.</p>
+      <p id="obj-shape"></p>
+    </div>
+  </li>
+  <li class="step" id="step-3">
     <div class="step__visual">
       <video id="v-object" class="clip clip--portrait" controls muted playsinline loop preload="metadata"></video>
       <p class="dl" id="dl-object"></p>
     </div>
     <div class="step__text">
-      <h3><span class="step__n">2</span> Background removed</h3>
+      <h3><span class="step__n">3</span> Background removed</h3>
       <p>Background removal (rembg) kept only where the object’s 3D points project into each frame.</p>
     </div>
   </li>
-  <li class="step">
+  <li class="step" id="step-4">
     <div class="step__visual">
-      <div class="viewer" id="points-view"><p class="viewer__status" role="status">Loading the points…</p></div>
+      <div class="viewer" id="splat-view"><p class="viewer__status" role="status">Loading the splats…</p></div>
     </div>
     <div class="step__text">
-      <h3><span class="step__n">3</span> Shape and scale</h3>
-      <p>VGGT-1B on 24 sharp frames, put in metres by a fit of its cameras onto the phone’s ARKit cameras.</p>
-      <p id="obj-shape"></p>
+      <h3><span class="step__n">4</span> Gaussian splats</h3>
+      <p>gsplat, 30,000 steps on every third frame, scored on held-out frames inside the object.</p>
+      <p id="obj-splats"></p>
     </div>
   </li>
-  <li class="step">
+  <li class="step" id="step-5">
     <div class="step__visual">
       <div class="viewer" id="mesh-view"><p class="viewer__status" role="status">Loading the mesh…</p></div>
       <div class="lid-controls">
@@ -173,22 +183,12 @@ window.DT_BASE = window.DT_API + "/files/" + encodeURIComponent(window.DT_ID) + 
       </div>
     </div>
     <div class="step__text">
-      <h3><span class="step__n">4</span> Mesh and joint</h3>
+      <h3><span class="step__n">5</span> Mesh and joint</h3>
       <p>A Poisson surface through the points. Claude proposed the moving part from four views; the hinge is the red line.</p>
       <p id="obj-joint"></p>
     </div>
   </li>
-  <li class="step">
-    <div class="step__visual">
-      <div class="viewer" id="splat-view"><p class="viewer__status" role="status">Loading the splats…</p></div>
-    </div>
-    <div class="step__text">
-      <h3><span class="step__n">5</span> Gaussian splats</h3>
-      <p>gsplat, 30,000 steps on every third frame, scored on held-out frames inside the object.</p>
-      <p id="obj-splats"></p>
-    </div>
-  </li>
-  <li class="step">
+  <li class="step" id="step-6">
     <div class="step__visual">
       <video id="v-isaac" class="clip" controls muted playsinline loop preload="metadata"></video>
       <p class="dl" id="dl-isaac"></p>

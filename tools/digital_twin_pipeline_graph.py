@@ -26,13 +26,13 @@ PAD_TOP, PAD_BOT, ROW_GAP = 10, 10, 34
 # id: (step number or None, title, detail text, link, kind)
 NODES = {
     "rec":    (1, "Recording", "An iPhone video with LiDAR depth and ARKit camera poses, graded by 9 capture checks", "#step-1", "step"),
-    "lidar":  (None, "LiDAR fusion", "The table plane and the object’s frame, in metres", "#step-3", "sub"),
-    "vggt":   (None, "VGGT-1B", "Depth and cameras for 24 frames, fitted to the ARKit cameras; rembg keeps the object’s pixels", "#step-3", "sub"),
-    "points": (3, "Shape and scale", "The object’s points in metres: height and footprint", "#step-3", "step"),
-    "masks":  (2, "Background removed", "rembg on each frame, kept where the object’s points project", "#step-2", "step"),
+    "lidar":  (None, "LiDAR fusion", "The table plane and the object’s frame, in metres", "#step-2", "sub"),
+    "vggt":   (None, "VGGT-1B", "Depth and cameras for 24 frames, fitted to the ARKit cameras; rembg keeps the object’s pixels", "#step-2", "sub"),
+    "points": (2, "Shape and scale", "The object’s points in metres: height and footprint", "#step-2", "step"),
+    "masks":  (3, "Background removed", "rembg on each frame, kept where the object’s points project", "#step-3", "step"),
     "mass":   (None, "Mass", "Claude estimates it from 4 views and the mesh’s size", "#step-6", "claude"),
-    "mesh":   (4, "Mesh and lid joint", "Poisson mesh; Claude marks the hinge and the lid on 4 views", "#step-4", "step"),
-    "splats": (5, "Gaussian splats", "gsplat on the frames and ARKit cameras, inside the masks, from the object’s points", "#step-5", "step"),
+    "mesh":   (5, "Mesh and lid joint", "Poisson mesh; Claude marks the hinge and the lid on 4 views", "#step-5", "step"),
+    "splats": (4, "Gaussian splats", "gsplat on the frames and ARKit cameras, inside the masks, from the object’s points", "#step-4", "step"),
     "asset":  (6, "Physics check", "Mesh, joint and mass as a USD asset; Isaac Sim tests it", "#step-6", "step"),
     "out":    (None, "Results", None, None, "out"),
 }
