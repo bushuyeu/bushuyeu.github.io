@@ -295,7 +295,7 @@
   <thead><tr><th>Method</th><th>Result</th></tr></thead>
   <tbody>
     <tr><td>Apple Object Capture (RealityKit, on the Mac)</td><td>A mesh in 44 s, but its cameras fit ARKit with 126 mm RMS error, so it cannot be placed in the object frame</td></tr>
-    <tr><td>Visual hull on the six meeting-room recordings (from their earlier splat runs)</td><td>The pot mostly carved away, 0.1–114 cm³ against 366 cm³. The cameras and masks disagree. The pipeline now checks that the hull holds VGGT’s points (85 % on takes 4 and 5, 0–32 % here) and keeps the fused mesh when it does not</td></tr>
+    <tr><td>Visual hull on the six meeting-room recordings</td><td>The pot mostly carved away, 0.1–114 cm³ against 366 cm³. rembg misses the bright base against the white wall in most frames, so the vote removes it. Retraining rooms 2 and 6 with tonight’s settings gives the same. The pipeline now checks that the hull holds VGGT’s points (85 % on takes 4 and 5, 0–32 % here) and keeps the fused mesh when it does not</td></tr>
     <tr><td>2DGS mesh</td><td>Open3D crashed while fusing its depth, on two machines. No mesh to compare</td></tr>
     <tr><td>Carving the hull with LiDAR and fused splat depth (10 mm margin)</td><td>44 of 364,410 cells removed</td></tr>
     <tr><td>Carving the hull with LiDAR alone</td><td>7,445 cells removed, the knob among them</td></tr>
@@ -309,7 +309,7 @@
   <thead><tr><th>Finding</th><th>Numbers</th><th>Where</th></tr></thead>
   <tbody>
     <tr><td><b>The pipeline runs end to end.</b> Nothing is measured on the real pot yet, so shape, mass and motion are not checked.</td><td>Take 4 splats score 21.2 dB inside the object mask at fitted held-out cameras, 16.3 dB at ARKit cameras. The simulator drives a solid lid.</td><td>Steps 1–5</td></tr>
-    <tr><td><b>Recording conditions matter.</b> Distance, angle and speed changed together, so the cause is not isolated.</td><td>Only takes 4 and 5 pass every check (about 25 cm, 25–40° down, one slow circle). Six meeting-room recordings (36–46 cm, low angles) score 13.1–16.5 dB. Take 4 scores 19.2 dB with the background removed before training (Test 1).</td><td><a href="#step-1">Step 1</a></td></tr>
+    <tr><td><b>Recording conditions matter.</b> Distance, angle and speed changed together, so the cause is not isolated.</td><td>Only takes 4 and 5 pass every check (about 25 cm, 25–40° down, one slow circle). Six meeting-room recordings (36–46 cm, low angles) scored 13.1–16.5 dB with the object cut out before training. With tonight’s training (whole frames, LiDAR depth), rooms 2 and 6 score 20.6 and 19.7 dB. Take 4 scores 19.2 dB with the background removed before training (Test 1).</td><td><a href="#step-1">Step 1</a></td></tr>
     <tr><td><b>Cutting the object out after reconstruction scored higher on these recordings.</b></td><td>Splats +1.6 dB on take 4 and +2.3–2.6 dB on the first recording. VGGT’s cameras are 2.4 times closer to ARKit with full frames.</td><td><a href="#test-1">Tests 1</a>, <a href="#test-2">2</a></td></tr>
     <tr><td><b>On this shiny pot, the masks give a cleaner mesh than depth.</b> A visual comparison, not a measured accuracy.</td><td>The visual hull from 606 masks is closed and shows the walls, the waist, the handle and the knob. The mesh from fused splat depth has drips and holes.</td><td><a href="#step-4">Step 4</a></td></tr>
     <tr><td><b>Two recordings give the same hull within about 1 mm.</b> Repeatability, not accuracy.</td><td>Take 4 and take 5: heights 131.0 and 130.7 mm, volumes 366.3 and 363.4 cm³, mean surface distance 0.86 mm.</td><td><a href="#overnight">Overnight</a></td></tr>
@@ -762,7 +762,7 @@
     <tr><td>The joint range is a typical value</td><td>The recordings show the lid closed only.</td><td>Measure the opening range (A6)</td></tr>
     <tr><td>The hinge direction is a rule</td><td>The axis follows the rim at Claude’s marks. The real hinge is not measured yet (Test 7).</td><td>Measure the hinge (A6)</td></tr>
     <tr><td>The mesh accuracy is not measured</td><td>The hull cannot see hollows that no outline shows, and no outline carves the space just above the rim. The bottom is flat.</td><td>Calipers, a view from above, 2DGS, MILo (A5)</td></tr>
-    <tr><td>The hull needs consistent cameras</td><td>On the meeting-room recordings the hull fails the point check, and the pipeline falls back to the fused mesh with its drips.</td><td>The recording rules, A4</td></tr>
+    <tr><td>The hull is only as good as the masks</td><td>On the meeting-room recordings rembg misses the bright base against the white wall, the hull fails the point check, and the pipeline falls back to the fused mesh with its drips.</td><td>SAM 2.1 masks (A3)</td></tr>
     <tr><td>The splats blur fine detail</td><td>The printed logo blurs.</td><td>PPISP, FlashSplat (A8)</td></tr>
     <tr><td>The first recording was too close</td><td>About 17 cm, so the LiDAR helped little. Later recordings varied in distance, angle and speed, and only takes 4 and 5 pass every check.</td><td>The recording rules, A4</td></tr>
   </tbody>
