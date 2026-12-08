@@ -402,24 +402,24 @@
 
 <div class="test" id="test-7">
   <h3>Test 7 — We replaced Claude Fable with Astra</h3>
-  <p><b>Change.</b> The two model steps of the pipeline, the joint proposal (step 4) and the mass estimate (step 6), go to Astra (OpenAI’s gpt-6-astra, through Codex) instead of Claude Fable (through Claude Code). Both get the same four views, the same prompt and the same answer format, and the joint marks are lifted to 3D by the same code. Recordings: take 4, take 5 and the first one. Astra’s account reached its usage limit after three of its six calls; the rest follows when the limit resets.</p>
+  <p><b>Change.</b> The two model steps of the pipeline, the joint proposal (step 4) and the mass estimate (step 6), go to Astra (OpenAI’s gpt-6-astra, through Codex) instead of Claude Fable (through Claude Code). Both get the same four views, the same prompt and the same answer format, and the joint marks are lifted to 3D by the same code. Three recordings: take 4, take 5 and the first one.</p>
   <figure>
-    <img src="media/capture-moka-pot-test-models.jpg?v=1" alt="The moka pot's points from the side and from above, with two hinge lines drawn over them, red for Claude Fable and blue for Astra. The two lines almost coincide; both start at the top of the handle and run along the handle for about 50 mm." width="800" height="370" loading="lazy">
-    <figcaption>Take 4: the hinge each model proposed, lifted to 3D, over the pot’s points (mm). Red: Claude Fable. Blue: Astra.</figcaption>
+    <img src="media/capture-moka-pot-test-models.jpg?v=2" alt="The moka pot's points from the side and from above for take 4 and take 5, with each model's hinge drawn as a short line with dots at its ends, red for Claude Fable and blue for Astra. On both recordings the two lines nearly coincide at the top of the handle. On take 4 they are short and point along the handle; on take 5 they are longer and run across it." width="810" height="756" loading="lazy">
+    <figcaption>The hinge each model proposed, lifted to 3D, over the pot’s points (mm). Red: Claude Fable. Blue: Astra. Top: take 4. Bottom: take 5.</figcaption>
   </figure>
   <div class="scroll"><table>
     <thead><tr><th></th><th>Claude Fable</th><th>Astra</th></tr></thead>
     <tbody>
-      <tr><td>Take 4: moving part</td><td>lid, revolute, 0–100°</td><td>lid with the black knob, revolute, 0–90°</td></tr>
-      <tr><td>Take 4: the two hinges</td><td colspan="2">axes 6° apart; midpoints 1.4 mm apart</td></tr>
-      <tr><td>Take 4: time for the joint</td><td>6.4 min</td><td>3.3 min</td></tr>
-      <tr><td>Take 4: mass</td><td>270 g (220–370), weight even</td><td>350 g (240–500), weight towards the base</td></tr>
-      <tr><td>Take 5: mass</td><td>270 g (210–360), weight even</td><td>300 g (220–420), weight towards the base</td></tr>
-      <tr><td>Take 5: moving part</td><td>lid, revolute, 0–100°</td><td>not run yet (usage limit)</td></tr>
-      <tr><td>First recording: mass</td><td>380 g (270–480), weight even</td><td>not run yet (usage limit)</td></tr>
+      <tr><td>Take 4: moving part</td><td>lid, revolute, 0–100°</td><td>lid with the knob, revolute, 0–90°</td></tr>
+      <tr><td>Take 5: moving part</td><td>lid, revolute, 0–100°</td><td>lid with the knob, revolute, 0–100°</td></tr>
+      <tr><td>First recording: moving part</td><td>lid, revolute, 0–100°</td><td>lid, revolute, 0–110°; no hinge marked in any view</td></tr>
+      <tr><td>The two hinges, take 4 / take 5</td><td colspan="2">axes 6° / 8.5° apart; midpoints 1.4 / 4.4 mm apart</td></tr>
+      <tr><td>Time for the joint (three recordings)</td><td>3.0–6.4 min</td><td>3.0–3.3 min</td></tr>
+      <tr><td>Mass: take 4 / take 5 / first</td><td>270 / 270 / 380 g, weight even</td><td>350 / 300 / 400 g, weight towards the base</td></tr>
+      <tr><td>Time for the mass</td><td>0.7–1.1 min</td><td>1.3–1.9 min</td></tr>
     </tbody>
   </table></div>
-  <p class="verdict">On the joint the two models agree almost exactly: the same part, a revolute hinge, and hinge lines 6° apart with their midpoints 1.4 mm apart; Astra was twice as fast. The agreement hides an error they share. The lifted hinge runs along the handle and is about 50 mm long, while the real pin is about 14 mm long and runs across the handle, about 75° from the line found. The models put their marks in the right place, the top of the handle, but lifting the marks with depth and fitting a line is too coarse for a pin this short. Next: take the axis direction from the pot’s geometry (across the handle, in the plane of the rim) and only its position from the marks. On the mass the models differ: Astra says 300–350 g with the weight towards the base, Fable 270–380 g spread evenly, and Fable’s estimates for this one pot ranged from 240 to 410 g across all of tonight’s runs. Neither can be checked until the pot is weighed.</p>
+  <p class="verdict">On the joint the two models agree: the same part and joint type, and, where both marked the hinge, lines 6–9° apart with midpoints 1–4 mm apart. Astra was up to twice as fast, but on the first recording it marked no hinge points at all, so no hinge could be built from its answer. The agreement does not make the hinge right. The real pin runs across the handle, tangent to the rim. On take 5 and the first recording the lifted hinge is 8–15° from that direction but 28–53 mm long, much longer than a pin; on take 4 it is the length of a pin but about 64° off, close to running along the handle. The models mark the right place, the top of the handle; lifting a few marks with depth and fitting a line gives an unstable direction. Next: take the axis direction from the pot’s geometry (across the handle, in the plane of the rim) and only the position from the marks. On the mass the models differ consistently: Astra 300–400 g with the weight towards the base, which fits a moka pot’s thick boiler; Fable 270–380 g spread evenly, and its estimates for this pot ranged from 240 to 410 g across all of tonight’s runs. Neither can be checked until the pot is weighed.</p>
 </div>
 
 
@@ -470,7 +470,7 @@
   <li><b>One object.</b> Every number here comes from recordings of one moka pot; the tests use the first one. They show what to look at; they are not general results.</li>
   <li><b>The mass is not measured.</b> The study uses 400 g; uploads use Claude’s estimate, which gave 240, 290 and 410 g for the same pot in three runs. A kitchen scale settles it. The inertia assumes a thin shell of even thickness.</li>
   <li><b>The joint range is a typical value.</b> The recordings show the lid closed only.</li>
-  <li><b>The hinge runs the wrong way.</b> It sits at the top of the handle, as on the real pot, but its axis runs along the handle instead of across it (Test 7), so in the 3D view and in the simulator the lid turns about the wrong line.</li>
+  <li><b>The hinge direction is not reliable.</b> The hinge sits at the top of the handle, as on the real pot, but in the take 4 pipeline above its axis is about 64° off the direction across the handle, so in the 3D view and in the simulator the lid turns about the wrong line. On two other recordings it is within 15° (Test 7).</li>
   <li><b>The first recording was too close</b> (about 17 cm) for the LiDAR to help much; the later ones follow the recording rules.</li>
   <li><b>Thin parts are rough.</b> The mesh is not closed, and the handle and knob have holes and streaks. The splats look better but blur the printed logo.</li>
 </ul>
