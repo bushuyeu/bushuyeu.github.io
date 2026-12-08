@@ -1,6 +1,6 @@
 """Build the pipeline graph for digital-twin-capture.html: two inline SVGs, both top-down
 (desk: three wide columns; tall: three narrow columns for phones). The five numbered steps run straight down the
-middle column; the helpers (LiDAR fusion, VGGT, mass) and the results sit beside them.
+middle column; the helpers (LiDAR fusion, VGGT) sit beside them.
 
     uv run --with pillow python tools/digital_twin_pipeline_graph.py > /tmp/graph.html
     (then paste it between <figure class="pg-figure"> and <figcaption> in digital-twin-capture.html)
@@ -31,10 +31,8 @@ NODES = {
     "vggt":   (None, "VGGT-1B", "Depth and cameras for 24 frames, fitted to the ARKit cameras; rembg keeps the object’s pixels", "#step-2", "sub"),
     "points": (2, "Shape and scale", "The object’s points in meters: height and footprint", "#step-2", "step"),
     "splats": (3, "Gaussian splats", "gsplat on the whole frames and ARKit cameras; the object is cut out with masks afterwards", "#step-3", "step"),
-    "mass":   (None, "Mass", "Entered with the upload; if not, Claude Fable estimates it from 4 views and the object’s size", "#step-5", "claude"),
     "mesh":   (4, "Mesh and lid joint", "A visual hull from the masks, colored from the photos; Claude marks the hinge and the lid on 4 views", "#step-4", "step"),
     "asset":  (5, "Physics check", "Mesh, joint and mass as a USD asset; Isaac Sim tests it", "#step-5", "step"),
-    "out":    (None, "Results", None, None, "out"),
 }
 OUT_LINKS = [("3D views below", "#pipeline"), ("VR headset", "/digital-twin-capture-vr")]
 LANE_LABEL = "whole frames and ARKit cameras"
@@ -44,9 +42,9 @@ GRID = [  # (node, row, column, wide): steps 1-5 in the middle column
     ("rec", 1, 1, True),
     ("lidar", 2, 0, False), ("vggt", 2, 2, False),
     ("points", 3, 1, False),
-    ("splats", 4, 1, False), ("mass", 4, 2, False),
+    ("splats", 4, 1, False),
     ("mesh", 5, 1, False),
-    ("out", 6, 0, False), ("asset", 6, 1, False),
+    ("asset", 6, 1, False),
 ]
 
 MODES = {
@@ -162,28 +160,22 @@ def build(name):
         return (f"M{x1:.1f},{y1:.1f} L{lx + r:.1f},{y1:.1f} Q{lx:.1f},{y1:.1f} {lx:.1f},{y1 + r:.1f} "
                 f"L{lx:.1f},{yy - r:.1f} Q{lx:.1f},{yy:.1f} {lx + r:.1f},{yy:.1f} L{b['x'] - 1.5:.1f},{yy:.1f}")
 
-    out_c = B["out"]["x"] + B["out"]["w"] / 2
     edges = [
         down(bot(B["rec"], -B["rec"]["w"] * 0.3), top(B["lidar"])),    # LiDAR depth and poses
         down(bot(B["rec"], B["rec"]["w"] * 0.3), top(B["vggt"])),       # frames and ARKit poses (for the fit)
         down(bot(B["lidar"]), top(B["points"], -side)),                 # the object frame
         down(bot(B["vggt"]), top(B["points"], side)),                   # depth, cameras, rembg masks
         down(bot(B["points"]), top(B["splats"])),                       # starting points, the object's points for the cut
-        side_down(B["points"], 0.35, colx[2] + cw / 2, B["mass"], r=rr, left=False),   # height, footprint, mesh size
         around_right(B["points"], 0.75, B["mesh"], rr),                 # VGGT's point maps lift Claude's marks
         lane_to(B["splats"], 0.3),                                      # whole frames and ARKit cameras
         down(bot(B["splats"]), top(B["mesh"])),                         # the splat run's fitted cameras and masks -> the mesh
         down(bot(B["mesh"]), top(B["asset"])),                          # mesh and joint
-        down_then_side(bot(B["mass"]), B["asset"]),                     # the mass
-        side_down(B["splats"], 0.75, out_c - side * 0.6, B["out"]),     # splats for the views and VR
-        side_down(B["mesh"], 0.5, out_c + side * 0.6, B["out"]),        # mesh split by the joint, for the views and VR
-        f"M{B['asset']['x']:.1f},{ym(B['asset']):.1f} L{B['out']['x'] + B['out']['w'] + 1.5:.1f},{ym(B['out']):.1f}",  # clip
     ]
 
     label = ("The pipeline: the recording's LiDAR depth gives the object's frame; VGGT gives depth and cameras fitted to "
              "ARKit; together they give the object's points in meters. Gaussian splats are trained on the whole frames and "
-             "the object is cut out with masks afterwards; the masks and the fitted cameras give the mesh, a visual hull. Claude marks the lid's hinge. The mass is entered with "
-             "the upload, or Claude Fable estimates it. The mesh, joint and mass make the physics asset that Isaac Sim tests.")
+             "the object is cut out with masks afterwards; the masks and the fitted cameras give the mesh, a visual hull. Claude marks the lid's hinge."
+             " The mesh, joint and mass make the physics asset that Isaac Sim tests.")
     out = [f'<svg class="pg pg--{name}" viewBox="0 0 {W} {H:.0f}" width="{W}" height="{H:.0f}" aria-labelledby="pg-title-{name}">',
            f'<title id="pg-title-{name}">{label}</title>',
            f'<defs><marker id="pg-arrow-{name}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" '
