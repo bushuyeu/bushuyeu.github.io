@@ -74,6 +74,7 @@
   .step__n { display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: 50%;
              background: var(--ink); color: var(--bg); font-size: 0.8em; font-weight: 600; flex: none; }
   .step__text > * + * { margin-top: 0.8em; }
+  .step__visual > .viewer + figure { margin-top: 1.2em; }
   .prose .chain .step__wide { grid-column: 1 / -1; }   /* tables under the picture, across the whole step */
   .step__wide > * + * { margin-top: 0.8em; }
   .clip { display: block; width: 100%; height: auto; border-radius: 10px; background: #f5f5f7; }
@@ -205,6 +206,7 @@
     <tbody>
       <tr><td>2DGS</td><td>Gaussian splats flattened into discs, so their depth and normals agree better (Ablation 8)</td></tr>
       <tr><td>AbsGS</td><td>A training rule that adds Gaussians where the absolute image gradient is high (Ablation 8)</td></tr>
+      <tr><td>Adam</td><td>The optimizer that updates the Gaussians from the gradients of the loss</td></tr>
       <tr><td>Antialiasing</td><td>Rendering that spreads Gaussians smaller than a pixel, so they do not flicker (Ablation 8)</td></tr>
       <tr><td>ARKit</td><td>The phone’s own tracking of its camera</td></tr>
       <tr><td>Astra</td><td>OpenAI’s gpt-6-astra model, run through Codex in Ablation 7</td></tr>
@@ -220,6 +222,7 @@
       <tr><td>Cut faces</td><td>The flat faces made where the lid is cut from the body</td></tr>
       <tr><td>Delta, KOA</td><td>GPU clusters of NCSA (Illinois) and of the University of Hawaiʻi</td></tr>
       <tr><td>Densification</td><td>Adding and removing Gaussians during training</td></tr>
+      <tr><td>D-SSIM</td><td>1 − SSIM, used as a loss</td></tr>
       <tr><td>F1 (F-score)</td><td>The share of each surface within a distance (such as 5 mm) of the other, precision and recall combined</td></tr>
       <tr><td>Fitted cameras</td><td>Held-out cameras fitted to their photo for 200 steps, with the Gaussians fixed, before scoring</td></tr>
       <tr><td>Fused splat depth</td><td>A mesh made by combining the splats’ rendered depth from many views</td></tr>
@@ -233,8 +236,10 @@
       <tr><td>IoU</td><td>The overlap of two masks, from 0 to 1</td></tr>
       <tr><td>Isaac Sim</td><td>NVIDIA’s robot simulator</td></tr>
       <tr><td>IS-Net, RMBG-1.4</td><td>The mask-model design that rembg uses, and BRIA’s model with that design (Ablation 5)</td></tr>
+      <tr><td>L1 loss</td><td>The mean absolute difference between two images or two depth maps</td></tr>
       <tr><td>LiDAR</td><td>The phone’s depth sensor: 256 × 192 depth values per frame</td></tr>
       <tr><td>LiDAR fusion</td><td>Merging the LiDAR depth maps along the ARKit poses into a coarse surface</td></tr>
+      <tr><td>Loss</td><td>The number that training makes smaller. Here it measures how far a rendered frame is from the photo and the LiDAR depth</td></tr>
       <tr><td>LPIPS</td><td>An image distance from a neural network, closer to human judgment (lower is closer)</td></tr>
       <tr><td>MapAnything</td><td>A model like VGGT that can also take the camera intrinsics, depth and poses (Ablation 6)</td></tr>
       <tr><td>Mask</td><td>The object’s pixels in a frame</td></tr>
@@ -243,6 +248,7 @@
       <tr><td>Normals</td><td>The direction each surface point faces, used for shading</td></tr>
       <tr><td>Object Capture</td><td>Apple’s photogrammetry in RealityKit, on the Mac (Ablation 9)</td></tr>
       <tr><td>Object frame</td><td>Coordinates in meters, Z up, with the origin on the table under the object</td></tr>
+      <tr><td>Opacity</td><td>How much a Gaussian hides what lies behind it, from 0 to 1</td></tr>
       <tr><td>Open3D</td><td>A library for 3D data, used to fuse depth</td></tr>
       <tr><td>PartNet-Mobility</td><td>A dataset of 3D objects with labeled joints</td></tr>
       <tr><td>Pose</td><td>A camera’s position and direction</td></tr>
@@ -356,10 +362,16 @@
   <li class="step" id="step-4">
     <div class="step__visual">
       <div class="viewer" id="splat-view"><p class="viewer__status" role="status">Loading the splats (5.5 MB)…<noscript> The 3D view needs JavaScript.</noscript></p></div>
+      <figure>
+        <img src="media/capture-moka-pot-take4-training.png?v=1" alt="Two plots of take 4's training against the training step, 0 to 30,000. Top, the loss of one training frame falls from 0.19 at the start to about 0.03, with jumps to 0.06 and 0.07 at steps 4,000 and 12,000. Bottom, the number of Gaussians grows from 200,000 to 702,888 by step 16,000 and then stays the same. A separate point at step 30,000 shows the 556,735 Gaussians saved. A dashed line at step 15,000 marks where densification stops." width="682" height="990" loading="lazy">
+        <figcaption>Take 4’s training, from its log, which records every 2,000th step. Each loss is that of the one frame trained at that step, so it changes from frame to frame. At the end, the pipeline drops the almost transparent Gaussians.</figcaption>
+      </figure>
     </div>
     <div class="step__text">
       <h3><span class="step__n">4</span> Gaussian splats</h3>
-      <p>gsplat trains 30,000 steps on 530 whole frames (1440 × 1080), room included, and also fits the LiDAR depth (weight 0.2). It learns view-dependent color and a correction of each ARKit camera. Whole frames score higher than the object cut out on white (<a href="#test-1">Ablation 1</a>), so the pipeline cuts the object out after training, in 3D. A Gaussian stays if it is</p>
+      <p><b>What is trained.</b> About half a million 3D Gaussians, fit to this one video. Nothing carries over to the next object. gsplat starts from 200,000 of VGGT’s scene points and trains 30,000 steps on 530 whole frames (1440 × 1080), room included, one random frame per step. The loss is 0.8 · L1 + 0.2 · D-SSIM on color, plus 0.2 × an L1 loss against the LiDAR depth. The depth term divides each error by the LiDAR depth and uses only high-confidence LiDAR pixels within 1.5 m.</p>
+      <p>Adam updates the Gaussians, their view-dependent color (spherical harmonics, up to degree 3 from step 3,000) and a correction of each ARKit camera. Until step 15,000, densification adds and removes Gaussians. The whole run takes 11–27 minutes on one GPU (27 for take 4 and 11 for take 5, on the shared RTX 5090), plus a 1-minute refinement after the cut.</p>
+      <p><b>The cut.</b> Whole frames score higher than the object cut out on white (<a href="#test-1">Ablation 1</a>), so the pipeline cuts the object out after training, in 3D. A Gaussian stays if it is</p>
       <ul>
         <li>inside the visual hull (step 5) or within 4 mm of it,</li>
         <li>at least 2 mm above the table,</li>
