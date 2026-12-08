@@ -284,19 +284,19 @@
           <tr><td>Camera poses</td><td>ARKit, one per frame</td></tr>
         </tbody>
       </table></div>
-      <p><b>Capture checks.</b> Nine rule-based checks grade each recording. Eight run after the LiDAR fusion, before VGGT. The ninth compares the VGGT and ARKit cameras after step 2. The checks warn but do not stop the processing.</p>
+      <p><b>Capture checks.</b> Nine rule-based checks run on each recording. Eight run after the LiDAR fusion, before VGGT. The ninth compares the VGGT and ARKit cameras after step 2. A failed check warns with advice on how to record again. It does not stop the processing.</p>
       <div class="scroll"><table>
-        <thead><tr><th>Check</th><th>This recording</th><th>Limit</th><th>Result</th></tr></thead>
+        <thead><tr><th>Check</th><th>What it measures</th><th>Limit</th><th>Why</th></tr></thead>
         <tbody>
-          <tr><td>Orbit around the object</td><td>359°</td><td>≥ 300°</td><td>pass</td></tr>
-          <tr><td>Not too close</td><td>24 cm</td><td>≥ 20 cm</td><td>pass</td></tr>
-          <tr><td>Large enough in the frame</td><td>2.2 × the object’s size away</td><td>≤ 3 ×</td><td>pass</td></tr>
-          <tr><td>Camera angle</td><td>25° above the table</td><td>25–70°</td><td>pass</td></tr>
-          <tr><td>Speed</td><td>30 s per circle</td><td>≥ 20 s</td><td>pass</td></tr>
-          <tr><td>High-confidence depth, whole image</td><td>76 % of pixels</td><td>≥ 50 %</td><td>pass</td></tr>
-          <tr><td>Length</td><td>1,818 frames</td><td>≥ 300</td><td>pass</td></tr>
-          <tr><td>Blurred frames</td><td>5 %</td><td>≤ 20 %</td><td>pass</td></tr>
-          <tr><td>VGGT cameras match ARKit (after step 2)</td><td>7.8 mm, 3.2 % of the distance</td><td>≤ 5 %</td><td>pass</td></tr>
+          <tr><td>Orbit around the object</td><td>360° minus the largest gap between camera directions around the object</td><td>≥&nbsp;300°</td><td>The visual hull and the splats need the object from every side. A side no frame sees stays unknown.</td></tr>
+          <tr><td>Not too close</td><td>Median distance from the camera to the object</td><td>≥&nbsp;20&nbsp;cm</td><td>Closer, the phone may not focus, and the LiDAR gives no depth.</td></tr>
+          <tr><td>Large enough in the frame</td><td>Median distance divided by the object’s size (its height, or the smaller side of its footprint, from the LiDAR)</td><td>≤&nbsp;3&nbsp;×</td><td>Farther, the object is small in the frame and gets few pixels. At 2–3 times its size it fills about a third of the screen.</td></tr>
+          <tr><td>Camera angle</td><td>Median height of the camera above the table, as an angle seen from the object</td><td>25–70°</td><td>From table level the top is never seen. From straight above the sides are not seen.</td></tr>
+          <tr><td>Speed</td><td>Seconds for one full circle: the length times 360° divided by the orbit</td><td>≥&nbsp;20&nbsp;s</td><td>Fast motion blurs the frames and gives fewer views of each side. 30–40 s per circle works well.</td></tr>
+          <tr><td>High-confidence depth</td><td>Share of LiDAR depth pixels that ARKit rates high confidence, over the whole image</td><td>≥&nbsp;50&nbsp;%</td><td>The pipeline uses only high-confidence depth. Shiny or dark surfaces and a phone too close lower it.</td></tr>
+          <tr><td>Length</td><td>Number of frames in the recording</td><td>≥&nbsp;300</td><td>Enough frames to train the splats and to hold some out for scoring.</td></tr>
+          <tr><td>Blurred frames</td><td>Share of frames whose sharpness (variance of the Laplacian) is below half the recording’s median</td><td>≤&nbsp;20&nbsp;%</td><td>Blurred frames blur the splats and the masks.</td></tr>
+          <tr><td>VGGT cameras match ARKit (after step 2)</td><td>Distance between VGGT’s cameras, after the similarity fit, and the ARKit cameras (RMS), as a share of the camera distance</td><td>≤&nbsp;5&nbsp;%</td><td>If they disagree, the shape and size may be off. A textured surface under the object helps.</td></tr>
         </tbody>
       </table></div>
     </div>
