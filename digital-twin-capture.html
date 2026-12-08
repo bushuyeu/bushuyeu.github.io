@@ -144,49 +144,53 @@
       <a class="pill-link" href="https://apps.apple.com/us/app/stray-scanner/id1557051662" rel="noopener" target="_blank" style="gap:7px" aria-label="Stray Scanner, the camera app, on the App Store (opens in a new tab)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="4.5" width="13" height="9" rx="2"/><path d="M5.5 4.5 6.5 2.5h3l1 2"/><circle cx="8" cy="9" r="2.3"/></svg>Camera app</a>
     </div>
     <figure class="pg-figure">
-<svg class="pg pg--desk" viewBox="0 0 760 688" width="760" height="688" aria-labelledby="pg-title-desk">
+<svg class="pg pg--desk" viewBox="0 0 760 794" width="760" height="794" aria-labelledby="pg-title-desk">
 <title id="pg-title-desk">The pipeline: the recording's LiDAR depth gives the object's frame; VGGT gives depth and cameras fitted to ARKit; together they give the object's points in meters. Gaussian splats are trained on the whole frames and the object is cut out with masks afterwards; the masks and the fitted cameras give the mesh, a visual hull. Claude marks the lid's hinge. The mesh, joint and mass make the physics asset that Isaac Sim tests.</title>
 <defs><marker id="pg-arrow-desk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="pg-arrowhead" d="M0,1 L9,5 L0,9 z"/></marker></defs>
-<path class="pg-edge" d="M269.0,74.0 C269.0,100.7 139.0,95.8 139.0,122.5" marker-end="url(#pg-arrow-desk)"/>
-<path class="pg-edge" d="M521.0,74.0 C521.0,91.9 651.0,88.6 651.0,106.5" marker-end="url(#pg-arrow-desk)"/>
-<path class="pg-edge" d="M139.0,196.0 C139.0,222.7 340.5,217.8 340.5,244.5" marker-end="url(#pg-arrow-desk)"/>
-<path class="pg-edge" d="M651.0,212.0 C651.0,229.9 449.5,226.6 449.5,244.5" marker-end="url(#pg-arrow-desk)"/>
-<path class="pg-edge" d="M395.0,318.0 L395.0,350.5" marker-end="url(#pg-arrow-desk)"/>
-<path class="pg-edge" d="M504.0,300.0 L514.0,300.0 Q523.0,300.0 523.0,309.0 L523.0,517.0 Q523.0,526.0 514.0,526.0 L505.5,526.0" marker-end="url(#pg-arrow-desk)"/>
-<path class="pg-edge" d="M185.0,38.0 L26.0,38.0 Q17.0,38.0 17.0,47.0 L17.0,369.4 Q17.0,378.4 26.0,378.4 L284.5,378.4" marker-end="url(#pg-arrow-desk)"/>
-<path class="pg-edge" d="M395.0,440.0 L395.0,472.5" marker-end="url(#pg-arrow-desk)"/>
-<path class="pg-edge" d="M395.0,578.0 L395.0,610.5" marker-end="url(#pg-arrow-desk)"/>
-<text class="pg-lane" style="font-size:11px" text-anchor="middle" transform="translate(12.5,217.0) rotate(-90)">whole frames and ARKit cameras</text>
-<a href="#step-1" class="pg-a" aria-label="Step 1: Recording"><g class="pg-node pg-node--step"><rect x="185.0" y="2.0" width="420.0" height="72.0" rx="9"/><circle class="pg-badge" cx="206.5" cy="20.0" r="9.5"/><text class="pg-badge-n" x="206.5" y="24.0" text-anchor="middle">1</text><text class="pg-title" style="font-size:14px" x="223.0" y="25.0">Recording</text><text class="pg-detail" style="font-size:13px" x="197.0" y="44.0">An iPhone video with LiDAR depth and ARKit camera poses,</text><text class="pg-detail" style="font-size:13px" x="197.0" y="60.0">graded by 9 capture checks</text></g></a>
-<a href="#step-2" class="pg-a" aria-label="LiDAR fusion, explained in step 2"><g class="pg-node pg-node--sub"><rect x="30.0" y="124.0" width="218.0" height="72.0" rx="9"/><text class="pg-title" style="font-size:14px" x="42.0" y="147.0">LiDAR fusion</text><text class="pg-tag" style="font-size:13px" x="236.0" y="147.0" text-anchor="end">step 2</text><text class="pg-detail" style="font-size:13px" x="42.0" y="166.0">The table plane and the object’s</text><text class="pg-detail" style="font-size:13px" x="42.0" y="182.0">frame, in meters</text></g></a>
-<a href="#step-2" class="pg-a" aria-label="VGGT-1B, explained in step 2"><g class="pg-node pg-node--sub"><rect x="542.0" y="108.0" width="218.0" height="104.0" rx="9"/><text class="pg-title" style="font-size:14px" x="554.0" y="131.0">VGGT-1B</text><text class="pg-tag" style="font-size:13px" x="748.0" y="131.0" text-anchor="end">step 2</text><text class="pg-detail" style="font-size:13px" x="554.0" y="150.0">Depth and cameras for 24</text><text class="pg-detail" style="font-size:13px" x="554.0" y="166.0">frames, fitted to the ARKit</text><text class="pg-detail" style="font-size:13px" x="554.0" y="182.0">cameras; rembg keeps the</text><text class="pg-detail" style="font-size:13px" x="554.0" y="198.0">object’s pixels</text></g></a>
-<a href="#step-2" class="pg-a" aria-label="Step 2: Shape and scale"><g class="pg-node pg-node--step"><rect x="286.0" y="246.0" width="218.0" height="72.0" rx="9"/><circle class="pg-badge" cx="307.5" cy="264.0" r="9.5"/><text class="pg-badge-n" x="307.5" y="268.0" text-anchor="middle">2</text><text class="pg-title" style="font-size:14px" x="324.0" y="269.0">Shape and scale</text><text class="pg-detail" style="font-size:13px" x="298.0" y="288.0">The object’s points in meters:</text><text class="pg-detail" style="font-size:13px" x="298.0" y="304.0">height and footprint</text></g></a>
-<a href="#step-3" class="pg-a" aria-label="Step 3: Gaussian splats"><g class="pg-node pg-node--step"><rect x="286.0" y="352.0" width="218.0" height="88.0" rx="9"/><circle class="pg-badge" cx="307.5" cy="370.0" r="9.5"/><text class="pg-badge-n" x="307.5" y="374.0" text-anchor="middle">3</text><text class="pg-title" style="font-size:14px" x="324.0" y="375.0">Gaussian splats</text><text class="pg-detail" style="font-size:13px" x="298.0" y="394.0">gsplat on the whole frames and</text><text class="pg-detail" style="font-size:13px" x="298.0" y="410.0">ARKit cameras; the object is cut</text><text class="pg-detail" style="font-size:13px" x="298.0" y="426.0">out with masks afterwards</text></g></a>
-<a href="#step-4" class="pg-a" aria-label="Step 4: Mesh and lid joint"><g class="pg-node pg-node--step"><rect x="286.0" y="474.0" width="218.0" height="104.0" rx="9"/><circle class="pg-badge" cx="307.5" cy="492.0" r="9.5"/><text class="pg-badge-n" x="307.5" y="496.0" text-anchor="middle">4</text><text class="pg-title" style="font-size:14px" x="324.0" y="497.0">Mesh and lid joint</text><text class="pg-detail" style="font-size:13px" x="298.0" y="516.0">A visual hull from the masks,</text><text class="pg-detail" style="font-size:13px" x="298.0" y="532.0">colored from the photos; Claude</text><text class="pg-detail" style="font-size:13px" x="298.0" y="548.0">marks the hinge and the lid on</text><text class="pg-detail" style="font-size:13px" x="298.0" y="564.0">4 views</text></g></a>
-<a href="#step-5" class="pg-a" aria-label="Step 5: Physics check"><g class="pg-node pg-node--step"><rect x="286.0" y="612.0" width="218.0" height="72.0" rx="9"/><circle class="pg-badge" cx="307.5" cy="630.0" r="9.5"/><text class="pg-badge-n" x="307.5" y="634.0" text-anchor="middle">5</text><text class="pg-title" style="font-size:14px" x="324.0" y="635.0">Physics check</text><text class="pg-detail" style="font-size:13px" x="298.0" y="654.0">Mesh, joint and mass as a USD</text><text class="pg-detail" style="font-size:13px" x="298.0" y="670.0">asset; Isaac Sim tests it</text></g></a>
+<path class="pg-edge" d="M395.0,58.0 L395.0,90.5" marker-end="url(#pg-arrow-desk)"/>
+<path class="pg-edge" d="M340.5,180.0 C340.5,206.7 139.0,201.8 139.0,228.5" marker-end="url(#pg-arrow-desk)"/>
+<path class="pg-edge" d="M449.5,180.0 C449.5,197.9 651.0,194.6 651.0,212.5" marker-end="url(#pg-arrow-desk)"/>
+<path class="pg-edge" d="M139.0,302.0 C139.0,328.7 340.5,323.8 340.5,350.5" marker-end="url(#pg-arrow-desk)"/>
+<path class="pg-edge" d="M651.0,318.0 C651.0,335.9 449.5,332.6 449.5,350.5" marker-end="url(#pg-arrow-desk)"/>
+<path class="pg-edge" d="M395.0,424.0 L395.0,456.5" marker-end="url(#pg-arrow-desk)"/>
+<path class="pg-edge" d="M504.0,406.0 L514.0,406.0 Q523.0,406.0 523.0,415.0 L523.0,623.0 Q523.0,632.0 514.0,632.0 L505.5,632.0" marker-end="url(#pg-arrow-desk)"/>
+<path class="pg-edge" d="M185.0,30.0 L26.0,30.0 Q17.0,30.0 17.0,39.0 L17.0,475.4 Q17.0,484.4 26.0,484.4 L284.5,484.4" marker-end="url(#pg-arrow-desk)"/>
+<path class="pg-edge" d="M395.0,546.0 L395.0,578.5" marker-end="url(#pg-arrow-desk)"/>
+<path class="pg-edge" d="M395.0,684.0 L395.0,716.5" marker-end="url(#pg-arrow-desk)"/>
+<text class="pg-lane" style="font-size:11px" text-anchor="middle" transform="translate(12.5,266.0) rotate(-90)">whole frames and ARKit cameras</text>
+<a href="#step-1" class="pg-a" aria-label="Step 1: Recording"><g class="pg-node pg-node--step"><rect x="185.0" y="2.0" width="420.0" height="56.0" rx="9"/><circle class="pg-badge" cx="206.5" cy="20.0" r="9.5"/><text class="pg-badge-n" x="206.5" y="24.0" text-anchor="middle">1</text><text class="pg-title" style="font-size:14px" x="223.0" y="25.0">Recording</text><text class="pg-detail" style="font-size:13px" x="197.0" y="44.0">An iPhone video with LiDAR depth and ARKit camera poses</text></g></a>
+<a href="#step-2" class="pg-a" aria-label="Step 2: Recording check"><g class="pg-node pg-node--step"><rect x="286.0" y="92.0" width="218.0" height="88.0" rx="9"/><circle class="pg-badge" cx="307.5" cy="110.0" r="9.5"/><text class="pg-badge-n" x="307.5" y="114.0" text-anchor="middle">2</text><text class="pg-title" style="font-size:14px" x="324.0" y="115.0">Recording check</text><text class="pg-detail" style="font-size:13px" x="298.0" y="134.0">9 rules on the camera path, the</text><text class="pg-detail" style="font-size:13px" x="298.0" y="150.0">depth and the sharpness; they</text><text class="pg-detail" style="font-size:13px" x="298.0" y="166.0">warn with advice</text></g></a>
+<a href="#step-3" class="pg-a" aria-label="LiDAR fusion, explained in step 3"><g class="pg-node pg-node--sub"><rect x="30.0" y="230.0" width="218.0" height="72.0" rx="9"/><text class="pg-title" style="font-size:14px" x="42.0" y="253.0">LiDAR fusion</text><text class="pg-tag" style="font-size:13px" x="236.0" y="253.0" text-anchor="end">step 3</text><text class="pg-detail" style="font-size:13px" x="42.0" y="272.0">The table plane and the object’s</text><text class="pg-detail" style="font-size:13px" x="42.0" y="288.0">frame, in meters</text></g></a>
+<a href="#step-3" class="pg-a" aria-label="VGGT-1B, explained in step 3"><g class="pg-node pg-node--sub"><rect x="542.0" y="214.0" width="218.0" height="104.0" rx="9"/><text class="pg-title" style="font-size:14px" x="554.0" y="237.0">VGGT-1B</text><text class="pg-tag" style="font-size:13px" x="748.0" y="237.0" text-anchor="end">step 3</text><text class="pg-detail" style="font-size:13px" x="554.0" y="256.0">Depth and cameras for 24</text><text class="pg-detail" style="font-size:13px" x="554.0" y="272.0">frames, fitted to the ARKit</text><text class="pg-detail" style="font-size:13px" x="554.0" y="288.0">cameras; rembg keeps the</text><text class="pg-detail" style="font-size:13px" x="554.0" y="304.0">object’s pixels</text></g></a>
+<a href="#step-3" class="pg-a" aria-label="Step 3: Shape and scale"><g class="pg-node pg-node--step"><rect x="286.0" y="352.0" width="218.0" height="72.0" rx="9"/><circle class="pg-badge" cx="307.5" cy="370.0" r="9.5"/><text class="pg-badge-n" x="307.5" y="374.0" text-anchor="middle">3</text><text class="pg-title" style="font-size:14px" x="324.0" y="375.0">Shape and scale</text><text class="pg-detail" style="font-size:13px" x="298.0" y="394.0">The object’s points in meters:</text><text class="pg-detail" style="font-size:13px" x="298.0" y="410.0">height and footprint</text></g></a>
+<a href="#step-4" class="pg-a" aria-label="Step 4: Gaussian splats"><g class="pg-node pg-node--step"><rect x="286.0" y="458.0" width="218.0" height="88.0" rx="9"/><circle class="pg-badge" cx="307.5" cy="476.0" r="9.5"/><text class="pg-badge-n" x="307.5" y="480.0" text-anchor="middle">4</text><text class="pg-title" style="font-size:14px" x="324.0" y="481.0">Gaussian splats</text><text class="pg-detail" style="font-size:13px" x="298.0" y="500.0">gsplat on the whole frames and</text><text class="pg-detail" style="font-size:13px" x="298.0" y="516.0">ARKit cameras; the object is cut</text><text class="pg-detail" style="font-size:13px" x="298.0" y="532.0">out with masks afterwards</text></g></a>
+<a href="#step-5" class="pg-a" aria-label="Step 5: Mesh and lid joint"><g class="pg-node pg-node--step"><rect x="286.0" y="580.0" width="218.0" height="104.0" rx="9"/><circle class="pg-badge" cx="307.5" cy="598.0" r="9.5"/><text class="pg-badge-n" x="307.5" y="602.0" text-anchor="middle">5</text><text class="pg-title" style="font-size:14px" x="324.0" y="603.0">Mesh and lid joint</text><text class="pg-detail" style="font-size:13px" x="298.0" y="622.0">A visual hull from the masks,</text><text class="pg-detail" style="font-size:13px" x="298.0" y="638.0">colored from the photos; Claude</text><text class="pg-detail" style="font-size:13px" x="298.0" y="654.0">marks the hinge and the lid on</text><text class="pg-detail" style="font-size:13px" x="298.0" y="670.0">4 views</text></g></a>
+<a href="#step-6" class="pg-a" aria-label="Step 6: Physics check"><g class="pg-node pg-node--step"><rect x="286.0" y="718.0" width="218.0" height="72.0" rx="9"/><circle class="pg-badge" cx="307.5" cy="736.0" r="9.5"/><text class="pg-badge-n" x="307.5" y="740.0" text-anchor="middle">6</text><text class="pg-title" style="font-size:14px" x="324.0" y="741.0">Physics check</text><text class="pg-detail" style="font-size:13px" x="298.0" y="760.0">Mesh, joint and mass as a USD</text><text class="pg-detail" style="font-size:13px" x="298.0" y="776.0">asset; Isaac Sim tests it</text></g></a>
 </svg>
-<svg class="pg pg--tall" viewBox="0 0 368 934" width="368" height="934" aria-labelledby="pg-title-tall">
+<svg class="pg pg--tall" viewBox="0 0 368 1080" width="368" height="1080" aria-labelledby="pg-title-tall">
 <title id="pg-title-tall">The pipeline: the recording's LiDAR depth gives the object's frame; VGGT gives depth and cameras fitted to ARKit; together they give the object's points in meters. Gaussian splats are trained on the whole frames and the object is cut out with masks afterwards; the masks and the fitted cameras give the mesh, a visual hull. Claude marks the lid's hinge. The mesh, joint and mass make the physics asset that Isaac Sim tests.</title>
 <defs><marker id="pg-arrow-tall" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="pg-arrowhead" d="M0,1 L9,5 L0,9 z"/></marker></defs>
-<path class="pg-edge" d="M128.5,93.0 C128.5,126.3 79.0,120.2 79.0,153.5" marker-end="url(#pg-arrow-tall)"/>
-<path class="pg-edge" d="M266.5,93.0 C266.5,110.9 316.0,107.6 316.0,125.5" marker-end="url(#pg-arrow-tall)"/>
-<path class="pg-edge" d="M79.0,249.0 C79.0,282.3 171.5,276.2 171.5,309.5" marker-end="url(#pg-arrow-tall)"/>
-<path class="pg-edge" d="M316.0,277.0 C316.0,294.9 223.5,291.6 223.5,309.5" marker-end="url(#pg-arrow-tall)"/>
-<path class="pg-edge" d="M197.5,423.0 L197.5,455.5" marker-end="url(#pg-arrow-tall)"/>
-<path class="pg-edge" d="M249.5,395.0 L251.5,395.0 Q256.8,395.0 256.8,400.2 L256.8,716.8 Q256.8,722.0 251.5,722.0 L251.0,722.0" marker-end="url(#pg-arrow-tall)"/>
-<path class="pg-edge" d="M82.5,51.5 L24.0,51.5 Q15.0,51.5 15.0,60.5 L15.0,494.2 Q15.0,503.2 24.0,503.2 L144.0,503.2" marker-end="url(#pg-arrow-tall)"/>
-<path class="pg-edge" d="M197.5,611.0 L197.5,643.5" marker-end="url(#pg-arrow-tall)"/>
-<path class="pg-edge" d="M197.5,799.0 L197.5,831.5" marker-end="url(#pg-arrow-tall)"/>
-<text class="pg-lane" style="font-size:9.5px" text-anchor="middle" transform="translate(10.5,292.8) rotate(-90)">whole frames and ARKit cameras</text>
-<a href="#step-1" class="pg-a" aria-label="Step 1: Recording"><g class="pg-node pg-node--step"><rect x="82.5" y="10.0" width="230.0" height="83.0" rx="9"/><circle class="pg-badge" cx="83.5" cy="11.0" r="8"/><text class="pg-badge-n" x="83.5" y="14.8" text-anchor="middle">1</text><text class="pg-title" style="font-size:12px" x="90.5" y="34.0">Recording</text><text class="pg-detail" style="font-size:11px" x="90.5" y="51.0">An iPhone video with LiDAR depth and</text><text class="pg-detail" style="font-size:11px" x="90.5" y="65.0">ARKit camera poses, graded by 9 capture</text><text class="pg-detail" style="font-size:11px" x="90.5" y="79.0">checks</text></g></a>
-<a href="#step-2" class="pg-a" aria-label="LiDAR fusion, explained in step 2"><g class="pg-node pg-node--sub"><rect x="27.0" y="155.0" width="104.0" height="94.0" rx="9"/><text class="pg-title" style="font-size:12px" x="35.0" y="176.0">LiDAR fusion</text><text class="pg-detail" style="font-size:11px" x="35.0" y="193.0">The table plane</text><text class="pg-detail" style="font-size:11px" x="35.0" y="207.0">and the object’s</text><text class="pg-detail" style="font-size:11px" x="35.0" y="221.0">frame, in meters</text><text class="pg-tag" style="font-size:11px" x="35.0" y="235.0">step 2</text></g></a>
-<a href="#step-2" class="pg-a" aria-label="VGGT-1B, explained in step 2"><g class="pg-node pg-node--sub"><rect x="264.0" y="127.0" width="104.0" height="150.0" rx="9"/><text class="pg-title" style="font-size:12px" x="272.0" y="148.0">VGGT-1B</text><text class="pg-detail" style="font-size:11px" x="272.0" y="165.0">Depth and</text><text class="pg-detail" style="font-size:11px" x="272.0" y="179.0">cameras for 24</text><text class="pg-detail" style="font-size:11px" x="272.0" y="193.0">frames, fitted to</text><text class="pg-detail" style="font-size:11px" x="272.0" y="207.0">the ARKit</text><text class="pg-detail" style="font-size:11px" x="272.0" y="221.0">cameras; rembg</text><text class="pg-detail" style="font-size:11px" x="272.0" y="235.0">keeps the object’s</text><text class="pg-detail" style="font-size:11px" x="272.0" y="249.0">pixels</text><text class="pg-tag" style="font-size:11px" x="272.0" y="263.0">step 2</text></g></a>
-<a href="#step-2" class="pg-a" aria-label="Step 2: Shape and scale"><g class="pg-node pg-node--step"><rect x="145.5" y="311.0" width="104.0" height="112.0" rx="9"/><circle class="pg-badge" cx="146.5" cy="312.0" r="8"/><text class="pg-badge-n" x="146.5" y="315.8" text-anchor="middle">2</text><text class="pg-title" style="font-size:12px" x="153.5" y="335.0">Shape and</text><text class="pg-title" style="font-size:12px" x="153.5" y="350.0">scale</text><text class="pg-detail" style="font-size:11px" x="153.5" y="367.0">The object’s</text><text class="pg-detail" style="font-size:11px" x="153.5" y="381.0">points in meters:</text><text class="pg-detail" style="font-size:11px" x="153.5" y="395.0">height and</text><text class="pg-detail" style="font-size:11px" x="153.5" y="409.0">footprint</text></g></a>
-<a href="#step-3" class="pg-a" aria-label="Step 3: Gaussian splats"><g class="pg-node pg-node--step"><rect x="145.5" y="457.0" width="104.0" height="154.0" rx="9"/><circle class="pg-badge" cx="146.5" cy="458.0" r="8"/><text class="pg-badge-n" x="146.5" y="461.8" text-anchor="middle">3</text><text class="pg-title" style="font-size:12px" x="153.5" y="481.0">Gaussian</text><text class="pg-title" style="font-size:12px" x="153.5" y="496.0">splats</text><text class="pg-detail" style="font-size:11px" x="153.5" y="513.0">gsplat on the</text><text class="pg-detail" style="font-size:11px" x="153.5" y="527.0">whole frames</text><text class="pg-detail" style="font-size:11px" x="153.5" y="541.0">and ARKit</text><text class="pg-detail" style="font-size:11px" x="153.5" y="555.0">cameras; the</text><text class="pg-detail" style="font-size:11px" x="153.5" y="569.0">object is cut out</text><text class="pg-detail" style="font-size:11px" x="153.5" y="583.0">with masks</text><text class="pg-detail" style="font-size:11px" x="153.5" y="597.0">afterwards</text></g></a>
-<a href="#step-4" class="pg-a" aria-label="Step 4: Mesh and lid joint"><g class="pg-node pg-node--step"><rect x="145.5" y="645.0" width="104.0" height="154.0" rx="9"/><circle class="pg-badge" cx="146.5" cy="646.0" r="8"/><text class="pg-badge-n" x="146.5" y="649.8" text-anchor="middle">4</text><text class="pg-title" style="font-size:12px" x="153.5" y="669.0">Mesh and lid</text><text class="pg-title" style="font-size:12px" x="153.5" y="684.0">joint</text><text class="pg-detail" style="font-size:11px" x="153.5" y="701.0">A visual hull</text><text class="pg-detail" style="font-size:11px" x="153.5" y="715.0">from the masks,</text><text class="pg-detail" style="font-size:11px" x="153.5" y="729.0">colored from the</text><text class="pg-detail" style="font-size:11px" x="153.5" y="743.0">photos; Claude</text><text class="pg-detail" style="font-size:11px" x="153.5" y="757.0">marks the hinge</text><text class="pg-detail" style="font-size:11px" x="153.5" y="771.0">and the lid on 4</text><text class="pg-detail" style="font-size:11px" x="153.5" y="785.0">views</text></g></a>
-<a href="#step-5" class="pg-a" aria-label="Step 5: Physics check"><g class="pg-node pg-node--step"><rect x="145.5" y="833.0" width="104.0" height="97.0" rx="9"/><circle class="pg-badge" cx="146.5" cy="834.0" r="8"/><text class="pg-badge-n" x="146.5" y="837.8" text-anchor="middle">5</text><text class="pg-title" style="font-size:12px" x="153.5" y="857.0">Physics check</text><text class="pg-detail" style="font-size:11px" x="153.5" y="874.0">Mesh, joint and</text><text class="pg-detail" style="font-size:11px" x="153.5" y="888.0">mass as a USD</text><text class="pg-detail" style="font-size:11px" x="153.5" y="902.0">asset; Isaac Sim</text><text class="pg-detail" style="font-size:11px" x="153.5" y="916.0">tests it</text></g></a>
+<path class="pg-edge" d="M197.5,79.0 L197.5,111.5" marker-end="url(#pg-arrow-tall)"/>
+<path class="pg-edge" d="M171.5,239.0 C171.5,272.3 79.0,266.2 79.0,299.5" marker-end="url(#pg-arrow-tall)"/>
+<path class="pg-edge" d="M223.5,239.0 C223.5,256.9 316.0,253.6 316.0,271.5" marker-end="url(#pg-arrow-tall)"/>
+<path class="pg-edge" d="M79.0,395.0 C79.0,428.3 171.5,422.2 171.5,455.5" marker-end="url(#pg-arrow-tall)"/>
+<path class="pg-edge" d="M316.0,423.0 C316.0,440.9 223.5,437.6 223.5,455.5" marker-end="url(#pg-arrow-tall)"/>
+<path class="pg-edge" d="M197.5,569.0 L197.5,601.5" marker-end="url(#pg-arrow-tall)"/>
+<path class="pg-edge" d="M249.5,541.0 L251.5,541.0 Q256.8,541.0 256.8,546.2 L256.8,862.8 Q256.8,868.0 251.5,868.0 L251.0,868.0" marker-end="url(#pg-arrow-tall)"/>
+<path class="pg-edge" d="M82.5,44.5 L24.0,44.5 Q15.0,44.5 15.0,53.5 L15.0,640.2 Q15.0,649.2 24.0,649.2 L144.0,649.2" marker-end="url(#pg-arrow-tall)"/>
+<path class="pg-edge" d="M197.5,757.0 L197.5,789.5" marker-end="url(#pg-arrow-tall)"/>
+<path class="pg-edge" d="M197.5,945.0 L197.5,977.5" marker-end="url(#pg-arrow-tall)"/>
+<text class="pg-lane" style="font-size:9.5px" text-anchor="middle" transform="translate(10.5,362.2) rotate(-90)">whole frames and ARKit cameras</text>
+<a href="#step-1" class="pg-a" aria-label="Step 1: Recording"><g class="pg-node pg-node--step"><rect x="82.5" y="10.0" width="230.0" height="69.0" rx="9"/><circle class="pg-badge" cx="83.5" cy="11.0" r="8"/><text class="pg-badge-n" x="83.5" y="14.8" text-anchor="middle">1</text><text class="pg-title" style="font-size:12px" x="90.5" y="34.0">Recording</text><text class="pg-detail" style="font-size:11px" x="90.5" y="51.0">An iPhone video with LiDAR depth and</text><text class="pg-detail" style="font-size:11px" x="90.5" y="65.0">ARKit camera poses</text></g></a>
+<a href="#step-2" class="pg-a" aria-label="Step 2: Recording check"><g class="pg-node pg-node--step"><rect x="145.5" y="113.0" width="104.0" height="126.0" rx="9"/><circle class="pg-badge" cx="146.5" cy="114.0" r="8"/><text class="pg-badge-n" x="146.5" y="117.8" text-anchor="middle">2</text><text class="pg-title" style="font-size:12px" x="153.5" y="137.0">Recording</text><text class="pg-title" style="font-size:12px" x="153.5" y="152.0">check</text><text class="pg-detail" style="font-size:11px" x="153.5" y="169.0">9 rules on the</text><text class="pg-detail" style="font-size:11px" x="153.5" y="183.0">camera path, the</text><text class="pg-detail" style="font-size:11px" x="153.5" y="197.0">depth and the</text><text class="pg-detail" style="font-size:11px" x="153.5" y="211.0">sharpness; they</text><text class="pg-detail" style="font-size:11px" x="153.5" y="225.0">warn with advice</text></g></a>
+<a href="#step-3" class="pg-a" aria-label="LiDAR fusion, explained in step 3"><g class="pg-node pg-node--sub"><rect x="27.0" y="301.0" width="104.0" height="94.0" rx="9"/><text class="pg-title" style="font-size:12px" x="35.0" y="322.0">LiDAR fusion</text><text class="pg-detail" style="font-size:11px" x="35.0" y="339.0">The table plane</text><text class="pg-detail" style="font-size:11px" x="35.0" y="353.0">and the object’s</text><text class="pg-detail" style="font-size:11px" x="35.0" y="367.0">frame, in meters</text><text class="pg-tag" style="font-size:11px" x="35.0" y="381.0">step 3</text></g></a>
+<a href="#step-3" class="pg-a" aria-label="VGGT-1B, explained in step 3"><g class="pg-node pg-node--sub"><rect x="264.0" y="273.0" width="104.0" height="150.0" rx="9"/><text class="pg-title" style="font-size:12px" x="272.0" y="294.0">VGGT-1B</text><text class="pg-detail" style="font-size:11px" x="272.0" y="311.0">Depth and</text><text class="pg-detail" style="font-size:11px" x="272.0" y="325.0">cameras for 24</text><text class="pg-detail" style="font-size:11px" x="272.0" y="339.0">frames, fitted to</text><text class="pg-detail" style="font-size:11px" x="272.0" y="353.0">the ARKit</text><text class="pg-detail" style="font-size:11px" x="272.0" y="367.0">cameras; rembg</text><text class="pg-detail" style="font-size:11px" x="272.0" y="381.0">keeps the object’s</text><text class="pg-detail" style="font-size:11px" x="272.0" y="395.0">pixels</text><text class="pg-tag" style="font-size:11px" x="272.0" y="409.0">step 3</text></g></a>
+<a href="#step-3" class="pg-a" aria-label="Step 3: Shape and scale"><g class="pg-node pg-node--step"><rect x="145.5" y="457.0" width="104.0" height="112.0" rx="9"/><circle class="pg-badge" cx="146.5" cy="458.0" r="8"/><text class="pg-badge-n" x="146.5" y="461.8" text-anchor="middle">3</text><text class="pg-title" style="font-size:12px" x="153.5" y="481.0">Shape and</text><text class="pg-title" style="font-size:12px" x="153.5" y="496.0">scale</text><text class="pg-detail" style="font-size:11px" x="153.5" y="513.0">The object’s</text><text class="pg-detail" style="font-size:11px" x="153.5" y="527.0">points in meters:</text><text class="pg-detail" style="font-size:11px" x="153.5" y="541.0">height and</text><text class="pg-detail" style="font-size:11px" x="153.5" y="555.0">footprint</text></g></a>
+<a href="#step-4" class="pg-a" aria-label="Step 4: Gaussian splats"><g class="pg-node pg-node--step"><rect x="145.5" y="603.0" width="104.0" height="154.0" rx="9"/><circle class="pg-badge" cx="146.5" cy="604.0" r="8"/><text class="pg-badge-n" x="146.5" y="607.8" text-anchor="middle">4</text><text class="pg-title" style="font-size:12px" x="153.5" y="627.0">Gaussian</text><text class="pg-title" style="font-size:12px" x="153.5" y="642.0">splats</text><text class="pg-detail" style="font-size:11px" x="153.5" y="659.0">gsplat on the</text><text class="pg-detail" style="font-size:11px" x="153.5" y="673.0">whole frames</text><text class="pg-detail" style="font-size:11px" x="153.5" y="687.0">and ARKit</text><text class="pg-detail" style="font-size:11px" x="153.5" y="701.0">cameras; the</text><text class="pg-detail" style="font-size:11px" x="153.5" y="715.0">object is cut out</text><text class="pg-detail" style="font-size:11px" x="153.5" y="729.0">with masks</text><text class="pg-detail" style="font-size:11px" x="153.5" y="743.0">afterwards</text></g></a>
+<a href="#step-5" class="pg-a" aria-label="Step 5: Mesh and lid joint"><g class="pg-node pg-node--step"><rect x="145.5" y="791.0" width="104.0" height="154.0" rx="9"/><circle class="pg-badge" cx="146.5" cy="792.0" r="8"/><text class="pg-badge-n" x="146.5" y="795.8" text-anchor="middle">5</text><text class="pg-title" style="font-size:12px" x="153.5" y="815.0">Mesh and lid</text><text class="pg-title" style="font-size:12px" x="153.5" y="830.0">joint</text><text class="pg-detail" style="font-size:11px" x="153.5" y="847.0">A visual hull</text><text class="pg-detail" style="font-size:11px" x="153.5" y="861.0">from the masks,</text><text class="pg-detail" style="font-size:11px" x="153.5" y="875.0">colored from the</text><text class="pg-detail" style="font-size:11px" x="153.5" y="889.0">photos; Claude</text><text class="pg-detail" style="font-size:11px" x="153.5" y="903.0">marks the hinge</text><text class="pg-detail" style="font-size:11px" x="153.5" y="917.0">and the lid on 4</text><text class="pg-detail" style="font-size:11px" x="153.5" y="931.0">views</text></g></a>
+<a href="#step-6" class="pg-a" aria-label="Step 6: Physics check"><g class="pg-node pg-node--step"><rect x="145.5" y="979.0" width="104.0" height="97.0" rx="9"/><circle class="pg-badge" cx="146.5" cy="980.0" r="8"/><text class="pg-badge-n" x="146.5" y="983.8" text-anchor="middle">6</text><text class="pg-title" style="font-size:12px" x="153.5" y="1003.0">Physics check</text><text class="pg-detail" style="font-size:11px" x="153.5" y="1020.0">Mesh, joint and</text><text class="pg-detail" style="font-size:11px" x="153.5" y="1034.0">mass as a USD</text><text class="pg-detail" style="font-size:11px" x="153.5" y="1048.0">asset; Isaac Sim</text><text class="pg-detail" style="font-size:11px" x="153.5" y="1062.0">tests it</text></g></a>
 </svg>
-      <figcaption>The upload pipeline runs these stages by itself. The uploader can enter the mass with the upload. If not, Claude Fable estimates it from 4 views and the object’s size (step 5). The uploader can also correct the joint.</figcaption>
+      <figcaption>The upload pipeline runs these stages by itself. The uploader can enter the mass with the upload. If not, Claude Fable estimates it from 4 views and the object’s size (step 6). The uploader can also correct the joint.</figcaption>
     </figure>
   </div>
 </header>
@@ -272,7 +276,7 @@
       <p class="dl"><a href="media/capture-moka-pot-take4-original.mp4">Original recording (MP4, 3.1 MB)</a></p>
     </div>
     <div class="step__text">
-      <h3><span class="step__n">1</span> Original recording</h3>
+      <h3><span class="step__n">1</span> Recording</h3>
       <p><a href="https://apps.apple.com/us/app/stray-scanner/id1557051662" rel="noopener" target="_blank">Stray Scanner</a> on an iPhone 14 Pro, held by hand, one circle around the pot.</p>
     </div>
     <div class="step__wide">
@@ -284,7 +288,33 @@
           <tr><td>Camera poses</td><td>ARKit, one per frame</td></tr>
         </tbody>
       </table></div>
-      <p><b>Capture checks.</b> Nine rule-based checks run on each recording. Eight run after the LiDAR fusion, before VGGT. The ninth compares the VGGT and ARKit cameras after step 2. A failed check warns with advice on how to record again. It does not stop the processing.</p>
+      <figure>
+        <img src="media/capture-moka-pot-take4-input-frame.png?v=1" alt="One frame of the input recording in three panels. Left, the color image of the moka pot on a white table. Middle, the LiDAR depth map: the pot at about 0.3 m, the table nearer at the bottom, the wall far at 1 m. Right, ARKit's confidence: high almost everywhere, medium and low on the pot's shiny metal and edges." width="1260" height="588" loading="lazy">
+        <figcaption>One frame of the input recording: the color image, the LiDAR depth and ARKit’s confidence for each depth pixel.</figcaption>
+      </figure>
+      <p><b>Rules.</b> Step 2 checks the recording against these rules.</p>
+      <ol>
+        <li><b>About 2–3 times the object’s size away.</b> 25–30 cm for a pot, never under 20 cm. The object fills about a third of the screen.</li>
+        <li><b>Look down at 30–45°</b>, not from table level.</li>
+        <li><b>One slow circle in 30–40 seconds</b>, a little past the start, with the object in the middle of the screen.</li>
+        <li><b>A patterned surface under the object</b>, such as a newspaper or a cloth. Avoid a plain white table and plain walls.</li>
+        <li><b>Even light</b>, with no window behind the object. Nothing else moves in view, and fingers stay away from the camera.</li>
+        <li><b>Moving parts closed.</b></li>
+      </ol>
+    </div>
+  </li>
+  <li class="step" id="step-2">
+    <div class="step__visual">
+      <figure>
+        <img src="media/capture-moka-pot-take4-camera-path.png?v=2" alt="The camera path of the input recording, as dots that darken from start to end. Seen from above, it circles the pot once at about 22 to 26 cm, outside a dashed 20 cm circle. Seen from the side, it stays about 11 cm above the table, on a dashed line at 25 degrees from the pot's base; a second dashed line marks 70 degrees." width="682" height="1265" loading="lazy">
+        <figcaption>The camera path of the input recording, from above and from the side. Dashed lines mark the limits of two checks.</figcaption>
+      </figure>
+    </div>
+    <div class="step__text">
+      <h3><span class="step__n">2</span> Recording check</h3>
+      <p>Nine rules check the camera path, the depth and the sharpness of the frames. Eight run after the LiDAR fusion, before VGGT. The ninth compares the VGGT and ARKit cameras after step 3. A failed check warns with advice on how to record again and does not stop the processing.</p>
+    </div>
+    <div class="step__wide">
       <div class="scroll"><table>
         <thead><tr><th>Check</th><th>What it measures</th><th>Limit</th><th>Why</th></tr></thead>
         <tbody>
@@ -296,17 +326,17 @@
           <tr><td>High-confidence depth</td><td>Share of LiDAR depth pixels that ARKit rates high confidence, over the whole image</td><td>≥&nbsp;50&nbsp;%</td><td>The pipeline uses only high-confidence depth. Shiny or dark surfaces and a phone too close lower it.</td></tr>
           <tr><td>Length</td><td>Number of frames in the recording</td><td>≥&nbsp;300</td><td>Enough frames to train the splats and to hold some out for scoring.</td></tr>
           <tr><td>Blurred frames</td><td>Share of frames whose sharpness (variance of the Laplacian) is below half the recording’s median</td><td>≤&nbsp;20&nbsp;%</td><td>Blurred frames blur the splats and the masks.</td></tr>
-          <tr><td>VGGT cameras match ARKit (after step 2)</td><td>Distance between VGGT’s cameras, after the similarity fit, and the ARKit cameras (RMS), as a share of the camera distance</td><td>≤&nbsp;5&nbsp;%</td><td>If they disagree, the shape and size may be off. A textured surface under the object helps.</td></tr>
+          <tr><td>VGGT cameras match ARKit (after step 3)</td><td>Distance between VGGT’s cameras, after the similarity fit, and the ARKit cameras (RMS), as a share of the camera distance</td><td>≤&nbsp;5&nbsp;%</td><td>If they disagree, the shape and size may be off. A textured surface under the object helps.</td></tr>
         </tbody>
       </table></div>
     </div>
   </li>
-  <li class="step" id="step-2">
+  <li class="step" id="step-3">
     <div class="step__visual">
       <div class="viewer" id="points-view"><p class="viewer__status" role="status">Loading the points (1.0 MB)…<noscript> The 3D view needs JavaScript.</noscript></p></div>
     </div>
     <div class="step__text">
-      <h3><span class="step__n">2</span> Shape and scale</h3>
+      <h3><span class="step__n">3</span> Shape and scale</h3>
       <p><b>LiDAR fusion</b> merges the depth maps along the ARKit poses into a coarse surface on a 4 mm grid. It gives the table plane and the object frame (meters, Z up, origin on the table under the point the cameras look at).</p>
       <p><b>VGGT-1B</b> predicts depth and a camera for each of 24 sharp frames from around the object, without scale. A similarity fit to the ARKit cameras puts them in meters, 7.8 mm RMS apart. Then rembg picks the object’s pixels, and their confident depth gives 62,557 points in the object frame. The footprint is 130 × 80 mm with the handle and spout. The step takes 18 s and 5.2 GB on one GPU.</p>
     </div>
@@ -317,21 +347,21 @@
           <tr><td>LiDAR</td><td class="num">106.5 mm</td><td class="num">110.3 mm</td></tr>
           <tr><td>VGGT</td><td class="num">104.9 mm</td><td class="num">123.6 mm</td></tr>
           <tr><td>Fused splat depth</td><td class="num">105.0 mm</td><td class="num">133.4 mm</td></tr>
-          <tr><td>Visual hull (step 4)</td><td class="num">106.8 mm</td><td class="num">131.0 mm</td></tr>
+          <tr><td>Visual hull (step 5)</td><td class="num">106.8 mm</td><td class="num">131.0 mm</td></tr>
         </tbody>
       </table></div>
       <p>At the rim the sources agree within 2 mm. The LiDAR puts the knob top 13–23 mm below the others, likely because it misses the thin black knob. A ruler on the real pot decides.</p>
     </div>
   </li>
-  <li class="step" id="step-3">
+  <li class="step" id="step-4">
     <div class="step__visual">
       <div class="viewer" id="splat-view"><p class="viewer__status" role="status">Loading the splats (5.5 MB)…<noscript> The 3D view needs JavaScript.</noscript></p></div>
     </div>
     <div class="step__text">
-      <h3><span class="step__n">3</span> Gaussian splats</h3>
+      <h3><span class="step__n">4</span> Gaussian splats</h3>
       <p>gsplat trains 30,000 steps on 530 whole frames (1440 × 1080), room included, and also fits the LiDAR depth (weight 0.2). It learns view-dependent color and a correction of each ARKit camera. Whole frames score higher than the object cut out on white (<a href="#test-1">Ablation 1</a>), so the pipeline cuts the object out after training, in 3D. A Gaussian stays if it is</p>
       <ul>
-        <li>inside the visual hull (step 4) or within 4 mm of it,</li>
+        <li>inside the visual hull (step 5) or within 4 mm of it,</li>
         <li>at least 2 mm above the table,</li>
         <li>inside the object mask in at least 80 % of the frames that see it (rembg’s mask, kept where the object’s points project).</li>
       </ul>
@@ -357,7 +387,7 @@
       <p class="aside">The refinement removes what lies outside the pot. It barely changes the pot itself. For the fitted-camera scores, the pipeline fits each held-out camera to its image for 200 steps, with the Gaussians fixed. The web copy (5.5 MB) keeps the color that changes with the view angle (spherical harmonics up to degree 3).</p>
     </div>
   </li>
-  <li class="step" id="step-4">
+  <li class="step" id="step-5">
     <div class="step__visual">
       <div class="viewer" id="mesh-view"><p class="viewer__status" role="status">Loading the mesh (2.0 MB)…<noscript> The 3D view needs JavaScript.</noscript></p></div>
       <div class="lid-controls">
@@ -369,13 +399,13 @@
       </div>
     </div>
     <div class="step__text">
-      <h3><span class="step__n">4</span> Mesh and lid joint</h3>
+      <h3><span class="step__n">5</span> Mesh and lid joint</h3>
       <p><b>Mesh.</b> The masks give the shape, not the depth. The pipeline carves a 1 mm grid with the object masks of all 606 frames. A cell stays if it falls inside the mask in at least 90 % of the frames that see it (a visual hull). Holes inside a mask, such as dark parts that rembg drops, are filled first. Each point takes the median color of the photos that see it face on. The mesh is closed, 94,056 triangles and 131 mm tall, and takes 97 s on a laptop CPU. The splats’ fused depth was wrong on the shiny metal (drips and holes, <a href="#test-9">Ablation 9</a>).</p>
       <p class="aside">The hull is an outer bound. It cannot see hollows that no outline shows. No camera looked down on the lid, so no outline carves the space just above the rim. The LiDAR, the fused splat depth and VGGT do not show that space as empty either. No camera sees the bottom, so it is flat.</p>
       <p><b>Joint.</b> Claude (Fable, through Claude Code) marks the ends of the hinge pin and the seam of the lid on four views. VGGT’s depth lifts the marks to 3D. The lid is the part of the closed mesh inside a cylinder above the seam (16,674 triangles), cut by Boolean operations into a solid piece with a flat underside. The simulator does not collide the lid with the body, so the pipeline checks the opening itself. If the lid would swing into the body, the hinge moves out or up by the smallest shift that clears it (take 4: none, take 5: 8 mm up). The hinge (red) sits at Claude’s marks and runs along the rim, because on take 4 the line through the marks is about 64° off the rim tangent (<a href="#test-7">Ablation 7</a>). Claude proposes a revolute lid joint, 0–95°. The range is a typical value, because the recording shows the lid closed only.</p>
     </div>
   </li>
-  <li class="step" id="step-5">
+  <li class="step" id="step-6">
     <div class="step__visual">
       <video class="clip" controls muted playsinline loop preload="metadata" poster="media/capture-moka-pot-take4-v4-isaac-poster.jpg" width="960" height="720">
         <source src="media/capture-moka-pot-take4-v4-isaac.mp4" type="video/mp4">
@@ -383,7 +413,7 @@
       <p class="dl"><a href="media/capture-moka-pot-take4-v4-isaac.mp4">Isaac Sim clip (MP4, 0.2 MB)</a></p>
     </div>
     <div class="step__text">
-      <h3><span class="step__n">5</span> Physics check in Isaac Sim</h3>
+      <h3><span class="step__n">6</span> Physics check in Isaac Sim</h3>
       <p><b>Mass.</b> The uploader can enter a weighed mass on the upload page. Otherwise the pipeline uses an estimate from Claude (Fable, through Claude Code). Claude gets the joint’s four views, the height and footprint of the object’s points, and the area and convex-hull volume of the mesh. It names the materials, decides if the object is hollow and where the weight sits, and gives a mass with a range.</p>
       <p><b>Check.</b> Isaac Sim 5.1 drops the asset on a floor and drives the lid to 90 % of its range and back at 60°/s. Then it pushes the asset to read back the mass (8 s in total).</p>
       <p class="aside">The check shows that the asset works in the simulator, not that it behaves like the real pot. The clip shows the drop and the lid. The mass check runs in the gate only.</p>
@@ -461,7 +491,7 @@
     <thead><tr><th>Variant</th><th>Training images</th><th>Starting points</th><th>Object cut out</th></tr></thead>
     <tbody>
       <tr><td>Background removed first</td><td>The object on white (rembg’s mask, kept where the object’s points project)</td><td>The object’s points</td><td>Before training</td></tr>
-      <tr><td>Object cut out after (pipeline)</td><td>Whole frames, room included</td><td>All confident VGGT points</td><td>In 3D after training (step 3)</td></tr>
+      <tr><td>Object cut out after (pipeline)</td><td>Whole frames, room included</td><td>All confident VGGT points</td><td>In 3D after training (step 4)</td></tr>
     </tbody>
   </table></div>
   <figure>
@@ -537,7 +567,7 @@
     <figcaption>The same view, with near-white Gaussians kept on the left and dropped on the right.</figcaption>
   </figure>
   <p><b>Score.</b> Of 73,671 trained Gaussians, 66,939 pass the other export filters. Dropping the near-white ones removes 5,575 more (7.6 % of the total). They blend into a white training background, so the image loss may not remove them. Other backgrounds or viewing angles show them as white streaks.</p>
-  <p class="verdict">Dropping them cleans the web view of splats trained on white. The pipeline now trains with the background, where near-white Gaussians are highlights on the metal, and cuts with the masks instead (step 3). A loss inside the mask only would leave the outside unconstrained, so floaters need their own measure (A8).</p>
+  <p class="verdict">Dropping them cleans the web view of splats trained on white. The pipeline now trains with the background, where near-white Gaussians are highlights on the metal, and cuts with the masks instead (step 4). A loss inside the mask only would leave the outside unconstrained, so floaters need their own measure (A8).</p>
 </div>
 
 <div class="test" id="test-5">
@@ -585,12 +615,12 @@
       <tr><td>LiDAR (in range from 25 cm only)</td><td class="num">—</td><td class="num">111 mm</td><td class="num">110 mm</td></tr>
     </tbody>
   </table></div>
-  <p class="verdict">With everything as input, MapAnything’s cameras come closest to ARKit. It got the ARKit poses as input, so this is agreement, not accuracy. After the similarity fit, its heights agree with the LiDAR where the LiDAR is in range, but the LiDAR depth is also an input, and the LiDAR misses the knob (step 2). On these recordings, MapAnything from images only has larger camera errors than VGGT and needs a scale factor of 0.06–0.37. With depth but no poses its cameras broke, for a reason not found yet. With all inputs, more stray points remain around the pot. Each run takes about 3.5 s and 8.8 GB on one GPU.</p>
+  <p class="verdict">With everything as input, MapAnything’s cameras come closest to ARKit. It got the ARKit poses as input, so this is agreement, not accuracy. After the similarity fit, its heights agree with the LiDAR where the LiDAR is in range, but the LiDAR depth is also an input, and the LiDAR misses the knob (step 3). On these recordings, MapAnything from images only has larger camera errors than VGGT and needs a scale factor of 0.06–0.37. With depth but no poses its cameras broke, for a reason not found yet. With all inputs, more stray points remain around the pot. Each run takes about 3.5 s and 8.8 GB on one GPU.</p>
 </div>
 
 <div class="test" id="test-7">
   <h3>Ablation 7. Astra instead of Claude</h3>
-  <p><b>Change.</b> The joint proposal (step 4) and the mass estimate (step 5) go to Astra (OpenAI’s gpt-6-astra, through Codex) instead of Claude Fable (through Claude Code). The views, prompt, answer format and lifting code are the same. Three recordings, take 4, take 5 and the first.</p>
+  <p><b>Change.</b> The joint proposal (step 5) and the mass estimate (step 6) go to Astra (OpenAI’s gpt-6-astra, through Codex) instead of Claude Fable (through Claude Code). The views, prompt, answer format and lifting code are the same. Three recordings, take 4, take 5 and the first.</p>
   <figure>
     <img src="media/capture-moka-pot-test-models.jpg?v=2" alt="The moka pot's points from the side and from above for take 4 and take 5, with each model's hinge drawn as a short line with dots at its ends, red for Claude Fable and blue for Astra. On both recordings the two lines nearly coincide at the top of the handle. On take 4 they are short and point along the handle; on take 5 they are longer and run across it." width="810" height="756" loading="lazy">
     <figcaption>Each model’s hinge, lifted to 3D, over the pot’s points (mm). Claude is red, Astra blue. Take 4 is above, take 5 below.</figcaption>
@@ -615,7 +645,7 @@
       <tr><td>Take 5 and the first recording</td><td>8–15° off</td><td>28–53 mm, much longer than a pin</td></tr>
     </tbody>
   </table></div>
-  <p class="verdict">The real pin runs across the handle, tangent to the rim. The marks sit at the top of the handle, the right place, so the pipeline keeps their position and takes the axis along the rim (step 4).</p>
+  <p class="verdict">The real pin runs across the handle, tangent to the rim. The marks sit at the top of the handle, the right place, so the pipeline keeps their position and takes the axis along the rim (step 5).</p>
   <p class="verdict"><b>Mass.</b> The models differ. Astra gives 300–400 g with the weight toward the base, which fits a moka pot’s thick boiler. Claude gives 270–380 g spread evenly, and 240–410 g for this pot across all runs. Only a scale can check either. These are single runs through two agent tools, so the times are wall times, not a benchmark.</p>
 </div>
 
@@ -804,11 +834,11 @@
 <div class="scroll"><table>
   <thead><tr><th>Finding</th><th>Numbers</th><th>Where</th></tr></thead>
   <tbody>
-    <tr><td><b>The pipeline runs end to end.</b> Nothing is measured on the real pot yet, so shape, mass and motion are not checked.</td><td>Take 4 splats score 21.2 dB inside the object mask at fitted held-out cameras, 16.3 dB at ARKit cameras. The simulator drives a solid lid.</td><td>Steps 1–5</td></tr>
+    <tr><td><b>The pipeline runs end to end.</b> Nothing is measured on the real pot yet, so shape, mass and motion are not checked.</td><td>Take 4 splats score 21.2 dB inside the object mask at fitted held-out cameras, 16.3 dB at ARKit cameras. The simulator drives a solid lid.</td><td>Steps 1–6</td></tr>
     <tr><td><b>Cutting the object out after reconstruction scored higher on these recordings.</b></td><td>Splats +1.6 dB on take 4 and +2.3–2.6 dB on the first recording. VGGT’s cameras are 2.4 times closer to ARKit with full frames.</td><td><a href="#test-1">Ablations 1</a>, <a href="#test-2">2</a></td></tr>
     <tr><td><b>On this shiny pot, the masks give a cleaner mesh than depth.</b> A visual comparison, not a measured accuracy.</td><td>The visual hull from 606 masks is closed and shows the walls, the waist, the handle and the knob. The mesh from fused splat depth has drips and holes.</td><td><a href="#test-9">Ablation 9</a></td></tr>
     <tr><td><b>Two recordings give the same hull within about 1 mm.</b> Repeatability, not accuracy.</td><td>Take 4 and take 5: heights 131.0 and 130.7 mm, volumes 366.3 and 363.4 cm³, mean surface distance 0.86 mm.</td><td><a href="#test-13">Ablation 13</a></td></tr>
-    <tr><td><b>The LiDAR likely misses the thin black knob.</b> The real height is not measured.</td><td>The rim is at 105–107 mm in every source. Knob top: LiDAR 110 mm, VGGT 124 mm, fused splat depth 133 mm, hull 131 mm.</td><td><a href="#step-2">Step 2</a></td></tr>
+    <tr><td><b>The LiDAR likely misses the thin black knob.</b> The real height is not measured.</td><td>The rim is at 105–107 mm in every source. Knob top: LiDAR 110 mm, VGGT 124 mm, fused splat depth 133 mm, hull 131 mm.</td><td><a href="#step-3">Step 3</a></td></tr>
     <tr><td><b>The per-frame camera correction gave no clear gain</b> at fitted held-out cameras.</td><td>20.2 against 20.1 dB.</td><td><a href="#test-3">Ablation 3</a></td></tr>
     <tr><td><b>Fine-tuning a mask model gave no measurable IoU gain</b> against generated masks, which have errors.</td><td>0.803 against 0.803 IoU.</td><td><a href="#test-5">Ablation 5</a></td></tr>
     <tr><td><b>MapAnything follows the phone’s measurements more closely than VGGT.</b> It got the ARKit poses as input, so this is agreement, not accuracy.</td><td>Camera RMS after a similarity fit, three recordings: MapAnything 2.7–4.6 mm, VGGT 6.7–38 mm. MapAnything receives intrinsics, LiDAR depth and ARKit poses.</td><td><a href="#test-6">Ablation 6</a></td></tr>
@@ -839,7 +869,7 @@
 
 <h2 id="sota">5 Next steps</h2>
 <p>Candidate methods and the next ablation for each step. MapAnything ran in Ablation 6. The other candidates are untested on these captures.</p>
-<h3>1 Recording</h3>
+<h3>1–2 Recording and its check</h3>
 <div class="scroll"><table>
   <thead><tr><th>Method</th><th>What it does, why here</th><th>Source</th><th>Code, license</th></tr></thead>
   <tbody>
@@ -849,7 +879,7 @@
   </tbody>
 </table></div>
 <p><b>Next ablation.</b> About 12 takes on purpose (20, 25, 35, 45 cm × 15, 30, 45°) of the pot and two other objects. First define “usable” (size within 3 % of a caliper, PSNR at least 20 dB), then score how well each check predicts it (A4).</p>
-<h3>2 Shape and scale</h3>
+<h3>3 Shape and scale</h3>
 <div class="scroll"><table>
   <thead><tr><th>Method</th><th>What it does, why here</th><th>Source</th><th>Code, license</th></tr></thead>
   <tbody>
@@ -860,7 +890,7 @@
   </tbody>
 </table></div>
 <p><b>Next ablation.</b> Measure the pot once with calipers (height, boiler diameter, handle to spout, lid). Four arms: VGGT with the fit (now), MapAnything with depth and poses, LiDAR fusion alone, and Prompt Depth Anything fused along the ARKit poses. Score the size error in mm. Agreement with ARKit is not the score, because ARKit is an input to three arms (A1).</p>
-<h3>3 Gaussian splats and the cut</h3>
+<h3>4 Gaussian splats and the cut</h3>
 <div class="scroll"><table>
   <thead><tr><th>Method</th><th>What it does, why here</th><th>Source</th><th>Code, license</th></tr></thead>
   <tbody>
@@ -873,7 +903,7 @@
   </tbody>
 </table></div>
 <p><b>Next ablation.</b> One change at a time on take 4 and take 5. Add PPISP, add 3DGUT, use Ref-Gaussian instead of 3DGS, and use FlashSplat with SAM 2.1 masks instead of the vote with rembg. Score PSNR, SSIM and LPIPS inside 30 hand-labeled masks, at the phone’s own cameras and after fitting them. Two unchanged runs give the spread (A3, A8).</p>
-<h3>4 Mesh and lid joint</h3>
+<h3>5 Mesh and lid joint</h3>
 <div class="scroll"><table>
   <thead><tr><th>Method</th><th>What it does, why here</th><th>Source</th><th>Code, license</th></tr></thead>
   <tbody>
@@ -884,7 +914,7 @@
   </tbody>
 </table></div>
 <p><b>Next ablation.</b> Measure the real hinge (the pin’s ends against the rim and handle, the opening range). On four recordings, compare Claude’s marks with a fitted line, Claude’s marks with the rim rule (now) and Particulate on the same mesh. Score the axis angle error, the pivot distance, the range error and the lid faces against hand-labeled ones. Also score the visual hull (now), 2DGS and MILo against the caliper (A5, A6).</p>
-<h3>5 Physics check</h3>
+<h3>6 Physics check</h3>
 <div class="scroll"><table>
   <thead><tr><th>Method</th><th>What it does, why here</th><th>Source</th><th>Code, license</th></tr></thead>
   <tbody>
@@ -905,7 +935,7 @@
     <tr><td>A2</td><td>Frames given to VGGT: 8, 16, 24, 48</td><td>Camera error, points on the object, time and GPU memory</td><td>We chose 24 frames to fit GPU memory. We did not test whether that count gives the best result</td></tr>
     <tr><td>A3</td><td>Masks: rembg vs SAM 2 vs the F1 fine-tuned model</td><td>IoU on 30 hand-labeled frames, splat PSNR, camera error</td><td>Thin dark parts fade in the masks, and F1 scores against 3D masks only</td></tr>
     <tr><td>A4</td><td>Capture distance and angle, on purpose: 20, 25, 35, 45 cm, 15, 30, 45°</td><td>Share of depth in the LiDAR’s range, camera error, size error, splat PSNR</td><td>The recordings so far point to about 25 cm and 25–45°, but changed several things at once</td></tr>
-    <tr><td>A5</td><td>Mesh: visual hull (now) vs fused splat depth vs 2DGS (gsplat), MILo, DN-Splatter, and a view from above for the top</td><td>Chamfer distance and F-score at 5 mm against a reference scan, size against calipers, closed collision mesh or not</td><td>The mesh is the roughest output (step 4)</td></tr>
+    <tr><td>A5</td><td>Mesh: visual hull (now) vs fused splat depth vs 2DGS (gsplat), MILo, DN-Splatter, and a view from above for the top</td><td>Chamfer distance and F-score at 5 mm against a reference scan, size against calipers, closed collision mesh or not</td><td>The mesh is the roughest output (step 5)</td></tr>
     <tr><td>A6</td><td>Joints: Claude with 1, 2, 4, 8 views vs Particulate on the same mesh</td><td>Axis angle error, pivot distance, range error against measured hinges</td><td>The joint range is a guess, and the axis was never measured</td></tr>
     <tr><td>A7</td><td>Mass: placeholder vs weighed vs NeRF2Physics estimate, thin shell vs solid inertia</td><td>Mass error, lid motion in Isaac Sim against a video of the real lid</td><td>The simulator check proves consistency, not realism</td></tr>
     <tr><td>A8</td><td>The 3D cut: rembg masks voted onto the Gaussians (now) vs <a href="https://arxiv.org/abs/2409.08270" rel="noopener" target="_blank">FlashSplat</a> with SAM 2.1 masks vs a loss inside the mask only</td><td>PSNR, SSIM, LPIPS inside hand-labeled masks, floaters around the object, streaks at the base</td><td>Ablation 1: cutting out after scores 1.6–2.6 dB higher, and the simple cut leaves streaks at the base</td></tr>
@@ -934,17 +964,7 @@
 <h2 id="try-it">Try it</h2>
 <div id="try" data-api="https://receive-promote-zoloft-underwear.trycloudflare.com">
 <p>Record an object with the free <a href="https://apps.apple.com/us/app/stray-scanner/id1557051662" rel="noopener" target="_blank">Stray Scanner</a> app (<a href="https://github.com/strayrobots/scanner" rel="noopener" target="_blank">open source</a>) on an iPhone or iPad Pro with LiDAR. Export the recording as a zip and drop it here. The pipeline runs all five steps, the Isaac Sim check included, in about 25 minutes. It takes one upload at a time and returns a page with every step.</p>
-<details>
-  <summary>How to record</summary>
-  <ol>
-    <li><b>About 2–3 times the object’s size away.</b> 25–30 cm for a pot, never under 20 cm. The object fills about a third of the screen.</li>
-    <li><b>Look down at 30–45°</b>, not from table level.</li>
-    <li><b>One slow circle in 30–40 seconds</b>, a little past the start, with the object in the middle of the screen.</li>
-    <li><b>A patterned surface under the object</b>, such as a newspaper or a cloth. Avoid a plain white table and plain walls.</li>
-    <li><b>Even light</b>, with no window behind the object. Nothing else moves in view, and fingers stay away from the camera.</li>
-    <li><b>Moving parts closed.</b></li>
-  </ol>
-</details>
+<p><b>How to record.</b> Follow the <a href="#step-1">rules in step 1</a>.</p>
 <p id="try-offline" class="note" hidden>The processing server is offline. It runs on Pavel’s computer. Try again later.</p>
 <div id="try-online" hidden>
   <div id="drop" class="drop" role="button" tabindex="0" aria-label="Choose or drop a Stray Scanner zip">
