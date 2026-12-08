@@ -64,6 +64,22 @@ function makeView(box) {
   return { renderer, scene, camera, controls };
 }
 
+// Frame the object when the capture's info says where it is and how big (newer captures); else the default camera.
+let infoP = null;
+const info = () => (infoP ||= fetch(`${BASE}.json${V}`).then((r) => r.json()).catch(() => ({})));
+async function frameObject(camera, controls) {
+  const v = (await info()).view;
+  if (!v) return;
+  const t = new THREE.Vector3().fromArray(v.target);
+  const dir = new THREE.Vector3(0.24, -0.27, 0.115).normalize();      // the default viewing direction
+  const vh = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  const d = 1.12 * Math.max(v.height / 2 / vh, v.width / 2 / (vh * camera.aspect));
+  controls.target.copy(t);
+  camera.position.copy(t).addScaledVector(dir, d);
+  controls.minDistance = 0.4 * d;
+  controls.update();
+}
+
 function onFirstView(box, start) {
   const io = new IntersectionObserver(([e]) => {
     if (e.isIntersecting) { io.disconnect(); start(); }
@@ -72,16 +88,22 @@ function onFirstView(box, start) {
 }
 
 async function splatViewer(box) {
-  const { renderer, scene } = makeView(box);
+  const { renderer, scene, camera, controls } = makeView(box);
+  await frameObject(camera, controls);
   scene.add(new SparkRenderer({ renderer }));
-  const splat = new SplatMesh({ url: `${BASE}.splat${V}`, fileType: SplatFileType.SPLAT });
+  // a PLY with spherical harmonics keeps the shine that changes with the view angle; older captures have .splat only
+  let ply = false;
+  ply = !!((await info()).splat || {}).ply;
+  const splat = ply ? new SplatMesh({ url: `${BASE}.ply${V}`, fileType: SplatFileType.PLY })
+                    : new SplatMesh({ url: `${BASE}.splat${V}`, fileType: SplatFileType.SPLAT });
   scene.add(splat);
   await splat.initialized;
   box.classList.add("viewer--ready");
 }
 
 async function meshViewer(box) {
-  const { scene } = makeView(box);
+  const { scene, camera, controls } = makeView(box);
+  await frameObject(camera, controls);
   const info = await (await fetch(`${BASE}.json${V}`)).json();
   const gltf = await new GLTFLoader().loadAsync(`${BASE}.glb${V}`);
   const sky = new THREE.HemisphereLight(0xffffff, 0x8a8a8a, 2.2);
@@ -145,7 +167,26 @@ async function meshViewer(box) {
     pivot.quaternion.setFromAxisAngle(axis, THREE.MathUtils.degToRad(deg));
     out.textContent = `${deg}°`;
   };
-  slider.addEventListener("input", set);
+  // "Open and close": the lid swings between closed and 90 % of its range until stopped or the slider is moved
+  const play = document.getElementById("lid-play");
+  let anim = null;
+  const stop = () => { if (anim) { cancelAnimationFrame(anim); anim = null; if (play) play.textContent = "Open and close"; } };
+  slider.addEventListener("input", () => { stop(); set(); });
+  if (play) {
+    play.disabled = false;
+    play.addEventListener("click", () => {
+      if (anim) { stop(); return; }
+      play.textContent = "Stop";
+      const t0 = performance.now();
+      const tick = (t) => {
+        const ph = ((t - t0) / 3000) % 1;                 // one open-close cycle every 3 s
+        slider.value = Math.round(lo + 0.9 * (hi - lo) * (1 - Math.cos(2 * Math.PI * ph)) / 2);
+        set();
+        anim = requestAnimationFrame(tick);
+      };
+      anim = requestAnimationFrame(tick);
+    });
+  }
   tint.addEventListener("change", () => {
     if (lid) lid.material.emissive.set(tint.checked ? 0x9a4a00 : 0x000000);
   });
@@ -154,7 +195,8 @@ async function meshViewer(box) {
 }
 
 async function pointsViewer(box) {
-  const { scene } = makeView(box);
+  const { scene, camera, controls } = makeView(box);
+  await frameObject(camera, controls);
   const buf = await (await fetch(`${BASE}-points.bin${V}`)).arrayBuffer();
   const f32 = new Float32Array(buf), u8 = new Uint8Array(buf);
   const n = buf.byteLength / 16;                   // per point: x, y, z (float32), r, g, b, pad (uint8)
