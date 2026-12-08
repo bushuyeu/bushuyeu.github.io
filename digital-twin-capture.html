@@ -134,7 +134,8 @@
 
 <h2>Findings in short</h2>
 <ul>
-  <li><b>It works end to end, roughly.</b> A 20-second phone recording gives an object in metres (cameras within 6.7 mm of the phone’s own tracking), splats at 20–23 dB on held-out frames, and an asset whose lid works in Isaac Sim. The mass and the joint range are still guesses, and the mesh is rough.</li>
+  <li><b>It works end to end.</b> A 20–30 second phone recording gives an object in metres, splats at 19–23 dB on held-out frames, and an asset whose lid works in Isaac Sim. The mass and the joint range are still estimates, and the mesh is rough.</li>
+  <li><b>How you record matters most.</b> Of 17 recordings of the same pot, the two made by the recording rules (about 25 cm away, looking down at 25–40°, one slow circle) are the only ones that pass every capture check, and the one run to the end scores 19.2 dB; six from about 45 cm at table level score 13–17 dB.</li>
   <li><b>Removing the background hurt in both places it was used.</b> Splats trained with the background score 2.3–2.6 dB higher on the object (Test 1), and VGGT’s cameras are 2.4 times closer to ARKit’s with full frames (Test 2). The object should be cut out after reconstruction, not before.</li>
   <li><b>The per-frame camera correction adds nothing</b> once both runs are scored the same way: 20.2 against 20.1 dB (Test 3). An earlier gain of 1.2 dB came from scoring the two runs differently.</li>
   <li><b>Masks from a 3D result inherit the mistakes of the model that made them.</b> Fine-tuning a mask model on 3D masks of another recording gave no measurable gain (0.803 against 0.803 IoU, Test 5); the reference is the limit, not the models.</li>
@@ -143,7 +144,7 @@
 
 <h2 id="try-it">Try it on your own object</h2>
 <div id="try" data-api="https://receive-promote-zoloft-underwear.trycloudflare.com">
-<p>Record an object with the free Stray Scanner app (App Store) on an iPhone or iPad with LiDAR, the Pro models, export the recording as a zip, and drop it here. The pipeline below runs on it: about 15 minutes in all, one upload at a time.</p>
+<p>Record an object with the free Stray Scanner app (App Store) on an iPhone or iPad with LiDAR, the Pro models, export the recording as a zip, and drop it here. It goes through every step below, the physics check in Isaac Sim included, in about 25 minutes, one upload at a time; you get a page that shows each step.</p>
 <details>
   <summary>How to record</summary>
   <ol>
@@ -400,7 +401,7 @@
     <tr><td>A1</td><td>VGGT → MapAnything with ARKit poses and LiDAR depth as input; → Depth Anything 3</td><td>Camera error against ARKit (aligned with and without scale), size error against calipers</td><td>Test 2: VGGT’s cameras depend on what it sees; MapAnything uses the phone’s own poses and depth instead of fitting to them</td></tr>
     <tr><td>A2</td><td>Frames given to VGGT: 8, 16, 24, 48</td><td>Camera error, points on the object, time and GPU memory</td><td>24 was chosen to fit the GPU, not measured</td></tr>
     <tr><td>A3</td><td>Masks: rembg vs SAM 2 vs the F1 fine-tuned model</td><td>IoU on 30 hand-labelled frames; splat PSNR; camera error</td><td>Thin dark parts fade (step 2); F1 scores against 3D masks only</td></tr>
-    <tr><td>A4</td><td>Capture distance: 17 cm vs 30, 45, 60 cm</td><td>Share of depth in the LiDAR’s range, camera error, size error</td><td>This recording failed the distance check</td></tr>
+    <tr><td>A4</td><td>Capture distance and angle, on purpose: 20, 25, 35, 45 cm; 15, 30, 45°</td><td>Share of depth in the LiDAR’s range, camera error, size error, splat PSNR</td><td>17 recordings so far point to about 25 cm and 25–45°, but changed several things at once</td></tr>
     <tr><td>A5</td><td>Mesh: Poisson from VGGT points vs 2DGS, PGSR, DN-Splatter</td><td>Chamfer distance and F-score at 5 mm against a reference scan; size against calipers; closed collision mesh or not</td><td>The mesh is the roughest output (step 4)</td></tr>
     <tr><td>A6</td><td>Joints: Claude with 1, 2, 4, 8 views vs Articulate-Anything</td><td>Axis angle error, pivot distance, range error against measured hinges</td><td>The joint range is a guess today; the axis was never measured</td></tr>
     <tr><td>A7</td><td>Mass: placeholder vs weighed vs NeRF2Physics estimate; thin shell vs solid inertia</td><td>Mass error; lid motion in Isaac Sim against a video of the real lid opening</td><td>The simulator check proves consistency, not realism</td></tr>
@@ -411,10 +412,10 @@
 
 <h2>What is not right yet</h2>
 <ul>
-  <li><b>One object, one recording.</b> Every number here comes from one moka pot. The tests show what to look at; they are not general results.</li>
-  <li><b>The mass is a placeholder.</b> 400 g, not weighed. The inertia assumes a thin shell of even thickness, which is a guess for a pot with a heavy base.</li>
-  <li><b>The joint range is a typical value.</b> The recording shows the lid closed only.</li>
-  <li><b>The phone was too close</b> (about 17 cm) for the LiDAR to help much.</li>
+  <li><b>One object.</b> Every number here comes from recordings of one moka pot; the tests use the first one. They show what to look at; they are not general results.</li>
+  <li><b>The mass is not measured.</b> The study uses 400 g; uploads use Claude’s estimate, which gave 240, 290 and 410 g for the same pot in three runs. A kitchen scale settles it. The inertia assumes a thin shell of even thickness.</li>
+  <li><b>The joint range is a typical value.</b> The recordings show the lid closed only.</li>
+  <li><b>The first recording was too close</b> (about 17 cm) for the LiDAR to help much; the later ones follow the recording rules.</li>
   <li><b>Thin parts are rough.</b> The mesh is not closed, and the handle and knob have holes and streaks. The splats look better but blur the printed logo.</li>
 </ul>
     </div>

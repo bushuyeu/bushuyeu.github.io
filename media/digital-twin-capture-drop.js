@@ -85,7 +85,8 @@ function confirmForm(j) {
        <label><input type="radio" name="dt-joint" value="ok" checked> Looks right</label>
        <label><input type="radio" name="dt-joint" value="none"> No moving part</label>`
     : `<p><b>Moving part:</b> Claude found none. The object becomes one rigid body.</p><input type="hidden" name="dt-joint" value="none">`;
-  return `<h3>Confirm the mass and the moving part</h3>
+  return `<h3>Mass and moving part</h3>
+    <p class="aside">The physics step uses Claude’s estimate unless you correct it. If you weighed the object, or the moving part is wrong, change it here; the physics step then runs again.</p>
     ${m ? `<p><b>Claude’s estimate:</b> ${esc(m.object)}. ${esc(m.materials.map((x) => `${x.material} (${x.part})`).join("; "))}.
       ${m.hollow ? `Hollow, walls about ${esc(m.wall_thickness_mm)} mm.` : "Solid."} About <b>${massVal} g</b>
       (range ${esc(Math.round(m.mass_range_g[0]))}–${esc(Math.round(m.mass_range_g[1]))} g); from the measured size and the material: ${esc(Math.round(g))} g.</p>` : `<p>Claude’s estimate is not available; type the mass.</p>`}
@@ -95,7 +96,7 @@ function confirmForm(j) {
       ${["even", "bottom", "solid"].map((w) => `<option value="${w}"${m?.weight === w ? " selected" : ""}>${{ even: "evenly (a shell)", bottom: "towards the base", solid: "throughout (solid)" }[w]}</option>`).join("")}
     </select></div>
     ${joint}
-    <div class="form-row"><button id="dt-confirm" type="button">Confirm</button><span id="dt-confirm-msg" class="aside"></span></div>`;
+    <div class="form-row"><button id="dt-confirm" type="button">Save and rerun the physics</button><span id="dt-confirm-msg" class="aside"></span></div>`;
 }
 
 async function follow(id) {
