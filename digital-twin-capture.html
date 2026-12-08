@@ -27,6 +27,26 @@
 <link rel="alternate" type="application/rss+xml" title="Pavel Bushuyeu — News" href="https://bushuyeu.com/feed.xml">
 <link rel="stylesheet" href="style.css?v=34">
 <style>
+  /* The pipeline graph under the title: wide on desktops, tall on phones (built by a script from measured text). */
+  .pg-figure { margin: 6px 0 0; }
+  .pg { display: block; width: 100%; height: auto; }
+  .pg--tall { display: none; max-width: 440px; margin: 0 auto; }
+  @media (max-width: 819px) { .pg--wide { display: none; } .pg--tall { display: block; } }
+  .pg text { font-family: var(--font-sans); }
+  .pg-title { font-weight: 600; fill: var(--ink); }
+  .pg-detail { fill: var(--ink-2); }
+  .pg-link { fill: var(--link); }
+  .pg a:hover .pg-link { text-decoration: underline; }
+  .pg-node rect { fill: var(--bg); stroke: var(--ink-3); stroke-width: 1.2; }
+  .pg-node--sub rect, .pg-node--claude rect { fill: var(--tint); stroke: var(--hair); stroke-width: 1; }
+  .pg-node--out rect { fill: none; stroke: var(--hair); stroke-width: 1.2; stroke-dasharray: 4 3; }
+  .pg-badge { fill: var(--ink); }
+  .pg-badge-n { fill: var(--bg); font-size: 11px; font-weight: 600; }
+  .pg-edge { fill: none; stroke: var(--ink-3); stroke-width: 1.3; }
+  .pg-arrowhead { fill: var(--ink-3); }
+  .pg-a:hover rect, .pg-a:focus-visible rect { stroke: var(--link); stroke-width: 1.8; }
+  .pg-a:focus { outline: none; }
+  .pg-figure figcaption { font-size: 0.84rem; color: var(--ink-3); margin-top: 0.6em; }
   /* The 3D viewers. The box stays light in both themes: the splats were trained against white, like a photo. */
   .viewer { position: relative; aspect-ratio: 4 / 3; background: #f5f5f7; border-radius: 10px; overflow: hidden; }
   .viewer canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
@@ -115,14 +135,66 @@
       </button>
     </div>
     <h1>A moka pot from a phone recording</h1>
-    <p class="sub">A 30-second iPhone recording becomes a 3D object in metres, Gaussian splats you can turn around, and a physics asset whose lid opens on its hinge in a simulator. This study shows each step, tests what each part contributes, fine-tunes one model, and proposes the next experiments.</p>
     <div class="meta">
       <span>December 2026</span>
-      <span>Study</span>
-      <span>iPhone LiDAR, VGGT, gsplat, Claude, Isaac Sim</span>
-      <span><a href="/digital-twin-capture-vr">View it in VR</a></span>
-      <span>Related: <a href="/projects">Projects</a></span>
     </div>
+    <figure class="pg-figure">
+<svg class="pg pg--wide" viewBox="0 0 904 344" width="904" height="344" aria-labelledby="pg-title-wide">
+<title id="pg-title-wide">The pipeline: a phone recording goes through background removal, VGGT and LiDAR fusion to the object's points in metres, then to a mesh with a lid joint marked by Claude, Gaussian splats, a mass estimate by Claude, and a physics asset checked in Isaac Sim.</title>
+<defs><marker id="pg-arrow-wide" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="pg-arrowhead" d="M0,1 L9,5 L0,9 z"/></marker></defs>
+<path class="pg-edge" d="M128.0,178.0 C139.9,178.0 137.8,58.0 149.7,58.0" marker-end="url(#pg-arrow-wide)"/>
+<path class="pg-edge" d="M128.0,178.0 C139.9,178.0 137.8,298.0 149.7,298.0" marker-end="url(#pg-arrow-wide)"/>
+<path class="pg-edge" d="M275.2,58.0 L296.9,58.0" marker-end="url(#pg-arrow-wide)"/>
+<path class="pg-edge" d="M275.2,58.0 C287.1,58.0 285.0,188.0 296.9,188.0" marker-end="url(#pg-arrow-wide)"/>
+<path class="pg-edge" d="M275.2,298.0 C287.1,298.0 285.0,188.0 296.9,188.0" marker-end="url(#pg-arrow-wide)"/>
+<path class="pg-edge" d="M372.4,108.0 L372.4,136.5" marker-end="url(#pg-arrow-wide)"/>
+<path class="pg-edge" d="M446.4,58.0 L468.1,58.0" marker-end="url(#pg-arrow-wide)"/>
+<path class="pg-edge" d="M446.4,188.0 L468.1,188.0" marker-end="url(#pg-arrow-wide)"/>
+<path class="pg-edge" d="M446.4,188.0 C458.3,188.0 456.2,298.0 468.1,298.0" marker-end="url(#pg-arrow-wide)"/>
+<path class="pg-edge" d="M609.6,188.0 C621.5,188.0 619.4,218.0 631.3,218.0" marker-end="url(#pg-arrow-wide)"/>
+<path class="pg-edge" d="M609.6,298.0 C621.5,298.0 619.4,218.0 631.3,218.0" marker-end="url(#pg-arrow-wide)"/>
+<path class="pg-edge" d="M770.8,218.0 L792.5,218.0" marker-end="url(#pg-arrow-wide)"/>
+<path class="pg-edge" d="M609.6,58.0 L831.0,58.0 Q849.0,58.0 849.0,76.0 L849.0,174.5" marker-end="url(#pg-arrow-wide)"/>
+<a href="#step-1" class="pg-a" aria-label="Step 1: Recording"><g class="pg-node pg-node--step"><rect x="0.0" y="121.0" width="128.0" height="114.0" rx="9"/><circle class="pg-badge" cx="19.0" cy="138.5" r="9"/><text class="pg-badge-n" x="19.0" y="142.5" text-anchor="middle">1</text><text class="pg-title" style="font-size:13px" x="34.0" y="143.0">Recording</text><text class="pg-detail" style="font-size:12px" x="10.0" y="161.0">An iPhone video</text><text class="pg-detail" style="font-size:12px" x="10.0" y="176.0">with LiDAR depth</text><text class="pg-detail" style="font-size:12px" x="10.0" y="191.0">and camera poses,</text><text class="pg-detail" style="font-size:12px" x="10.0" y="206.0">graded by 9</text><text class="pg-detail" style="font-size:12px" x="10.0" y="221.0">capture checks</text></g></a>
+<g class="pg-node pg-node--sub"><rect x="151.2" y="8.5" width="124.0" height="99.0" rx="9"/><text class="pg-title" style="font-size:13px" x="161.2" y="30.5">VGGT-1B</text><text class="pg-detail" style="font-size:12px" x="161.2" y="48.5">Depth and</text><text class="pg-detail" style="font-size:12px" x="161.2" y="63.5">cameras from 24</text><text class="pg-detail" style="font-size:12px" x="161.2" y="78.5">frames, fitted to</text><text class="pg-detail" style="font-size:12px" x="161.2" y="93.5">the ARKit cameras</text></g>
+<g class="pg-node pg-node--sub"><rect x="151.2" y="256.0" width="124.0" height="84.0" rx="9"/><text class="pg-title" style="font-size:13px" x="161.2" y="278.0">LiDAR fusion</text><text class="pg-detail" style="font-size:12px" x="161.2" y="296.0">The table plane</text><text class="pg-detail" style="font-size:12px" x="161.2" y="311.0">and the object’s</text><text class="pg-detail" style="font-size:12px" x="161.2" y="326.0">frame, in metres</text></g>
+<a href="#step-2" class="pg-a" aria-label="Step 2: Background removed"><g class="pg-node pg-node--step"><rect x="298.4" y="8.0" width="148.0" height="100.0" rx="9"/><circle class="pg-badge" cx="317.4" cy="25.5" r="9"/><text class="pg-badge-n" x="317.4" y="29.5" text-anchor="middle">2</text><text class="pg-title" style="font-size:13px" x="332.4" y="30.0">Background</text><text class="pg-title" style="font-size:13px" x="332.4" y="46.0">removed</text><text class="pg-detail" style="font-size:12px" x="308.4" y="64.0">rembg on each frame,</text><text class="pg-detail" style="font-size:12px" x="308.4" y="79.0">kept where the object’s</text><text class="pg-detail" style="font-size:12px" x="308.4" y="94.0">points land</text></g></a>
+<a href="#step-3" class="pg-a" aria-label="Step 3: Shape and scale"><g class="pg-node pg-node--step"><rect x="298.4" y="138.0" width="148.0" height="100.0" rx="9"/><circle class="pg-badge" cx="317.4" cy="155.5" r="9"/><text class="pg-badge-n" x="317.4" y="159.5" text-anchor="middle">3</text><text class="pg-title" style="font-size:13px" x="332.4" y="160.0">Shape and</text><text class="pg-title" style="font-size:13px" x="332.4" y="176.0">scale</text><text class="pg-detail" style="font-size:12px" x="308.4" y="194.0">The object’s points in</text><text class="pg-detail" style="font-size:12px" x="308.4" y="209.0">metres: height and</text><text class="pg-detail" style="font-size:12px" x="308.4" y="224.0">footprint</text></g></a>
+<a href="#step-5" class="pg-a" aria-label="Step 5: Gaussian splats"><g class="pg-node pg-node--step"><rect x="469.6" y="15.5" width="140.0" height="85.0" rx="9"/><circle class="pg-badge" cx="488.6" cy="33.0" r="9"/><text class="pg-badge-n" x="488.6" y="37.0" text-anchor="middle">5</text><text class="pg-title" style="font-size:13px" x="503.6" y="37.5">Gaussian</text><text class="pg-title" style="font-size:13px" x="503.6" y="53.5">splats</text><text class="pg-detail" style="font-size:12px" x="479.6" y="71.5">gsplat on the</text><text class="pg-detail" style="font-size:12px" x="479.6" y="86.5">masked frames</text></g></a>
+<a href="#step-4" class="pg-a" aria-label="Step 4: Mesh and lid joint"><g class="pg-node pg-node--step"><rect x="469.6" y="138.0" width="140.0" height="100.0" rx="9"/><circle class="pg-badge" cx="488.6" cy="155.5" r="9"/><text class="pg-badge-n" x="488.6" y="159.5" text-anchor="middle">4</text><text class="pg-title" style="font-size:13px" x="503.6" y="160.0">Mesh and lid</text><text class="pg-title" style="font-size:13px" x="503.6" y="176.0">joint</text><text class="pg-detail" style="font-size:12px" x="479.6" y="194.0">Poisson mesh;</text><text class="pg-detail" style="font-size:12px" x="479.6" y="209.0">Claude marks the</text><text class="pg-detail" style="font-size:12px" x="479.6" y="224.0">hinge and the lid</text></g></a>
+<g class="pg-node pg-node--claude"><rect x="469.6" y="256.0" width="140.0" height="84.0" rx="9"/><text class="pg-title" style="font-size:13px" x="479.6" y="278.0">Mass</text><text class="pg-detail" style="font-size:12px" x="479.6" y="296.0">Claude estimates it</text><text class="pg-detail" style="font-size:12px" x="479.6" y="311.0">from the views and</text><text class="pg-detail" style="font-size:12px" x="479.6" y="326.0">the size</text></g>
+<a href="#step-6" class="pg-a" aria-label="Step 6: Physics check"><g class="pg-node pg-node--step"><rect x="632.8" y="168.5" width="138.0" height="99.0" rx="9"/><circle class="pg-badge" cx="651.8" cy="186.0" r="9"/><text class="pg-badge-n" x="651.8" y="190.0" text-anchor="middle">6</text><text class="pg-title" style="font-size:13px" x="666.8" y="190.5">Physics check</text><text class="pg-detail" style="font-size:12px" x="642.8" y="208.5">A USD asset with</text><text class="pg-detail" style="font-size:12px" x="642.8" y="223.5">mass, inertia and the</text><text class="pg-detail" style="font-size:12px" x="642.8" y="238.5">hinge; Isaac Sim</text><text class="pg-detail" style="font-size:12px" x="642.8" y="253.5">tests it</text></g></a>
+<g class="pg-node pg-node--out"><rect x="794.0" y="176.0" width="110.0" height="84.0" rx="9"/><text class="pg-title" style="font-size:13px" x="804.0" y="198.0">Results</text><a href="#pipeline"><text class="pg-link" style="font-size:12px" x="804.0" y="216.0">3D views below</text></a><a href="/digital-twin-capture-vr"><text class="pg-link" style="font-size:12px" x="804.0" y="231.0">VR headset</text></a><a href="#gallery"><text class="pg-link" style="font-size:12px" x="804.0" y="246.0">Gallery</text></a></g>
+</svg>
+<svg class="pg pg--tall" viewBox="0 0 368 724" width="368" height="724" aria-labelledby="pg-title-tall">
+<title id="pg-title-tall">The pipeline: a phone recording goes through background removal, VGGT and LiDAR fusion to the object's points in metres, then to a mesh with a lid joint marked by Claude, Gaussian splats, a mass estimate by Claude, and a physics asset checked in Isaac Sim.</title>
+<defs><marker id="pg-arrow-tall" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="pg-arrowhead" d="M0,1 L9,5 L0,9 z"/></marker></defs>
+<path class="pg-edge" d="M124.0,91.5 C124.0,111.0 63.0,107.5 63.0,127.0" marker-end="url(#pg-arrow-tall)"/>
+<path class="pg-edge" d="M244.0,91.5 C244.0,114.9 313.0,110.6 313.0,134.0" marker-end="url(#pg-arrow-tall)"/>
+<path class="pg-edge" d="M63.0,222.5 L63.0,258.0" marker-end="url(#pg-arrow-tall)"/>
+<path class="pg-edge" d="M63.0,222.5 C63.0,245.9 188.0,241.6 188.0,265.0" marker-end="url(#pg-arrow-tall)"/>
+<path class="pg-edge" d="M313.0,215.5 C313.0,242.7 188.0,237.8 188.0,265.0" marker-end="url(#pg-arrow-tall)"/>
+<path class="pg-edge" d="M117.0,314.0 L132.5,314.0" marker-end="url(#pg-arrow-tall)"/>
+<path class="pg-edge" d="M63.0,368.5 L63.0,411.0" marker-end="url(#pg-arrow-tall)"/>
+<path class="pg-edge" d="M188.0,361.5 L188.0,404.0" marker-end="url(#pg-arrow-tall)"/>
+<path class="pg-edge" d="M188.0,361.5 C188.0,389.0 313.0,384.0 313.0,411.5" marker-end="url(#pg-arrow-tall)"/>
+<path class="pg-edge" d="M188.0,500.5 C188.0,520.0 144.0,516.5 144.0,536.0" marker-end="url(#pg-arrow-tall)"/>
+<path class="pg-edge" d="M313.0,493.0 C313.0,516.6 224.0,512.4 224.0,536.0" marker-end="url(#pg-arrow-tall)"/>
+<path class="pg-edge" d="M184.0,603.5 L184.0,639.0" marker-end="url(#pg-arrow-tall)"/>
+<path class="pg-edge" d="M33.0,493.5 L33.0,666.5 Q33.0,680.5 47.0,680.5 L92.5,680.5" marker-end="url(#pg-arrow-tall)"/>
+<a href="#step-1" class="pg-a" aria-label="Step 1: Recording"><g class="pg-node pg-node--step"><rect x="76.0" y="11.5" width="216.0" height="80.0" rx="9"/><circle class="pg-badge" cx="77.0" cy="12.5" r="8"/><text class="pg-badge-n" x="77.0" y="16.3" text-anchor="middle">1</text><text class="pg-title" style="font-size:12px" x="84.0" y="35.5">Recording</text><text class="pg-detail" style="font-size:11px" x="84.0" y="52.5">An iPhone video with LiDAR depth and</text><text class="pg-detail" style="font-size:11px" x="84.0" y="66.5">camera poses, graded by 9 capture</text><text class="pg-detail" style="font-size:11px" x="84.0" y="80.5">checks</text></g></a>
+<g class="pg-node pg-node--sub"><rect x="9.0" y="128.5" width="108.0" height="94.0" rx="9"/><text class="pg-title" style="font-size:12px" x="17.0" y="149.5">VGGT-1B</text><text class="pg-detail" style="font-size:11px" x="17.0" y="166.5">Depth and</text><text class="pg-detail" style="font-size:11px" x="17.0" y="180.5">cameras from 24</text><text class="pg-detail" style="font-size:11px" x="17.0" y="194.5">frames, fitted to</text><text class="pg-detail" style="font-size:11px" x="17.0" y="208.5">the ARKit cameras</text></g>
+<g class="pg-node pg-node--sub"><rect x="259.0" y="135.5" width="108.0" height="80.0" rx="9"/><text class="pg-title" style="font-size:12px" x="267.0" y="156.5">LiDAR fusion</text><text class="pg-detail" style="font-size:11px" x="267.0" y="173.5">The table plane</text><text class="pg-detail" style="font-size:11px" x="267.0" y="187.5">and the object’s</text><text class="pg-detail" style="font-size:11px" x="267.0" y="201.5">frame, in metres</text></g>
+<a href="#step-2" class="pg-a" aria-label="Step 2: Background removed"><g class="pg-node pg-node--step"><rect x="9.0" y="259.5" width="108.0" height="109.0" rx="9"/><circle class="pg-badge" cx="10.0" cy="260.5" r="8"/><text class="pg-badge-n" x="10.0" y="264.3" text-anchor="middle">2</text><text class="pg-title" style="font-size:12px" x="17.0" y="283.5">Background</text><text class="pg-title" style="font-size:12px" x="17.0" y="298.5">removed</text><text class="pg-detail" style="font-size:11px" x="17.0" y="315.5">rembg on each</text><text class="pg-detail" style="font-size:11px" x="17.0" y="329.5">frame, kept where</text><text class="pg-detail" style="font-size:11px" x="17.0" y="343.5">the object’s points</text><text class="pg-detail" style="font-size:11px" x="17.0" y="357.5">land</text></g></a>
+<a href="#step-3" class="pg-a" aria-label="Step 3: Shape and scale"><g class="pg-node pg-node--step"><rect x="134.0" y="266.5" width="108.0" height="95.0" rx="9"/><circle class="pg-badge" cx="135.0" cy="267.5" r="8"/><text class="pg-badge-n" x="135.0" y="271.3" text-anchor="middle">3</text><text class="pg-title" style="font-size:12px" x="142.0" y="290.5">Shape and</text><text class="pg-title" style="font-size:12px" x="142.0" y="305.5">scale</text><text class="pg-detail" style="font-size:11px" x="142.0" y="322.5">The object’s points</text><text class="pg-detail" style="font-size:11px" x="142.0" y="336.5">in metres: height</text><text class="pg-detail" style="font-size:11px" x="142.0" y="350.5">and footprint</text></g></a>
+<a href="#step-5" class="pg-a" aria-label="Step 5: Gaussian splats"><g class="pg-node pg-node--step"><rect x="9.0" y="412.5" width="108.0" height="81.0" rx="9"/><circle class="pg-badge" cx="10.0" cy="413.5" r="8"/><text class="pg-badge-n" x="10.0" y="417.3" text-anchor="middle">5</text><text class="pg-title" style="font-size:12px" x="17.0" y="436.5">Gaussian</text><text class="pg-title" style="font-size:12px" x="17.0" y="451.5">splats</text><text class="pg-detail" style="font-size:11px" x="17.0" y="468.5">gsplat on the</text><text class="pg-detail" style="font-size:11px" x="17.0" y="482.5">masked frames</text></g></a>
+<a href="#step-4" class="pg-a" aria-label="Step 4: Mesh and lid joint"><g class="pg-node pg-node--step"><rect x="134.0" y="405.5" width="108.0" height="95.0" rx="9"/><circle class="pg-badge" cx="135.0" cy="406.5" r="8"/><text class="pg-badge-n" x="135.0" y="410.3" text-anchor="middle">4</text><text class="pg-title" style="font-size:12px" x="142.0" y="429.5">Mesh and lid</text><text class="pg-title" style="font-size:12px" x="142.0" y="444.5">joint</text><text class="pg-detail" style="font-size:11px" x="142.0" y="461.5">Poisson mesh;</text><text class="pg-detail" style="font-size:11px" x="142.0" y="475.5">Claude marks the</text><text class="pg-detail" style="font-size:11px" x="142.0" y="489.5">hinge and the lid</text></g></a>
+<g class="pg-node pg-node--claude"><rect x="259.0" y="413.0" width="108.0" height="80.0" rx="9"/><text class="pg-title" style="font-size:12px" x="267.0" y="434.0">Mass</text><text class="pg-detail" style="font-size:11px" x="267.0" y="451.0">Claude estimates</text><text class="pg-detail" style="font-size:11px" x="267.0" y="465.0">it from the views</text><text class="pg-detail" style="font-size:11px" x="267.0" y="479.0">and the size</text></g>
+<a href="#step-6" class="pg-a" aria-label="Step 6: Physics check"><g class="pg-node pg-node--step"><rect x="76.0" y="537.5" width="216.0" height="66.0" rx="9"/><circle class="pg-badge" cx="77.0" cy="538.5" r="8"/><text class="pg-badge-n" x="77.0" y="542.3" text-anchor="middle">6</text><text class="pg-title" style="font-size:12px" x="84.0" y="561.5">Physics check</text><text class="pg-detail" style="font-size:11px" x="84.0" y="578.5">A USD asset with mass, inertia and the</text><text class="pg-detail" style="font-size:11px" x="84.0" y="592.5">hinge; Isaac Sim tests it</text></g></a>
+<g class="pg-node pg-node--out"><rect x="94.0" y="640.5" width="180.0" height="80.0" rx="9"/><text class="pg-title" style="font-size:12px" x="102.0" y="661.5">Results</text><a href="#pipeline"><text class="pg-link" style="font-size:11px" x="102.0" y="678.5">3D views below</text></a><a href="/digital-twin-capture-vr"><text class="pg-link" style="font-size:11px" x="102.0" y="692.5">VR headset</text></a><a href="#gallery"><text class="pg-link" style="font-size:11px" x="102.0" y="706.5">Gallery</text></a></g>
+</svg>
+      <figcaption>The whole pipeline; every upload runs all of it by itself. The numbered boxes are the six steps below: click one to go to it. Claude runs twice: it marks the lid’s hinge and it estimates the mass.</figcaption>
+    </figure>
   </div>
 </header>
 
@@ -181,10 +253,10 @@
 <p>Every object uploaded here, as recorded and as reconstructed. Pavel removes anything that should not be public.</p>
 <div id="gallery-items" class="gallery-grid"><p class="aside">Loading…</p></div>
 
-<h2>The pipeline, step by step</h2>
+<h2 id="pipeline">The pipeline, step by step</h2>
 <p>Shown on the best of 17 recordings of the pot (take 4): the one made by the recording rules, which passes every capture check. Every step below ran automatically after the upload.</p>
 <ol class="chain">
-  <li class="step">
+  <li class="step" id="step-1">
     <div class="step__visual">
       <video class="clip clip--portrait" controls muted playsinline loop preload="metadata" poster="media/capture-moka-pot-take4-original-poster.jpg" width="720" height="960">
         <source src="media/capture-moka-pot-take4-original.mp4" type="video/mp4">
@@ -211,7 +283,7 @@
       </table></div>
     </div>
   </li>
-  <li class="step">
+  <li class="step" id="step-2">
     <div class="step__visual">
       <video class="clip clip--portrait" controls muted playsinline loop preload="metadata" poster="media/capture-moka-pot-take4-object-poster.jpg" width="720" height="960">
         <source src="media/capture-moka-pot-take4-object.mp4" type="video/mp4">
@@ -224,7 +296,7 @@
       <p>The model can lose dark, thin parts such as the black knob and handle. <a href="#test-1">Test 1</a> and <a href="#test-2">Test 2</a> measure what the background removal is worth, and <a href="#test-5">Test 5</a> tries to fix the fading by fine-tuning a model.</p>
     </div>
   </li>
-  <li class="step">
+  <li class="step" id="step-3">
     <div class="step__visual">
       <div class="viewer" id="points-view"><p class="viewer__status" role="status">Loading the points (1.0 MB)…<noscript> The 3D view needs JavaScript.</noscript></p></div>
     </div>
@@ -234,7 +306,7 @@
       <p>Result: 62,557 object points, 122 mm high, 130 × 80 mm footprint with the handle and spout. 18 s on one GPU, 5.2 GB. The LiDAR says 111 mm high, and MapAnything with the phone’s poses and depth 112 mm (<a href="#test-6">Test 6</a>): VGGT’s height is likely 10 mm too high.</p>
     </div>
   </li>
-  <li class="step">
+  <li class="step" id="step-4">
     <div class="step__visual">
       <div class="viewer" id="mesh-view"><p class="viewer__status" role="status">Loading the mesh (0.8 MB)…<noscript> The 3D view needs JavaScript.</noscript></p></div>
       <div class="lid-controls">
@@ -250,7 +322,7 @@
       <p>Claude’s proposal: the lid, a revolute joint, 0–95°. The range is a typical value for this kind of pot: the recording shows the lid closed only.</p>
     </div>
   </li>
-  <li class="step">
+  <li class="step" id="step-5">
     <div class="step__visual">
       <div class="viewer" id="splat-view"><p class="viewer__status" role="status">Loading the splats (1.5 MB)…<noscript> The 3D view needs JavaScript.</noscript></p></div>
     </div>
@@ -260,7 +332,7 @@
       <p>The web copy here keeps one colour per Gaussian (46,033 of 57,465 Gaussians, 1.5 MB), so the shine that changes with the view angle is lost.</p>
     </div>
   </li>
-  <li class="step">
+  <li class="step" id="step-6">
     <div class="step__visual">
       <video class="clip" controls muted playsinline loop preload="metadata" poster="media/capture-moka-pot-take4-isaac-poster.jpg" width="960" height="720">
         <source src="media/capture-moka-pot-take4-isaac.mp4" type="video/mp4">
