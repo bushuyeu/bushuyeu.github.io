@@ -50,8 +50,25 @@
 </script>
 <script src="faro.js" async></script>
 <script src="theme.js?v=2" defer></script>
-<script>window.CAPTURES = [{"name": "moka-pot", "label": "moka pot", "base": "/media/capture-moka-pot", "splat": true, "version": 1}];</script>
-<script type="module" src="media/digital-twin-capture-vr.js?v=1"></script>
+<script>
+/* The moka pot, plus every object in the gallery of the processing server when it is online (site#121). */
+window.CAPTURES_PROMISE = (async () => {
+  const list = [{ name: "moka-pot", label: "moka pot", base: "/media/capture-moka-pot", splat: true, version: 1 }];
+  const API = "https://receive-promote-zoloft-underwear.trycloudflare.com";
+  try {
+    const ctl = new AbortController(); setTimeout(() => ctl.abort(), 6000);
+    const items = (await (await fetch(API + "/api/gallery", { signal: ctl.signal })).json()).items || [];
+    for (const it of items) {
+      if (it.files && it.files["web.glb"]) {
+        list.push({ name: it.id, label: it.label || it.id, base: API + "/files/" + it.id + "/web",
+                    splat: !!it.files["web.splat"], version: 1 });
+      }
+    }
+  } catch (e) { /* offline: the moka pot only */ }
+  return list;
+})();
+</script>
+<script type="module" src="media/digital-twin-capture-vr.js?v=2"></script>
 </head>
 <body>
 
@@ -89,7 +106,7 @@
   <span id="vr-lid-row" hidden><label for="vr-lid">Lid</label> <input id="vr-lid" type="range" min="0" max="100" value="0"> <output id="vr-lid-out">0°</output></span>
   <button id="vr-reset" type="button">Reset</button>
   <span id="vr-button-slot"></span>
-  <select id="vr-pick" hidden></select>
+  <label for="vr-pick">Object</label> <select id="vr-pick"></select>
 </div>
 <h2>In the headset</h2>
 <ul>
