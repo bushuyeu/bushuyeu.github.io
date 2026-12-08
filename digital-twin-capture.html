@@ -212,10 +212,10 @@
   </table></div>
 </details>
 
-<h2 id="overnight">What changed on December 8</h2>
-<p>One night of work on how the pot looks and how its lid opens. Each frame below is the Isaac Sim check of take 4 at the same moment, with the lid open. Each step is a test further down. Nothing is checked against the real pot yet.</p>
+<h2 id="overnight">Steps to the current asset</h2>
+<p>How the pot’s look and its lid changed, step by step. Each frame below is the Isaac Sim check of take 4 at the same moment, with the lid open. Each step is a test further down. Nothing is checked against the real pot yet.</p>
 <figure>
-  <img src="media/capture-moka-pot-steps-isaac.jpg?v=1" alt="Six frames of the moka pot in Isaac Sim with the lid open, in a grid of three by two, labeled A to F. A, December 7: a crumpled shell with holes and a ragged sheet for a lid. B, depth training and a voxel lid: straighter walls but drips, and a lumpy lid. C, visual hull and exact lid: a clean pot body and a solid disc with the knob, with fan-shaped shading on the flat cut faces. D, sharp edges: a crisp rim, fans still on the cut faces. E, plain cut faces. F, mask holes filled: the same as E, the asset on this page now." width="1443" height="1490" loading="lazy">
+  <img src="media/capture-moka-pot-steps-isaac.jpg?v=2" alt="Six frames of the moka pot in Isaac Sim with the lid open, in a grid of three by two, labeled A to F. A, fused depth and a thin lid: a crumpled shell with holes and a ragged sheet for a lid. B, depth training and a voxel lid: straighter walls but drips, and a lumpy lid. C, visual hull and exact lid: a clean pot body and a solid disc with the knob, with fan-shaped shading on the flat cut faces. D, sharp edges: a crisp rim, fans still on the cut faces. E, plain cut faces. F, mask holes filled: the same as E, the asset on this page now." width="1443" height="1490" loading="lazy">
   <figcaption>Take 4 in Isaac Sim, lid open, after each step. F is the asset on this page now.</figcaption>
 </figure>
 <div class="scroll"><table>
@@ -630,8 +630,8 @@
   <h3>Test 9. Mesh from the masks instead of fused depth</h3>
   <p><b>Change.</b> The mesh is carved from the object masks of all 606 frames (a visual hull), instead of fusing the splats’ rendered depth. A cell of a 1 mm grid stays if it falls inside the mask in at least 90 % of the frames that see it. Each point takes the median color of the photos that see it face on.</p>
   <figure>
-    <img src="media/capture-moka-pot-mesh-overnight.jpg?v=1" alt="Three meshes of the moka pot from two sides, colored. Left, the mesh on this page before December 8: lumpy, with holes and a skirt of the table. Middle, the mesh from fused splat depth after LiDAR training: straighter walls but vertical drips and a hole in the back. Right, the visual hull: clean octagonal walls, the waist, the handle and the knob, with a smooth top." width="1410" height="929" loading="lazy">
-    <figcaption>Take 4 from two sides. Left, the mesh before December 8. Middle, the mesh from fused splat depth after LiDAR training. Right, the visual hull.</figcaption>
+    <img src="media/capture-moka-pot-mesh-overnight.jpg?v=1" alt="Three meshes of the moka pot from two sides, colored. Left, the mesh fused from the depth of splats trained without LiDAR depth: lumpy, with holes and a skirt of the table. Middle, the mesh from fused splat depth after LiDAR training: straighter walls but vertical drips and a hole in the back. Right, the visual hull: clean octagonal walls, the waist, the handle and the knob, with a smooth top." width="1410" height="929" loading="lazy">
+    <figcaption>Take 4 from two sides. Left, fused splat depth, splats trained without LiDAR depth. Middle, fused splat depth, splats trained with LiDAR depth. Right, the visual hull.</figcaption>
   </figure>
   <div class="scroll"><table>
     <thead><tr><th>Mesh method</th><th>Result</th></tr></thead>
@@ -678,7 +678,7 @@
 
 <div class="test" id="test-11">
   <h3>Test 11. Shading of the cut faces and edges</h3>
-  <p><b>Change.</b> Two changes to the USD asset, steps C to E in the figure at the top of <a href="#overnight">What changed</a>. First, each corner of a triangle gets a normal that averages only the faces within 60° of its own, instead of one normal per vertex. Then the flat cut faces take one color, the median of their part.</p>
+  <p><b>Change.</b> Two changes to the USD asset, steps C to E in the figure at the top of <a href="#overnight">Steps to the current asset</a>. First, each corner of a triangle gets a normal that averages only the faces within 60° of its own, instead of one normal per vertex. Then the flat cut faces take one color, the median of their part.</p>
   <div class="scroll"><table>
     <thead><tr><th>Step</th><th>Cut faces</th><th>Rim</th></tr></thead>
     <tbody>
@@ -775,7 +775,7 @@
 </table></div>
 
 <h2 id="sota">Next steps</h2>
-<p>Candidate methods and the next test for each step. MapAnything ran in Test 6. The other candidates are untested on these captures. Sources and licenses were checked in December 2026.</p>
+<p>Candidate methods and the next test for each step. MapAnything ran in Test 6. The other candidates are untested on these captures.</p>
 <h3>1 Recording</h3>
 <div class="scroll"><table>
   <thead><tr><th>Method</th><th>What it does, why here</th><th>Source</th><th>Code, license</th></tr></thead>
