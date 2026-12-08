@@ -3,6 +3,8 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
 import { SparkRenderer, SplatMesh, SplatFileType } from "@sparkjsdev/spark";
 
 // The object to show: the moka pot of the study, or an upload (window.DT_BASE, set by /digital-twin-capture-object).
@@ -102,15 +104,17 @@ async function splatViewer(box) {
 }
 
 async function meshViewer(box) {
-  const { scene, camera, controls } = makeView(box);
+  const { renderer, scene, camera, controls } = makeView(box);
   await frameObject(camera, controls);
   const info = await (await fetch(`${BASE}.json${V}`)).json();
   const gltf = await new GLTFLoader().loadAsync(`${BASE}.glb${V}`);
-  const sky = new THREE.HemisphereLight(0xffffff, 0x8a8a8a, 2.2);
-  sky.position.set(0, 0, 1);                       // Z is up in this frame
-  scene.add(sky);
-  const sun = new THREE.DirectionalLight(0xffffff, 1.6);
-  sun.position.set(0.4, -0.6, 1.0);
+  // Soft light from all around, as in Isaac Sim, plus a weak key light. The vertex colours are what the camera saw,
+  // so the light is set to show the object as bright as in the photos (calibrated on take 4, haw-ai-i/heco#18).
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 1.7;
+  const sun = new THREE.DirectionalLight(0xffffff, 1.36);
+  sun.position.set(0.4, -0.6, 1.0);                // Z is up in this frame
   scene.add(sun);
 
   const lidName = info.hinge ? info.hinge.part : null;
@@ -118,7 +122,6 @@ async function meshViewer(box) {
   gltf.scene.traverse((o) => {
     if (!o.isMesh) return;
     const g = o.geometry;
-    g.computeVertexNormals();
     const c = g.getAttribute("color");               // the GLB stores sRGB colours; glTF reads them as linear
     if (c) {
       const lin = new Float32Array(c.count * 3);
@@ -129,6 +132,11 @@ async function meshViewer(box) {
       }
       g.setAttribute("color", new THREE.BufferAttribute(lin, 3));
     }
+    // Sharp edges keep their shading: each corner averages only the faces within 60 degrees of its own (as in the
+    // USD asset, Ablation 11), instead of one smooth normal per vertex. toCreasedNormals matches vertices on a
+    // 0.01-unit grid, which is 1 cm here, so it runs in millimetres.
+    g.scale(1000, 1000, 1000);
+    o.geometry = toCreasedNormals(g, THREE.MathUtils.degToRad(60)).scale(0.001, 0.001, 0.001);
     o.material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, metalness: 0.1,
                                                   side: THREE.DoubleSide });
     if (o.name === lidName) lid = o;
