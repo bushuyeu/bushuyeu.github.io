@@ -31,7 +31,7 @@ NODES = {
     "points": (2, "Shape and scale", "The object’s points in meters: height and footprint", "#step-2", "step"),
     "splats": (3, "Gaussian splats", "gsplat on the whole frames and ARKit cameras; the object is cut out with masks afterwards", "#step-3", "step"),
     "mass":   (None, "Mass", "Claude estimates it from 4 views and the object’s size", "#step-5", "claude"),
-    "mesh":   (4, "Mesh and lid joint", "A surface fused from the splats’ depth; Claude marks the hinge and the lid on 4 views", "#step-4", "step"),
+    "mesh":   (4, "Mesh and lid joint", "A visual hull from the masks, colored from the photos; Claude marks the hinge and the lid on 4 views", "#step-4", "step"),
     "asset":  (5, "Physics check", "Mesh, joint and mass as a USD asset; Isaac Sim tests it", "#step-5", "step"),
     "out":    (None, "Results", None, None, "out"),
 }
@@ -151,7 +151,7 @@ def build(name):
         down(bot(B["points"], side), top(B["mass"])),                   # height, footprint; area and hull of a mesh
         down(bot(B["points"]), top(B["mesh"])),                         # VGGT's point maps lift Claude's marks
         lane_to(B["splats"]),                                           # whole frames and ARKit cameras
-        down(bot(B["splats"]), top(B["mesh"], -side)),                  # the splats' depth -> the mesh
+        down(bot(B["splats"]), top(B["mesh"], -side)),                  # the splat run's fitted cameras and masks -> the mesh
         down(bot(B["mesh"]), top(B["asset"])),                          # mesh and joint
         down_then_side(bot(B["mass"]), B["asset"]),                     # the mass
         down(bot(B["splats"], -side), top(B["out"], -side)),            # splats for the views and VR
@@ -161,7 +161,7 @@ def build(name):
 
     label = ("The pipeline: the recording's LiDAR depth gives the object's frame; VGGT gives depth and cameras fitted to "
              "ARKit; together they give the object's points in meters. Gaussian splats are trained on the whole frames and "
-             "the object is cut out with masks afterwards; their depth gives the mesh. Claude marks the lid's hinge and "
+             "the object is cut out with masks afterwards; the masks and the fitted cameras give the mesh, a visual hull. Claude marks the lid's hinge and "
              "estimates the mass. The mesh, joint and mass make the physics asset that Isaac Sim tests.")
     out = [f'<svg class="pg pg--{name}" viewBox="0 0 {W} {H:.0f}" width="{W}" height="{H:.0f}" aria-labelledby="pg-title-{name}">',
            f'<title id="pg-title-{name}">{label}</title>',

@@ -1,0 +1,49 @@
+{
+ "hinge": {
+  "pivot": [
+   0.01987,
+   -0.05285,
+   0.10277
+  ],
+  "axis": [
+   0.98227,
+   0.18749,
+   0.0
+  ],
+  "range_deg": [
+   0,
+   95
+  ],
+  "joint_type": "revolute",
+  "part": "lid"
+ },
+ "size_mm": {
+  "height": 121.9,
+  "footprint": [
+   129.9,
+   80.2
+  ]
+ },
+ "splat": {
+  "gaussians_trained": 556735,
+  "gaussians_web": 22897,
+  "psnr_test_db": 21.19,
+  "sh_degree_web": 3,
+  "ply": true
+ },
+ "mesh": {
+  "triangles": 97530,
+  "part_triangles": 16694
+ },
+ "gate_pass": true,
+ "view": {
+  "target": [
+   0.0224,
+   -0.023,
+   0.0655
+  ],
+  "height": 0.131,
+  "width": 0.1407
+ },
+ "points": 62557
+}
