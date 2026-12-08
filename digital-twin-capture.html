@@ -91,8 +91,8 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "WebPage", "author": {"@type": "Person", "@id": "https://bushuyeu.com/#person", "name": "Pavel Bushuyeu", "url": "https://bushuyeu.com/"}}
 </script>
-<script type="module" src="media/digital-twin-capture.js?v=1"></script>
-<script type="module" src="media/digital-twin-capture-drop.js?v=1"></script>
+<script type="module" src="media/digital-twin-capture.js?v=2"></script>
+<script type="module" src="media/digital-twin-capture-drop.js?v=2"></script>
 <script src="faro.js" async></script>
 <script src="theme.js?v=2" defer></script>
 </head>
@@ -162,9 +162,6 @@
     <p id="drop-chosen" class="aside">A Stray Scanner export, up to 200 MB</p>
   </div>
   <input id="drop-file" type="file" accept=".zip,application/zip" hidden>
-  <div class="form-row"><label for="drop-name">What is it?</label> <input id="drop-name" type="text" maxlength="60" placeholder="for example: kettle"></div>
-  <p class="note"><b>Before you upload:</b> uploads are stored on Pavel’s computer and processed on a university GPU, and every result goes into the public gallery below, <b>the original recording included</b>. Record only what you are fine to show: no people, no documents, nothing private in view. Claude, an AI model, proposes the mass and the moving part from the images; you confirm them.</p>
-  <div class="form-row"><label><input id="drop-agree" type="checkbox"> I agree: the recording and its results will be public.</label></div>
   <div class="form-row"><button id="drop-go" type="button" disabled>Upload</button> <span id="drop-msg" class="aside" role="status"></span></div>
   <div id="job" class="job" hidden>
     <h3 id="job-title"></h3>

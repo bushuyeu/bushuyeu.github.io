@@ -27,13 +27,13 @@ async function online() {
 
 // ---------------------------------------------------------------- upload
 function setupUpload() {
-  const drop = $("drop"), input = $("drop-file"), go = $("drop-go"), agree = $("drop-agree"), name = $("drop-name");
+  const drop = $("drop"), input = $("drop-file"), go = $("drop-go");
   let file = null;
   const pick = (f) => {
     if (!f) return;
     file = f;
     $("drop-chosen").textContent = `${f.name} (${(f.size / 1e6).toFixed(1)} MB)`;
-    go.disabled = !agree.checked;
+    go.disabled = false;
   };
   drop.addEventListener("click", () => input.click());
   drop.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); input.click(); } });
@@ -41,15 +41,12 @@ function setupUpload() {
   ["dragenter", "dragover"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("drop--over"); }));
   ["dragleave", "drop"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove("drop--over"); }));
   drop.addEventListener("drop", (e) => pick(e.dataTransfer.files[0]));
-  agree.addEventListener("change", () => { go.disabled = !(agree.checked && file); });
   go.addEventListener("click", () => {
     if (!file) return;
     if (!/\.zip$/i.test(file.name)) { $("drop-msg").textContent = "Upload the .zip that Stray Scanner exports."; return; }
     if (file.size > 200 * 1024 * 1024) { $("drop-msg").textContent = "The zip is larger than 200 MB."; return; }
     const fd = new FormData();
     fd.append("file", file);
-    fd.append("agree", "true");
-    fd.append("name", name.value || "");
     const xhr = new XMLHttpRequest();
     xhr.open("POST", API + "/api/upload");
     xhr.upload.onprogress = (e) => { if (e.lengthComputable) $("drop-msg").textContent = `Uploading… ${Math.round(100 * e.loaded / e.total)} %`; };
@@ -112,7 +109,7 @@ async function follow(id) {
     $("job-step").textContent = j.step || "";
     $("job-events").textContent = (j.events || []).slice(-8).join("\n");
     $("job-checks").innerHTML = checksTable(j.checks);
-    if (j.proposals_ready && !j.confirmed && !confirmShown && j.status !== "done") {
+    if (j.proposals_ready && !j.confirmed && !confirmShown) {
       confirmShown = true;
       $("job-confirm").innerHTML = confirmForm(j);
       $("dt-confirm").addEventListener("click", async () => {
@@ -121,13 +118,14 @@ async function follow(id) {
                        mass_source: $("dt-weighed").checked ? "weighed" : "estimate" };
         try {
           await api(`/api/jobs/${encodeURIComponent(id)}/confirm`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-          $("job-confirm").innerHTML = `<p><b>Confirmed:</b> ${Math.round(body.mass_g)} g, ${esc(body.weight)}, ${body.joint === "ok" ? "with the moving part" : "one rigid body"}.</p>`;
+          $("job-confirm").innerHTML = `<p><b>Confirmed:</b> ${Math.round(body.mass_g)} g, ${esc(body.weight)}, ${body.joint === "ok" ? "with the moving part" : "one rigid body"}. The physics step runs again with these values.</p>`;
+          setTimeout(() => follow(id), 1500);
         } catch (e) { $("dt-confirm-msg").textContent = e.message; }
       });
     }
     if (j.confirmed && !confirmShown) $("job-confirm").innerHTML = `<p><b>Confirmed:</b> ${Math.round(j.confirmed.mass_g)} g (${esc(j.confirmed.mass_source)}).</p>`;
     if (j.status === "done" || j.status === "waiting") {
-      $("job-done").innerHTML = `The shape is ready${j.status === "done" ? ", and the physics asset passed through Isaac Sim" : ""}: see <a href="#gallery">the gallery</a> or <a href="/digital-twin-capture-vr?c=${encodeURIComponent(id)}">view it in VR</a>.`;
+      $("job-done").innerHTML = `${j.status === "done" ? "All stages are done" : "The shape is ready"}: <a href="/digital-twin-capture-object?id=${encodeURIComponent(id)}">see every step</a>, or <a href="/digital-twin-capture-vr?c=${encodeURIComponent(id)}">view it in VR</a>.`;
       loadGallery();
     }
     if (j.status === "done" || j.status === "failed") { clearInterval(timer); if (j.status === "done") store.set("dt-job", null); }
@@ -157,7 +155,8 @@ async function loadGallery() {
       </div>
       <p>${nums || "Processing…"}</p>
       ${it.checks?.length ? `<p class="aside">Capture warnings: ${esc(it.checks.join(", "))}</p>` : ""}
-      <p class="g-links">${f["original.mp4"] ? `<a href="${u("original.mp4")}">original recording (MP4)</a>` : ""}
+      <p class="g-links"><a href="/digital-twin-capture-object?id=${encodeURIComponent(it.id)}"><b>See all steps</b></a>
+        ${f["original.mp4"] ? `<a href="${u("original.mp4")}">original recording (MP4)</a>` : ""}
         ${f["object.mp4"] ? `<a href="${u("object.mp4")}">background removed (MP4)</a>` : ""}
         ${f["web.glb"] ? `<a href="/digital-twin-capture-vr?c=${encodeURIComponent(it.id)}">view in 3D / VR</a>` : ""}</p>
     </article>`;

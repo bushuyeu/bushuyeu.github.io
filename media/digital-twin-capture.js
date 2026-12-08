@@ -5,8 +5,9 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { SparkRenderer, SplatMesh, SplatFileType } from "@sparkjsdev/spark";
 
-const V = "?v=1";
-const BASE = "/media/capture-moka-pot";
+// The object to show: the moka pot of the study, or an upload (window.DT_BASE, set by /digital-twin-capture-object).
+const V = window.DT_BASE ? "" : "?v=1";
+const BASE = window.DT_BASE || "/media/capture-moka-pot";
 
 function failed(box, msg) {
   box.classList.add("viewer--failed");
@@ -90,7 +91,7 @@ async function meshViewer(box) {
   sun.position.set(0.4, -0.6, 1.0);
   scene.add(sun);
 
-  const lidName = info.hinge.part;
+  const lidName = info.hinge ? info.hinge.part : null;
   let lid = null;
   gltf.scene.traverse((o) => {
     if (!o.isMesh) return;
@@ -111,6 +112,12 @@ async function meshViewer(box) {
     if (o.name === lidName) lid = o;
   });
   scene.add(gltf.scene);
+  if (!info.hinge) {                               // no moving part: one rigid body, no lid controls
+    const row = document.querySelector(".lid-controls");
+    if (row) row.hidden = true;
+    box.classList.add("viewer--ready");
+    return;
+  }
 
   // The lid turns about the hinge line: a pivot group at the hinge point, rotated about the hinge axis.
   const pivot = new THREE.Group();

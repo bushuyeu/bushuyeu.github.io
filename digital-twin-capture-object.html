@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>/* Theme: apply a stored Light/Dark pick before the first paint (theme.js) */(function(){var r=document.documentElement;try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){r.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t}}catch(e){}r.classList.add("theme-js")})()</script>
+<title>An uploaded object, step by step — Pavel Bushuyeu</title>
+<meta name="description" content="An object uploaded to the capture pipeline, shown through every step: the recording, the background removed, the VGGT points, the mesh with its joint, the Gaussian splats and the physics check in Isaac Sim.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://bushuyeu.com/digital-twin-capture-object">
+<meta property="og:type" content="article">
+<meta property="og:title" content="An uploaded object, step by step — Pavel Bushuyeu">
+<meta property="og:description" content="An object uploaded to the capture pipeline, shown through every step.">
+<meta property="og:url" content="https://bushuyeu.com/digital-twin-capture-object">
+<meta property="og:image" content="https://bushuyeu.com/media/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pavel Bushuyeu, AI researcher, University of Hawaiʻi at Mānoa">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bushuyeu.com/media/og-card.jpg">
+<link rel="icon" href="favicon-32.png?v=3" type="image/png" sizes="32x32">
+<link rel="icon" href="icon-512.png?v=3" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="alternate" type="application/rss+xml" title="Pavel Bushuyeu — News" href="https://bushuyeu.com/feed.xml">
+<link rel="stylesheet" href="style.css?v=34">
+<style>
+  /* The 3D viewers. The box stays light in both themes: the splats were trained against white, like a photo. */
+  .viewer { position: relative; aspect-ratio: 4 / 3; background: #f5f5f7; border-radius: 10px; overflow: hidden; }
+  .viewer canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  .viewer canvas:active { cursor: grabbing; }
+  .viewer__status { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 1em;
+                    font-size: 0.84rem; color: #6e6e73; text-align: center; pointer-events: none; }
+  .viewer--ready .viewer__status { display: none; }
+  .viewer--failed canvas { display: none; }
+  .lid-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 0.6em;
+                  font-size: 0.84rem; color: var(--ink-2); }
+  .lid-controls input[type="range"] { flex: 1 1 9rem; accent-color: var(--link); }
+  .lid-controls output { font-variant-numeric: tabular-nums; min-width: 3ch; }
+  /* The chain of steps: picture left, text right; one column on phones. */
+  .prose .chain { list-style: none; padding: 0; margin-top: 1.2em; }
+  .prose .chain .step { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px 28px;
+                        align-items: start; padding: 22px 0; border-top: 1px solid var(--hair-soft); }
+  .prose .chain .step + .step { margin-top: 0; }
+  .step__text h3 { margin-top: 0; display: flex; align-items: baseline; gap: 10px; }
+  .step__n { display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: 50%;
+             background: var(--ink); color: var(--bg); font-size: 0.8em; font-weight: 600; flex: none; }
+  .step__text > * + * { margin-top: 0.8em; }
+  .clip { display: block; width: 100%; height: auto; border-radius: 10px; background: #f5f5f7; }
+  .clip--portrait { max-width: 22rem; margin: 0 auto; }
+  .dl { font-size: 0.84rem; margin-top: 0.4em; text-align: center; }
+  .aside { font-size: 0.9rem; color: var(--ink-2); }
+  @media (max-width: 720px) { .prose .chain .step { grid-template-columns: minmax(0, 1fr); } }
+  /* Tests: what changed, how it looks, how it scores. */
+  .prose .test { border-left: 3px solid var(--hair); padding-left: 16px; margin-top: 1.6em; }
+  .prose .test h3 { margin-top: 0; }
+  .prose .test .verdict { font-weight: 500; }
+  .prose .test figure img { border-radius: 8px; max-width: min(100%, 34rem); margin: 0 auto; }
+  /* Drop zone and gallery (site#121). */
+  .prose .drop { border: 2px dashed var(--hair); border-radius: 12px; padding: 22px 16px; text-align: center;
+                 cursor: pointer; background: var(--tint); }
+  .prose .drop p { margin: 0.2em 0; }
+  .prose .drop--over, .prose .drop:focus-visible { border-color: var(--link); outline: none; }
+  .prose .form-row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 0.8em; }
+  .prose .form-row input[type="text"], .prose .form-row input[type="number"], .prose .form-row select {
+    font: inherit; padding: 5px 8px; border: 1px solid var(--hair); border-radius: 8px; background: var(--bg); color: var(--ink); }
+  .prose .form-row button { font: inherit; padding: 6px 16px; border-radius: 980px; border: 1px solid var(--ink);
+                            background: var(--ink); color: var(--bg); cursor: pointer; }
+  .prose .form-row button:disabled { opacity: 0.4; cursor: default; }
+  .prose .job { border-left: 3px solid var(--link); padding-left: 16px; margin-top: 1.4em; }
+  .prose .job pre { font-size: 0.78rem; max-height: 12em; overflow: auto; white-space: pre-wrap; }
+  .prose .job img { max-width: 100%; border-radius: 8px; }
+  .prose details summary { cursor: pointer; font-weight: 500; }
+  .prose .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 24px; }
+  .prose .g-item h3 { margin-top: 0; font-size: 1rem; }
+  .prose .g-media { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .prose .g-media video { width: 100%; border-radius: 8px; background: #f5f5f7; }
+  .prose .g-links a + a { margin-left: 12px; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
+    "@sparkjsdev/spark": "https://cdn.jsdelivr.net/npm/@sparkjsdev/spark@2.4.0/dist/spark.module.js"
+  }
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebPage", "author": {"@type": "Person", "@id": "https://bushuyeu.com/#person", "name": "Pavel Bushuyeu", "url": "https://bushuyeu.com/"}}
+</script>
+<script>
+/* The upload to show (?id=) and where its files are: the processing server (bushuyeu/bushuyeu.github.io#121). */
+window.DT_API = "https://receive-promote-zoloft-underwear.trycloudflare.com";
+window.DT_ID = new URLSearchParams(location.search).get("id") || "";
+window.DT_BASE = window.DT_API + "/files/" + encodeURIComponent(window.DT_ID) + "/web";
+</script>
+<script type="module" src="media/digital-twin-capture.js?v=2"></script>
+<script type="module" src="media/digital-twin-capture-object.js?v=1"></script>
+<script src="faro.js" async></script>
+<script src="theme.js?v=2" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="topbar">
+      <nav class="eyebrow eyebrow-nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/research">Research</a>
+        <a href="/teaching">Teaching</a>
+        <a href="/product-management">Product management</a>
+        <a href="/services">Services</a>
+      </nav>
+      <button type="button" class="theme-switch" role="switch" aria-checked="false" aria-label="Dark mode" title="Dark mode">
+        <svg class="theme-switch__moon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M13.6 9.9A5.7 5.7 0 0 1 6.1 2.4a5.8 5.8 0 1 0 7.5 7.5z"/></svg>
+        <svg class="theme-switch__sun" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1.3v1.5M8 13.2v1.5M1.3 8h1.5M13.2 8h1.5M3.3 3.3l1 1M11.7 11.7l1 1M3.3 12.7l1-1M11.7 4.3l1-1"/></svg>
+      </button>
+    </div>
+    <h1 id="obj-title">An uploaded object</h1>
+    <p class="sub">Uploaded to the capture pipeline and shown through every step, as the moka pot in <a href="/digital-twin-capture">the study</a>. Everything here was made automatically from one Stray Scanner recording.</p>
+    <div class="meta">
+      <span id="obj-date"></span>
+      <span id="obj-status"></span>
+      <span><a href="/digital-twin-capture#gallery">All uploads</a></span>
+      <span><a id="obj-vr" href="/digital-twin-capture-vr">View it in VR</a></span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="prose">
+<p id="obj-offline" class="note" hidden>The processing server is offline right now, so this upload cannot be shown. It runs on Pavel’s computer; try again later.</p>
+<p id="obj-progress" class="note" hidden></p>
+<ol class="chain">
+  <li class="step">
+    <div class="step__visual">
+      <video id="v-original" class="clip clip--portrait" controls muted playsinline loop preload="metadata"></video>
+      <p class="dl" id="dl-original"></p>
+    </div>
+    <div class="step__text">
+      <h3><span class="step__n">1</span> Original recording</h3>
+      <p>The recording as it was uploaded, turned upright. The capture checks grade it before any GPU time is spent:</p>
+      <div id="obj-checks"></div>
+    </div>
+  </li>
+  <li class="step">
+    <div class="step__visual">
+      <video id="v-object" class="clip clip--portrait" controls muted playsinline loop preload="metadata"></video>
+      <p class="dl" id="dl-object"></p>
+    </div>
+    <div class="step__text">
+      <h3><span class="step__n">2</span> Background removed</h3>
+      <p>Background removal (rembg) kept only where the object’s 3D points project into each frame.</p>
+    </div>
+  </li>
+  <li class="step">
+    <div class="step__visual">
+      <div class="viewer" id="points-view"><p class="viewer__status" role="status">Loading the points…</p></div>
+    </div>
+    <div class="step__text">
+      <h3><span class="step__n">3</span> Shape and scale</h3>
+      <p>VGGT-1B on 24 sharp frames, put in metres by a fit of its cameras onto the phone’s ARKit cameras.</p>
+      <p id="obj-shape"></p>
+    </div>
+  </li>
+  <li class="step">
+    <div class="step__visual">
+      <div class="viewer" id="mesh-view"><p class="viewer__status" role="status">Loading the mesh…</p></div>
+      <div class="lid-controls">
+        <label for="lid-angle">Moving part</label>
+        <input type="range" id="lid-angle" min="0" max="100" step="1" value="0" disabled>
+        <output id="lid-angle-out" for="lid-angle">0°</output>
+        <label><input type="checkbox" id="lid-tint" disabled> Show it</label>
+      </div>
+    </div>
+    <div class="step__text">
+      <h3><span class="step__n">4</span> Mesh and joint</h3>
+      <p>A Poisson surface through the points. Claude proposed the moving part from four views; the hinge is the red line.</p>
+      <p id="obj-joint"></p>
+    </div>
+  </li>
+  <li class="step">
+    <div class="step__visual">
+      <div class="viewer" id="splat-view"><p class="viewer__status" role="status">Loading the splats…</p></div>
+    </div>
+    <div class="step__text">
+      <h3><span class="step__n">5</span> Gaussian splats</h3>
+      <p>gsplat, 30,000 steps on every third frame, scored on held-out frames inside the object.</p>
+      <p id="obj-splats"></p>
+    </div>
+  </li>
+  <li class="step">
+    <div class="step__visual">
+      <video id="v-isaac" class="clip" controls muted playsinline loop preload="metadata"></video>
+      <p class="dl" id="dl-isaac"></p>
+    </div>
+    <div class="step__text">
+      <h3><span class="step__n">6</span> Physics check in Isaac Sim</h3>
+      <p id="obj-mass"></p>
+      <div id="obj-gate"></div>
+      <p class="aside" id="obj-confirm"></p>
+    </div>
+  </li>
+</ol>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="backlink"><a href="/digital-twin-capture#gallery">← All uploads</a></p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-cols">
+      <img class="footer-portrait" src="media/portrait.jpg" alt="Portrait of Pavel Bushuyeu" width="640" height="640" loading="lazy">
+      <nav aria-label="Site">
+        <h2 class="footer-h">Site</h2>
+        <ul>
+          <li><a href="/research">Research</a></li>
+          <li><a href="/teaching">Teaching</a></li>
+          <li><a href="/product-management">Product management</a></li>
+          <li><a href="/services">Services</a></li>
+          <li><a href="/projects">Projects</a></li>
+          <li><a href="/paper-review">Paper review</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Profiles">
+        <h2 class="footer-h">Elsewhere</h2>
+        <ul>
+          <li><a rel="noopener" target="_blank" href="https://linkedin.com/in/bushuyeu/">LinkedIn</a></li>
+          <li><a rel="noopener" target="_blank" href="https://github.com/bushuyeu">GitHub</a></li>
+          <li><a rel="noopener" target="_blank" href="https://huggingface.co/bushuyeu">Hugging Face</a></li>
+          <li><a rel="noopener" target="_blank" href="https://scholar.google.com/citations?user=ub3osgUAAAAJ">Google Scholar</a></li>
+          <li><a rel="noopener" target="_blank" href="https://orcid.org/0009-0009-7183-6714">ORCID</a></li>
+          <li><a rel="noopener" target="_blank" href="https://openreview.net/profile?id=~Pavel_Bushuyeu1">OpenReview</a></li>
+          <li><a rel="noopener" target="_blank" href="https://www.semanticscholar.org/author/2405429742">Semantic Scholar</a></li>
+          <li><a rel="noopener" target="_blank" href="https://www.researchgate.net/profile/Pavel-Bushuyeu">ResearchGate</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-h">Contact</h2>
+        <ul>
+          <li><a href="mailto:pavelbushuyeu@gmail.com">pavelbushuyeu@gmail.com</a></li>
+          <li><a rel="noopener" target="_blank" href="https://calendar.app.google/aTs1mDgEEfqNLnNf6">Schedule a call</a></li>
+          <li><a href="https://follow.it/pavel-bushuyeu-news" rel="noopener" target="_blank">Subscribe to updates</a></li>
+          <li><a href="/feed.xml">RSS feed</a></li>
+          <li><a href="Pavel-Bushuyeu-CV.pdf" download>Download Resume</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-base">© 2026 Pavel Bushuyeu</p>
+  </div>
+</footer>
+
+</body>
+</html>
