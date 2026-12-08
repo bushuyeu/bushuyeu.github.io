@@ -314,7 +314,8 @@ const pickList = document.getElementById("vr-pick");
 
 (async () => {
   try {
-    captures = window.CAPTURES || await (await fetch("captures.json", { cache: "no-store" })).json();
+    captures = window.CAPTURES_PROMISE ? await window.CAPTURES_PROMISE
+      : window.CAPTURES || await (await fetch("captures.json", { cache: "no-store" })).json();
   } catch (e) { say("No captures found (captures.json)."); return; }
   if (pickList) {
     pickList.innerHTML = captures.map((c, k) => `<option value="${k}">${c.label}</option>`).join("");
