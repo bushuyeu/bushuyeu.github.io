@@ -94,7 +94,7 @@ window.DT_ID = new URLSearchParams(location.search).get("id") || "";
 window.DT_BASE = window.DT_API + "/files/" + encodeURIComponent(window.DT_ID) + "/web";
 </script>
 <script type="module" src="media/digital-twin-capture.js?v=2"></script>
-<script type="module" src="media/digital-twin-capture-object.js?v=1"></script>
+<script type="module" src="media/digital-twin-capture-object.js?v=2"></script>
 <script src="faro.js" async></script>
 <script src="theme.js?v=2" defer></script>
 </head>
@@ -154,25 +154,15 @@ window.DT_BASE = window.DT_API + "/files/" + encodeURIComponent(window.DT_ID) + 
   </li>
   <li class="step" id="step-3">
     <div class="step__visual">
-      <video id="v-object" class="clip clip--portrait" controls muted playsinline loop preload="metadata"></video>
-      <p class="dl" id="dl-object"></p>
-    </div>
-    <div class="step__text">
-      <h3><span class="step__n">3</span> Background removed</h3>
-      <p>Background removal (rembg) kept only where the object’s 3D points project into each frame.</p>
-    </div>
-  </li>
-  <li class="step" id="step-4">
-    <div class="step__visual">
       <div class="viewer" id="splat-view"><p class="viewer__status" role="status">Loading the splats…</p></div>
     </div>
     <div class="step__text">
-      <h3><span class="step__n">4</span> Gaussian splats</h3>
-      <p>gsplat, 30,000 steps on every third frame, scored on held-out frames inside the object.</p>
+      <h3><span class="step__n">3</span> Gaussian splats</h3>
+      <p>gsplat, 30,000 steps on every third whole frame, background included; the object is cut out in 3D afterwards with the masks (uploads since the evening of 7 December; earlier ones trained on the object cut out on white). Scored on frames left out of training, inside the object mask.</p>
       <p id="obj-splats"></p>
     </div>
   </li>
-  <li class="step" id="step-5">
+  <li class="step" id="step-4">
     <div class="step__visual">
       <div class="viewer" id="mesh-view"><p class="viewer__status" role="status">Loading the mesh…</p></div>
       <div class="lid-controls">
@@ -183,18 +173,18 @@ window.DT_BASE = window.DT_API + "/files/" + encodeURIComponent(window.DT_ID) + 
       </div>
     </div>
     <div class="step__text">
-      <h3><span class="step__n">5</span> Mesh and joint</h3>
-      <p>A Poisson surface through the points. Claude proposed the moving part from four views; the hinge is the red line.</p>
+      <h3><span class="step__n">4</span> Mesh and joint</h3>
+      <p>A surface fused from the splats’ depth (earlier uploads: a Poisson surface through VGGT’s points). Claude proposed the moving part from four views; the hinge is the red line, along the rim at the position Claude marked.</p>
       <p id="obj-joint"></p>
     </div>
   </li>
-  <li class="step" id="step-6">
+  <li class="step" id="step-5">
     <div class="step__visual">
       <video id="v-isaac" class="clip" controls muted playsinline loop preload="metadata"></video>
       <p class="dl" id="dl-isaac"></p>
     </div>
     <div class="step__text">
-      <h3><span class="step__n">6</span> Physics check in Isaac Sim</h3>
+      <h3><span class="step__n">5</span> Physics check in Isaac Sim</h3>
       <p id="obj-mass"></p>
       <div id="obj-gate"></div>
       <p class="aside" id="obj-confirm"></p>
