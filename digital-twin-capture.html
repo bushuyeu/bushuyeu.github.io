@@ -290,21 +290,21 @@
         <tbody>
           <tr><td>Length</td><td>30.3 s</td></tr>
           <tr><td>Video</td><td>1,818 frames, 60 per second, 1920 × 1440</td></tr>
-          <tr><td>LiDAR depth</td><td>256 × 192 per frame. ARKit rates each pixel low, medium or high confidence, and the pipeline uses only high</td></tr>
+          <tr><td>LiDAR depth</td><td>256 × 192 per frame. The pipeline uses only the pixels ARKit rates high confidence</td></tr>
           <tr><td>Camera poses</td><td>ARKit, one per frame</td></tr>
         </tbody>
       </table></div>
       <figure>
         <img src="media/capture-moka-pot-take4-input-frame.png?v=1" alt="One frame of the input recording in three panels. Left, the color image of the moka pot on a white table. Middle, the LiDAR depth map: the pot at about 0.3 m, the table nearer at the bottom, the wall far at 1 m. Right, ARKit's confidence: high almost everywhere, medium and low on the pot's shiny metal and edges." width="1260" height="588" loading="lazy">
-        <figcaption>One frame of the input recording: the color image, the LiDAR depth and ARKit’s confidence for each depth pixel.</figcaption>
+        <figcaption>One input frame: the color image, the LiDAR depth and ARKit’s confidence.</figcaption>
       </figure>
-      <p><b>Rules.</b> Step 2 checks the recording against these rules.</p>
+      <p><b>Rules.</b> Step 2 checks them.</p>
       <ol>
-        <li><b>About 2–3 times the object’s size away.</b> 25–30 cm for a pot, never under 20 cm. The object fills about a third of the screen.</li>
+        <li><b>25–30 cm away for a pot</b> (2–3 times its size), never under 20 cm.</li>
         <li><b>Look down at 30–45°</b>, not from table level.</li>
-        <li><b>One slow circle in 30–40 seconds</b>, a little past the start, with the object in the middle of the screen.</li>
-        <li><b>A patterned surface under the object</b>, such as a newspaper or a cloth. Avoid a plain white table and plain walls.</li>
-        <li><b>Even light</b>, with no window behind the object. Nothing else moves in view, and fingers stay away from the camera.</li>
+        <li><b>One slow circle in 30–40 seconds</b>, a little past the start, with the object in the middle.</li>
+        <li><b>A patterned surface under the object</b>, such as a newspaper, not a plain white table.</li>
+        <li><b>Even light</b>, no window behind the object, and nothing else moving in view.</li>
         <li><b>Moving parts closed.</b></li>
       </ol>
     </div>
@@ -313,26 +313,26 @@
     <div class="step__visual">
       <figure>
         <img src="media/capture-moka-pot-take4-camera-path.png?v=2" alt="The camera path of the input recording, as dots that darken from start to end. Seen from above, it circles the pot once at about 22 to 26 cm, outside a dashed 20 cm circle. Seen from the side, it stays about 11 cm above the table, on a dashed line at 25 degrees from the pot's base; a second dashed line marks 70 degrees." width="682" height="1265" loading="lazy">
-        <figcaption>The camera path of the input recording, from above and from the side. Dashed lines mark the limits of two checks.</figcaption>
+        <figcaption>Take 4’s camera path from above and from the side. Dashed lines mark two check limits.</figcaption>
       </figure>
     </div>
     <div class="step__text">
       <h3><span class="step__n">2</span> Recording check</h3>
-      <p>Nine rules check the camera path, the depth and the sharpness of the frames. Eight run after the LiDAR fusion, before VGGT. The ninth compares the VGGT and ARKit cameras after step 3. A failed check warns with advice on how to record again and does not stop the processing.</p>
+      <p>Nine checks test the camera path, the depth and the sharpness. A failed check warns, with advice on how to record again, but does not stop the processing.</p>
     </div>
     <div class="step__wide">
       <div class="scroll"><table>
         <thead><tr><th>Check</th><th>What it measures</th><th>Limit</th><th>Why</th></tr></thead>
         <tbody>
-          <tr><td>Orbit around the object</td><td>360° minus the largest gap between camera directions around the object</td><td>≥&nbsp;300°</td><td>The visual hull and the splats need the object from every side. A side no frame sees stays unknown.</td></tr>
+          <tr><td>Orbit around the object</td><td>360° minus the largest gap in camera directions</td><td>≥&nbsp;300°</td><td>The hull and the splats need every side.</td></tr>
           <tr><td>Not too close</td><td>Median distance from the camera to the object</td><td>≥&nbsp;20&nbsp;cm</td><td>Closer, the phone may not focus, and the LiDAR gives no depth.</td></tr>
-          <tr><td>Large enough in the frame</td><td>Median distance divided by the object’s size (its height, or the smaller side of its footprint, from the LiDAR)</td><td>≤&nbsp;3&nbsp;×</td><td>Farther, the object is small in the frame and gets few pixels. At 2–3 times its size it fills about a third of the screen.</td></tr>
-          <tr><td>Camera angle</td><td>Median height of the camera above the table, as an angle seen from the object</td><td>25–70°</td><td>From table level the top is never seen. From straight above the sides are not seen.</td></tr>
-          <tr><td>Speed</td><td>Seconds for one full circle: the length times 360° divided by the orbit</td><td>≥&nbsp;20&nbsp;s</td><td>Fast motion blurs the frames and gives fewer views of each side. 30–40 s per circle works well.</td></tr>
-          <tr><td>High-confidence depth</td><td>Share of LiDAR depth pixels that ARKit rates high confidence, over the whole image</td><td>≥&nbsp;50&nbsp;%</td><td>The pipeline uses only high-confidence depth. Shiny or dark surfaces and a phone too close lower it.</td></tr>
-          <tr><td>Length</td><td>Number of frames in the recording</td><td>≥&nbsp;300</td><td>Enough frames to train the splats and to hold some out for scoring.</td></tr>
+          <tr><td>Large enough in the frame</td><td>Median distance divided by the object’s size (from the LiDAR)</td><td>≤&nbsp;3&nbsp;×</td><td>Farther, the object gets few pixels.</td></tr>
+          <tr><td>Camera angle</td><td>Median camera elevation, seen from the object</td><td>25–70°</td><td>Too low hides the top. Too high hides the sides.</td></tr>
+          <tr><td>Speed</td><td>Seconds per full circle</td><td>≥&nbsp;20&nbsp;s</td><td>Fast motion blurs the frames.</td></tr>
+          <tr><td>High-confidence depth</td><td>Share of LiDAR pixels rated high confidence</td><td>≥&nbsp;50&nbsp;%</td><td>Only high-confidence depth is used. Shiny or dark surfaces lower it.</td></tr>
+          <tr><td>Length</td><td>Frames in the recording</td><td>≥&nbsp;300</td><td>Enough frames to train and to score.</td></tr>
           <tr><td>Blurred frames</td><td>Share of frames whose sharpness (variance of the Laplacian) is below half the recording’s median</td><td>≤&nbsp;20&nbsp;%</td><td>Blurred frames blur the splats and the masks.</td></tr>
-          <tr><td>VGGT cameras match ARKit (after step 3)</td><td>Distance between VGGT’s cameras, after the similarity fit, and the ARKit cameras (RMS), as a share of the camera distance</td><td>≤&nbsp;5&nbsp;%</td><td>If they disagree, the shape and size may be off. A textured surface under the object helps.</td></tr>
+          <tr><td>VGGT cameras match ARKit (after step 3)</td><td>RMS distance between VGGT’s fitted cameras and ARKit’s, as a share of the camera distance</td><td>≤&nbsp;5&nbsp;%</td><td>If they disagree, shape and size may be off.</td></tr>
         </tbody>
       </table></div>
     </div>
@@ -343,8 +343,8 @@
     </div>
     <div class="step__text">
       <h3><span class="step__n">3</span> Shape and scale</h3>
-      <p><b>LiDAR fusion</b> merges the depth maps along the ARKit poses into a coarse surface on a 4 mm grid. It gives the table plane and the object frame (meters, Z up, origin on the table under the point the cameras look at).</p>
-      <p><b>VGGT-1B</b>, a pretrained model, looks at 24 sharp frames from around the object. For each frame it estimates the depth of every pixel and the camera: where the phone stood, which way it pointed and how wide it saw. Images alone do not show size, so this result has no scale. A similarity fit of VGGT’s cameras to the ARKit cameras, which are in meters, gives the scale. After the fit, the two camera paths are 7.8 mm apart (RMS). Then rembg picks the object’s pixels, and their confident depth gives 62,557 points in the object frame. The footprint is 130 × 80 mm with the handle and spout. The step takes 18 s and 5.2 GB on one GPU.</p>
+      <p><b>LiDAR fusion</b> merges the depth maps along the ARKit poses into a coarse 4 mm surface. It gives the table plane and the object frame (meters, Z up, origin on the table).</p>
+      <p><b>VGGT-1B</b>, a pretrained model, looks at 24 sharp frames from around the object. For each frame it estimates the depth of every pixel and the camera: where the phone stood, which way it pointed and how wide it saw. Images alone do not show size, so a similarity fit of VGGT’s cameras to the ARKit cameras, which are in meters, gives the scale. After the fit, the two camera paths are 7.8 mm apart (RMS). rembg then picks the object’s pixels, and their depth gives 62,557 points in the object frame, with a footprint of 130 × 80 mm (18 s and 5.2 GB on one GPU).</p>
     </div>
     <div class="step__wide">
       <div class="scroll"><table>
@@ -356,7 +356,7 @@
           <tr><td>Visual hull (step 5)</td><td class="num">106.8 mm</td><td class="num">131.0 mm</td></tr>
         </tbody>
       </table></div>
-      <p>At the rim the sources agree within 2 mm. The LiDAR puts the knob top 13–23 mm below the others, likely because it misses the thin black knob. A ruler on the real pot decides.</p>
+      <p>At the rim the sources agree within 2 mm. The LiDAR likely misses the thin black knob.</p>
     </div>
   </li>
   <li class="step" id="step-4">
@@ -364,18 +364,18 @@
       <div class="viewer" id="splat-view"><p class="viewer__status" role="status">Loading the splats (5.5 MB)…<noscript> The 3D view needs JavaScript.</noscript></p></div>
       <figure>
         <img src="media/capture-moka-pot-take4-training.png?v=1" alt="Two plots of take 4's training against the training step, 0 to 30,000. Top, the loss of one training frame falls from 0.19 at the start to about 0.03, with jumps to 0.06 and 0.07 at steps 4,000 and 12,000. Bottom, the number of Gaussians grows from 200,000 to 702,888 by step 16,000 and then stays the same. A separate point at step 30,000 shows the 556,735 Gaussians saved. A dashed line at step 15,000 marks where densification stops." width="682" height="990" loading="lazy">
-        <figcaption>Take 4’s training, from its log, which records every 2,000th step. Each loss is that of the one frame trained at that step, so it changes from frame to frame. At the end, the pipeline drops the almost transparent Gaussians.</figcaption>
+        <figcaption>Take 4’s training log, every 2,000th step. Each loss is for one frame, so it is noisy. At the end, the pipeline drops the almost transparent Gaussians.</figcaption>
       </figure>
     </div>
     <div class="step__text">
       <h3><span class="step__n">4</span> Gaussian splats</h3>
-      <p><b>What is trained.</b> About half a million 3D Gaussians, fit to this one video. Nothing carries over to the next object. gsplat starts from 200,000 of VGGT’s scene points and trains 30,000 steps on 530 whole frames (1440 × 1080), room included, one random frame per step. The loss is 0.8 · L1 + 0.2 · D-SSIM on color, plus 0.2 × an L1 loss against the LiDAR depth. The depth term divides each error by the LiDAR depth and uses only high-confidence LiDAR pixels within 1.5 m.</p>
-      <p>Adam updates the Gaussians, their view-dependent color (spherical harmonics, up to degree 3 from step 3,000) and a correction of each ARKit camera. Until step 15,000, densification adds and removes Gaussians. The whole run takes 11–27 minutes on one GPU (27 for take 4 and 11 for take 5, on the shared RTX 5090), plus a 1-minute refinement after the cut.</p>
+      <p><b>What is trained.</b> About half a million 3D Gaussians, fit to this one video. Nothing carries over to the next object. gsplat starts from 200,000 of VGGT’s scene points and trains 30,000 steps on 530 whole frames (1440 × 1080), room included, one random frame per step. The loss is 0.8 · L1 + 0.2 · D-SSIM on color, plus 0.2 × an L1 loss against the LiDAR depth. The depth term is relative to the depth and uses only high-confidence LiDAR pixels within 1.5 m.</p>
+      <p>Adam updates the Gaussians, their view-dependent color (spherical harmonics, up to degree 3 from step 3,000) and a correction of each ARKit camera. Until step 15,000, densification adds and removes Gaussians. The whole run takes 11–27 minutes on one GPU (27 for take 4, 11 for take 5, on the shared RTX 5090), plus a 1-minute refinement after the cut.</p>
       <p><b>The cut.</b> Whole frames score higher than the object cut out on white (<a href="#test-1">Ablation 1</a>), so the pipeline cuts the object out after training, in 3D. A Gaussian stays if it is</p>
       <ul>
         <li>inside the visual hull (step 5) or within 4 mm of it,</li>
         <li>at least 2 mm above the table,</li>
-        <li>inside the object mask in at least 80 % of the frames that see it (rembg’s mask, kept where the object’s points project).</li>
+        <li>inside the object mask in at least 80 % of the frames that see it.</li>
       </ul>
       <p>Then the kept Gaussians train 3,000 more steps alone, over random background colors, against the hull’s outline in each frame (62 s). This removes most of the streaks at the base (<a href="#test-12">Ablation 12</a>).</p>
     </div>
@@ -386,7 +386,6 @@
           <tr><td>Object-mask PSNR, same frames, ARKit cameras</td><td class="num">16.3 dB</td></tr>
           <tr><td>Gaussians in the scene</td><td class="num">556,735</td></tr>
           <tr><td>Gaussians on the web, after the cut and the refinement</td><td class="num">23,504</td></tr>
-          <tr><td>Scene training</td><td class="num">27 min on the shared RTX 5090</td></tr>
         </tbody>
       </table></div>
       <div class="scroll"><table>
@@ -396,7 +395,7 @@
           <tr><td>PSNR of the whole frame on white</td><td class="num">22.54 dB</td><td class="num">29.48 dB</td></tr>
         </tbody>
       </table></div>
-      <p class="aside">The refinement removes what lies outside the pot. It barely changes the pot itself. For the fitted-camera scores, the pipeline fits each held-out camera to its image for 200 steps, with the Gaussians fixed. The web copy (5.5 MB) keeps the color that changes with the view angle (spherical harmonics up to degree 3).</p>
+      <p class="aside">The refinement cleans the space around the pot but barely changes the pot.</p>
     </div>
   </li>
   <li class="step" id="step-5">
@@ -412,9 +411,9 @@
     </div>
     <div class="step__text">
       <h3><span class="step__n">5</span> Mesh and lid joint</h3>
-      <p><b>Mesh.</b> The masks give the shape, not the depth. The pipeline carves a 1 mm grid with the object masks of all 606 frames. A cell stays if it falls inside the mask in at least 90 % of the frames that see it (a visual hull). Holes inside a mask, such as dark parts that rembg drops, are filled first. Each point takes the median color of the photos that see it face on. The mesh is closed, 94,056 triangles and 131 mm tall, and takes 97 s on a laptop CPU. The splats’ fused depth was wrong on the shiny metal (drips and holes, <a href="#test-9">Ablation 9</a>).</p>
-      <p class="aside">The hull is an outer bound. It cannot see hollows that no outline shows. No camera looked down on the lid, so no outline carves the space just above the rim. The LiDAR, the fused splat depth and VGGT do not show that space as empty either. No camera sees the bottom, so it is flat.</p>
-      <p><b>Joint.</b> Claude (Fable, through Claude Code) marks the ends of the hinge pin and the seam of the lid on four views. VGGT’s depth lifts the marks to 3D. The lid is the part of the closed mesh inside a cylinder above the seam (16,674 triangles), cut by Boolean operations into a solid piece with a flat underside. The simulator does not collide the lid with the body, so the pipeline checks the opening itself. If the lid would swing into the body, the hinge moves out or up by the smallest shift that clears it (take 4: none, take 5: 8 mm up). The hinge (red) sits at Claude’s marks and runs along the rim, because on take 4 the line through the marks is about 64° off the rim tangent (<a href="#test-7">Ablation 7</a>). Claude proposes a revolute lid joint, 0–95°. The range is a typical value, because the recording shows the lid closed only.</p>
+      <p><b>Mesh.</b> The splats’ fused depth gives drips and holes on the shiny metal (<a href="#test-9">Ablation 9</a>), so the shape comes from the masks. The pipeline carves a 1 mm grid with the masks of all 606 frames. A cell stays if it is inside the mask in at least 90 % of the frames that see it (a visual hull). Mask holes, such as dark parts that rembg drops, are filled first. Each point takes the median color of the photos that see it face on. The mesh is closed: 94,056 triangles, 131 mm tall, 97 s on a laptop CPU.</p>
+      <p class="aside">The hull is an outer bound. No outline carves the space just above the rim, because no camera looked down on the lid. The bottom, which no camera sees, is flat.</p>
+      <p><b>Joint.</b> Claude (Fable, through Claude Code) marks the hinge pin’s ends and the lid’s seam on four views, and VGGT’s depth lifts the marks to 3D. Boolean operations cut a solid lid (16,674 triangles) from the mesh above the seam. The hinge (red) runs along the rim at Claude’s marks (<a href="#test-7">Ablation 7</a>). If the lid would swing into the body, the hinge moves up or out until it clears (8 mm up on take 5, <a href="#test-14">Ablation 14</a>). The joint is revolute, 0–95°, a typical range, because the recording shows the lid closed only.</p>
     </div>
   </li>
   <li class="step" id="step-6">
@@ -426,9 +425,9 @@
     </div>
     <div class="step__text">
       <h3><span class="step__n">6</span> Physics check in Isaac Sim</h3>
-      <p><b>Mass.</b> The uploader can enter a weighed mass on the upload page. Otherwise the pipeline uses an estimate from Claude (Fable, through Claude Code). Claude gets the joint’s four views, the height and footprint of the object’s points, and the area and convex-hull volume of the mesh. It names the materials, decides if the object is hollow and where the weight sits, and gives a mass with a range.</p>
-      <p><b>Check.</b> Isaac Sim 5.1 drops the asset on a floor and drives the lid to 90 % of its range and back at 60°/s. Then it pushes the asset to read back the mass (8 s in total).</p>
-      <p class="aside">The check shows that the asset works in the simulator, not that it behaves like the real pot. The clip shows the drop and the lid. The mass check runs in the gate only.</p>
+      <p><b>Mass.</b> The uploader can enter a weighed mass. Otherwise Claude (Fable, through Claude Code) estimates it from the joint’s four views, the object’s height and footprint, and the mesh’s area and convex-hull volume. It names the materials, decides if the object is hollow, and gives a mass with a range.</p>
+      <p><b>Check.</b> Isaac Sim 5.1 drops the asset on a floor, drives the lid to 90 % of its range and back at 60°/s, and pushes the asset to read back the mass (8 s in total).</p>
+      <p class="aside">The check shows that the asset works in the simulator, not that it behaves like the real pot. The clip shows the drop and the lid only.</p>
     </div>
     <div class="step__wide">
       <div class="scroll"><table>
@@ -455,7 +454,7 @@
 </ol>
 
 <h2 id="ablations">2 Ablations</h2>
-<p>Each ablation changes one part of the pipeline and compares the result. Some change more than one setting. They ran on the RTX 5090 of the lab (shared), an RTX 3090 at ʻIolani, NCSA Delta (A100), UH’s KOA cluster (V100) and a MacBook Pro (M4 Pro) for the hull.</p>
+<p>Each ablation changes one part of the pipeline, sometimes more than one setting. They ran on the lab’s shared RTX 5090, an RTX 3090 at ʻIolani, NCSA Delta (A100), UH’s KOA (V100) and a MacBook Pro (M4 Pro).</p>
 <h3 id="overnight">From the first asset to the current one</h3>
 <figure>
   <img src="media/capture-moka-pot-steps-isaac.jpg?v=4" alt="Three frames of the moka pot in Isaac Sim with the lid open, labeled A to C. A, fused depth and a thin lid: a crumpled shell with holes and a ragged sheet for a lid. B, depth training and a voxel lid: straighter walls but drips, and a lumpy lid. C, the visual hull and an exact lid, the asset now: a clean pot body and a solid disc with the knob." width="1443" height="739" loading="lazy">
@@ -465,60 +464,54 @@
   <thead><tr><th>Step</th><th>Change</th><th>Result</th><th>Ablation</th></tr></thead>
   <tbody>
     <tr><td>A → B</td><td>The splats also fit the LiDAR depth. The lid is cut from voxels as a solid</td><td>Straighter walls, but drips, a hole and a ragged lid remain</td><td><a href="#test-8">8</a></td></tr>
-    <tr><td>B → C</td><td>The mesh is carved from the object masks (visual hull). The lid is cut exactly from it</td><td>Clean walls, waist, handle and knob. A solid lid with the knob. Smaller fixes in ablations 11 and 13</td><td><a href="#test-9">9</a>, <a href="#test-10">10</a></td></tr>
+    <tr><td>B → C</td><td>The mesh is carved from the object masks (visual hull). The lid is cut exactly from it</td><td>Clean walls, waist, handle and knob, and a solid lid. Smaller fixes in ablations 11 and 13</td><td><a href="#test-9">9</a>, <a href="#test-10">10</a></td></tr>
   </tbody>
 </table></div>
 
 <div class="scroll"><table>
-  <thead><tr><th>#</th><th>Change</th><th>Result</th><th>Recordings</th></tr></thead>
+  <thead><tr><th>#</th><th>Change</th><th>Result</th></tr></thead>
   <tbody>
-    <tr><td><a href="#test-1">1</a></td><td>Background removed before training, or the object cut out after</td><td>Cutting out after training scores 1.6–2.6 dB higher</td><td>take 4, first</td></tr>
-    <tr><td><a href="#test-2">2</a></td><td>Background removed from VGGT’s input</td><td>VGGT’s cameras are 2.4 times closer to ARKit with whole frames</td><td>first</td></tr>
-    <tr><td><a href="#test-3">3</a></td><td>No per-frame camera correction</td><td>No clear gain at fitted cameras (20.2 against 20.1 dB)</td><td>first</td></tr>
-    <tr><td><a href="#test-4">4</a></td><td>Near-white Gaussians kept in the web copy</td><td>Dropping them cleans splats trained on white; the pipeline now cuts with masks</td><td>first</td></tr>
-    <tr><td><a href="#test-5">5</a></td><td>Mask model fine-tuned on 3D masks</td><td>No measurable gain (IoU 0.803 against 0.803)</td><td>trained on another, scored on the first</td></tr>
-    <tr><td><a href="#test-6">6</a></td><td>MapAnything instead of VGGT</td><td>Closer to ARKit with the ARKit poses as input: agreement, not accuracy</td><td>first, take 4, meeting room 2</td></tr>
-    <tr><td><a href="#test-7">7</a></td><td>Astra instead of Claude</td><td>Both find the lid; their hinges are 6–9° apart</td><td>take 4, take 5, first</td></tr>
-    <tr><td><a href="#test-8">8</a></td><td>LiDAR depth in the splat training, and other splat variants</td><td>+0.35 dB at fitted cameras; several variants are close</td><td>take 4, take 5</td></tr>
-    <tr><td><a href="#test-9">9</a></td><td>Mesh from the masks instead of fused depth</td><td>A closed mesh without drips, judged by eye</td><td>take 4</td></tr>
-    <tr><td><a href="#test-10">10</a></td><td>Lid cut exactly from the closed mesh, and its mass</td><td>A solid lid; 41 g once the cut faces carry no mass</td><td>take 4</td></tr>
-    <tr><td><a href="#test-11">11</a></td><td>Shading of the cut faces and edges</td><td>Sharp edges and plain cut faces; the look only</td><td>take 4</td></tr>
-    <tr><td><a href="#test-12">12</a></td><td>Object splats trained alone after the cut</td><td>The streaks at the base go; +0.1 to 1.1 dB inside the pot</td><td>take 4, take 5</td></tr>
-    <tr><td><a href="#test-13">13</a></td><td>Mask holes filled, and a second recording</td><td>A groove behind the handle fills; two takes agree within 0.86 mm</td><td>take 4, take 5</td></tr>
-    <tr><td><a href="#test-14">14</a></td><td>Hinge moved when the lid would swing into the body</td><td>Take 5’s hinge 8 mm up; no overlap</td><td>take 4, take 5</td></tr>
-    <tr><td><a href="#test-15">15</a></td><td>The visual hull on poor recordings, and SAM 2.1 masks</td><td>The hull fails; the pipeline falls back to the fused mesh</td><td>meeting rooms 1–6, take 4, take 5</td></tr>
+    <tr><td><a href="#test-1">1</a></td><td>Background removed before training, or the object cut out after</td><td>Cutting out after training scores 1.6–2.6 dB higher</td></tr>
+    <tr><td><a href="#test-2">2</a></td><td>Background removed from VGGT’s input</td><td>VGGT’s cameras are 2.4 times closer to ARKit with whole frames</td></tr>
+    <tr><td><a href="#test-3">3</a></td><td>No per-frame camera correction</td><td>No clear gain at fitted cameras (20.2 against 20.1 dB)</td></tr>
+    <tr><td><a href="#test-4">4</a></td><td>Near-white Gaussians kept in the web copy</td><td>Dropping them cleans splats trained on white. Replaced by the mask cut</td></tr>
+    <tr><td><a href="#test-5">5</a></td><td>Mask model fine-tuned on 3D masks</td><td>No measurable gain (IoU 0.803 against 0.803)</td></tr>
+    <tr><td><a href="#test-6">6</a></td><td>MapAnything instead of VGGT</td><td>Closer to ARKit, with ARKit as an input</td></tr>
+    <tr><td><a href="#test-7">7</a></td><td>Astra instead of Claude</td><td>Both find the lid. Hinges 6–9° apart</td></tr>
+    <tr><td><a href="#test-8">8</a></td><td>LiDAR depth in the splat training, and other splat variants</td><td>+0.35 dB at fitted cameras. Several variants are close</td></tr>
+    <tr><td><a href="#test-9">9</a></td><td>Mesh from the masks instead of fused depth</td><td>A closed mesh without drips, judged by eye</td></tr>
+    <tr><td><a href="#test-10">10</a></td><td>Lid cut exactly from the closed mesh, and its mass</td><td>A solid lid of 41 g, with no mass on the cut faces</td></tr>
+    <tr><td><a href="#test-11">11</a></td><td>Shading of the cut faces and edges</td><td>Sharp edges and plain cut faces (look only)</td></tr>
+    <tr><td><a href="#test-12">12</a></td><td>Object splats trained alone after the cut</td><td>No streaks at the base, +0.1 to 1.1 dB inside the pot</td></tr>
+    <tr><td><a href="#test-13">13</a></td><td>Mask holes filled, and a second recording</td><td>A groove behind the handle fills. Two takes agree within 0.86 mm</td></tr>
+    <tr><td><a href="#test-14">14</a></td><td>Hinge moved when the lid would swing into the body</td><td>Take 5’s hinge 8 mm up, no overlap</td></tr>
+    <tr><td><a href="#test-15">15</a></td><td>The visual hull on poor recordings, and SAM 2.1 masks</td><td>The hull fails. The pipeline falls back to the fused mesh</td></tr>
   </tbody>
 </table></div>
-<p><b>How the splats are scored.</b></p>
-<ul>
-  <li>PSNR inside the object mask, on the same held-out frames (frames left out of splat training): 52 on the first recording, 76 on take 4.</li>
-  <li>Before scoring, each held-out camera is fitted to its image for 200 steps, with the Gaussians fixed. The score ignores pixels outside the generated mask, so a part that the mask misses cannot lower it.</li>
-  <li>Two runs of the unchanged pipeline scored 19.97 and 20.09 dB, 0.12 dB apart. More repeats are needed for the real spread.</li>
-  <li>The first recording is 20 s from about 17 cm, made before the recording rules. All ablations use one object.</li>
-</ul>
+<p><b>Scoring.</b> PSNR inside the object mask on held-out frames (52 on the first recording, 76 on take 4), after each held-out camera is fitted to its image for 200 steps with the Gaussians fixed. Pixels outside the generated mask do not count, so a part the mask misses cannot lower the score. Two unchanged runs scored 19.97 and 20.09 dB, 0.12 dB apart. The first recording is 20 s from about 17 cm, made before the recording rules.</p>
 
 <div class="test" id="test-1">
   <h3>Ablation 1. Cut out before or after training</h3>
   <div class="scroll"><table>
     <thead><tr><th>Variant</th><th>Training images</th><th>Starting points</th><th>Object cut out</th></tr></thead>
     <tbody>
-      <tr><td>Background removed first</td><td>The object on white (rembg’s mask, kept where the object’s points project)</td><td>The object’s points</td><td>Before training</td></tr>
-      <tr><td>Object cut out after (pipeline)</td><td>Whole frames, room included</td><td>All confident VGGT points</td><td>In 3D after training (step 4)</td></tr>
+      <tr><td>Background removed first</td><td>The object on white</td><td>The object’s points</td><td>Before training</td></tr>
+      <tr><td>Object cut out after (pipeline)</td><td>Whole frames, room included</td><td>All VGGT scene points</td><td>In 3D after training (step 4)</td></tr>
     </tbody>
   </table></div>
   <figure>
     <img src="media/capture-moka-pot-take4-background.jpg?v=1" alt="Three frames of the moka pot left out of training, in three columns. Left: the photo. Middle: splats trained on the object cut out on white, with a clean outline but soft surfaces. Right: splats trained with the background and cut out in 3D, sharper on the pot, with a few streaks at the base." width="1080" height="1080" loading="lazy">
-    <figcaption>Take 4, three held-out frames, shown sideways from a portrait recording. From left, the photo, background removed first, object cut out after. Both renders are on white.</figcaption>
+    <figcaption>Take 4, three held-out frames, sideways. From left, the photo, background removed first, object cut out after, both on white.</figcaption>
   </figure>
   <div class="scroll"><table>
-    <thead><tr><th>Take 4</th><th class="num">Object-mask PSNR, fitted held-out cameras</th><th class="num">At ARKit cameras</th><th class="num">Gaussians</th><th class="num">Time</th></tr></thead>
+    <thead><tr><th>Take 4</th><th class="num">PSNR, fitted cameras</th><th class="num">ARKit cameras</th><th class="num">Gaussians</th><th class="num">Time</th></tr></thead>
     <tbody>
       <tr><td>Background removed first</td><td class="num">19.2 dB</td><td class="num">15.6 dB</td><td class="num">57,465</td><td class="num">7 min</td></tr>
       <tr><td>Object cut out after (pipeline)</td><td class="num"><b>20.8 dB</b></td><td class="num">16.1 dB</td><td class="num">502,373 (19,311 on the object)</td><td class="num">10 min</td></tr>
     </tbody>
   </table></div>
   <div class="scroll"><table>
-    <thead><tr><th>First recording</th><th class="num">Object-mask PSNR, fitted held-out cameras</th><th class="num">At ARKit cameras</th><th class="num">Gaussians</th><th class="num">Time</th></tr></thead>
+    <thead><tr><th>First recording</th><th class="num">PSNR, fitted cameras</th><th class="num">ARKit cameras</th><th class="num">Gaussians</th><th class="num">Time</th></tr></thead>
     <tbody>
       <tr><td>Background removed first</td><td class="num">20.1 dB</td><td class="num">16.4 dB</td><td class="num">75,281</td><td class="num">7 min</td></tr>
       <tr><td>Background kept, scene size from the cameras</td><td class="num"><b>22.7 dB</b></td><td class="num">17.9 dB</td><td class="num">332,230</td><td class="num">11 min</td></tr>
@@ -529,14 +522,14 @@
     <video class="clip clip--portrait" controls muted playsinline loop preload="metadata" poster="media/capture-moka-pot-take4-object-poster.jpg" width="720" height="960">
       <source src="media/capture-moka-pot-take4-object.mp4" type="video/mp4">
     </video>
-    <figcaption>“Background removed”: take 4 with rembg’s mask, kept where the object’s points project. These masks now score the splats and drive the 3D cut. (<a href="media/capture-moka-pot-take4-object.mp4">MP4, 1.3 MB</a>)</figcaption>
+    <figcaption>Take 4 with rembg’s mask, kept where the object’s points project. These masks now score the splats and drive the 3D cut (<a href="media/capture-moka-pot-take4-object.mp4">MP4, 1.3 MB</a>).</figcaption>
   </figure>
-  <p class="verdict">Cutting out after scores higher on both recordings, at fitted held-out cameras and at ARKit cameras. The pot is sharper (the band, the valve, the reflections), with a few streaks at the base. The runs also differ in starting points and number of Gaussians, so this does not prove that the background alone is the cause. Two likely reasons are wrong mask edges, which teach the splats wrong edges, and the room, which gives the camera correction something to lock onto.</p>
+  <p class="verdict">Cutting out after scores higher on both recordings, with a sharper pot and a few streaks at the base. The runs also differ in starting points and Gaussian count, so the background alone is not proven to be the cause.</p>
 </div>
 
 <div class="test" id="test-2">
   <h3>Ablation 2. Background in VGGT’s input</h3>
-  <p><b>Change.</b> VGGT gets the same 24 frames with the object on white instead of full frames. Later steps stay unchanged.</p>
+  <p><b>Change.</b> VGGT gets the same 24 frames with the object on white instead of full frames.</p>
   <figure>
     <img src="media/capture-moka-pot-test-vggt.jpg?v=1" alt="Two sets of three plots of the moka pot's points, from the side, the other side and the top. Top set, full frames: a pot shape with a long tail of points to one side in the top view. Bottom set, background removed: a narrower, rounder pot with fewer streaks, part of the handle missing." width="1500" height="1188" loading="lazy">
     <figcaption>The object’s points from two sides and from above, in mm. Full frames (pipeline) above, background removed below.</figcaption>
@@ -551,12 +544,12 @@
       <tr><td>Footprint</td><td class="num">169 × 97 mm</td><td class="num">95 × 83 mm</td></tr>
     </tbody>
   </table></div>
-  <p class="verdict">With full frames, the camera RMS against ARKit is 6.7 mm, against 16.3 mm with the background removed. Neither shape has a measured reference. Without the background the outline from above is rounder, with fewer streaks. With it, the outline has a long tail on one side. A caliper measurement decides (A1, A5). The pipeline keeps full frames and uses the masks only to pick the object’s points.</p>
+  <p class="verdict">Full frames put VGGT’s cameras 2.4 times closer to ARKit, but give the outline from above a long tail on one side. Neither shape has a measured reference (A1, A5). The pipeline keeps full frames and uses the masks only to pick the object’s points.</p>
 </div>
 
 <div class="test" id="test-3">
   <h3>Ablation 3. Camera correction</h3>
-  <p><b>Change.</b> The splats train with the ARKit cameras as they are. Both runs get the same scoring, with each held-out camera fitted to its photo first.</p>
+  <p><b>Change.</b> The splats train with the ARKit cameras as they are. The scoring is the same.</p>
   <figure>
     <img src="media/capture-moka-pot-test-pose.jpg?v=1" alt="Three held-out frames of the moka pot in three columns: the photo with the background removed, the splats trained with camera correction, and the splats trained without it. The two renders look very similar." width="1104" height="1504" loading="lazy">
     <figcaption>Three held-out frames. From left, the photo, with the camera correction, without it.</figcaption>
@@ -568,7 +561,7 @@
       <tr><td>Without correction</td><td class="num">20.2 dB</td><td class="num">18.7 dB</td><td class="num">110,936</td></tr>
     </tbody>
   </table></div>
-  <p class="verdict">The camera correction gave no clear gain at fitted held-out cameras. The difference is about the same as between two unchanged runs. An earlier 18.8 dB result skipped the camera fitting. Without the correction, PSNR at ARKit cameras is higher, which matters for new viewpoints. The correction can go, or be tested again where tracking is worse.</p>
+  <p class="verdict">No clear gain at fitted cameras, within the spread of two unchanged runs. Without the correction, PSNR at ARKit cameras is higher, which matters for new viewpoints. The correction can go, or be tested again where tracking is worse.</p>
 </div>
 
 <div class="test" id="test-4">
@@ -578,17 +571,17 @@
     <img src="media/capture-moka-pot-test-floaters.jpg?v=1" alt="The moka pot's splats seen from the same angle twice. Left: white streaks float around the pot. Right: the streaks are gone." width="1400" height="517" loading="lazy">
     <figcaption>The same view, with near-white Gaussians kept on the left and dropped on the right.</figcaption>
   </figure>
-  <p><b>Score.</b> Of 73,671 trained Gaussians, 66,939 pass the other export filters. Dropping the near-white ones removes 5,575 more (7.6 % of the total). They blend into a white training background, so the image loss may not remove them. Other backgrounds or viewing angles show them as white streaks.</p>
-  <p class="verdict">Dropping them cleans the web view of splats trained on white. The pipeline now trains with the background, where near-white Gaussians are highlights on the metal, and cuts with the masks instead (step 4). A loss inside the mask only would leave the outside unconstrained, so floaters need their own measure (A8).</p>
+  <p><b>Score.</b> Dropping them removes 5,575 more of 73,671 Gaussians (7.6 %). On a white training background the loss may not remove them, but other backgrounds show them as streaks.</p>
+  <p class="verdict">Dropping them cleans splats trained on white. The pipeline now trains with the background, where near-white Gaussians are highlights on the metal, and cuts with the masks instead (step 4).</p>
 </div>
 
 <div class="test" id="test-5">
   <h3>Ablation 5. Mask fine-tuning</h3>
-  <p><b>Change.</b> Study F1. RMBG-1.4 trains for 1,500 steps on 300 frames of a second recording (2 min, 5.9 GB on one GPU). Its labels are masks from that recording’s 3D result, not from a person. RMBG-1.4 is BRIA’s model, with the IS-Net architecture that rembg also uses and non-commercial weights. The score is IoU on 120 frames of the first recording that no splat trained on, against that recording’s generated 3D masks.</p>
-  <p><b>Reference masks.</b> The first reference came from splats trained on rembg-masked images. It inherited the missing handle and the white floaters of Ablation 4. The second try used the splats trained with the background, cut out in 3D (within 10 cm of the object’s axis, without the table). It keeps the handle, but some haze and pieces of the table remain. The table sat 16–25 mm above the LiDAR plane, another sign that the phone was too close.</p>
+  <p><b>Change.</b> Study F1. RMBG-1.4 (BRIA’s IS-Net model, as in rembg, with non-commercial weights) trains 1,500 steps on 300 frames of a second recording (2 min, 5.9 GB), with masks from that recording’s 3D result as labels. The score is IoU on 120 held-out frames of the first recording, against its generated 3D masks.</p>
+  <p><b>Reference masks.</b> They come from splats trained with the background and cut out in 3D. They keep the handle, but some haze and pieces of the table remain.</p>
   <figure>
     <img src="media/capture-moka-pot-test-masks.jpg?v=1" alt="Five held-out frames of the moka pot. Rows: the photo, the reference mask from the 3D cut-out, and the masks of three models with missed pixels in blue and extra pixels in red. All three models miss the black knob in most frames; the reference has small blobs near the base that every model misses." width="1100" height="1253" loading="lazy">
-    <figcaption>Five held-out frames. Blue marks reference pixels that the model misses. Red marks model pixels that the reference does not have.</figcaption>
+    <figcaption>Five held-out frames. Blue marks pixels the model misses, red marks pixels it adds.</figcaption>
   </figure>
   <div class="scroll"><table>
     <thead><tr><th></th><th class="num">Mean IoU after the 3D gate</th><th class="num">10th-percentile IoU after the 3D gate</th><th class="num">Mean IoU without the gate</th></tr></thead>
@@ -598,15 +591,15 @@
       <tr><td>RMBG-1.4 fine-tuned on the other recording</td><td class="num">0.803</td><td class="num">0.763</td><td class="num">0.788</td></tr>
     </tbody>
   </table></div>
-  <p class="verdict">No measurable gain, 0.8031 against 0.8033 mean IoU. The gate cuts each mask to the same projected-point region first. The generated reference has errors, including blobs near the base. It cannot establish the true mask accuracy or explain the missing gain. Every model loses the black knob in most frames, and fine-tuning taught one new error (a hole where the hand is). Next, 30 hand-labeled frames, several training objects, SAM 2 as the baseline and a cleaner 3D cut (A3).</p>
+  <p class="verdict">No measurable gain (0.8031 against 0.8033 mean IoU), against a reference that has errors. Every model loses the black knob in most frames. Next come hand-labeled frames and SAM 2 as the baseline (A3).</p>
 </div>
 
 <div class="test" id="test-6">
   <h3>Ablation 6. MapAnything instead of VGGT</h3>
-  <p><b>Change.</b> <a href="https://arxiv.org/abs/2509.13414" rel="noopener" target="_blank">MapAnything</a> (Meta, 2025, Apache-licensed weights) runs on the same 24 frames in four modes. The modes add, in turn, the camera intrinsics, the LiDAR depth and the ARKit poses to the images. Three recordings, the first (17 cm), take 4 (24 cm) and meeting room 2 (44 cm, the worst for VGGT).</p>
+  <p><b>Change.</b> <a href="https://arxiv.org/abs/2509.13414" rel="noopener" target="_blank">MapAnything</a> (Meta, 2025, Apache-licensed weights) runs on the same 24 frames in four modes, which add in turn the intrinsics, the LiDAR depth and the ARKit poses. The recordings are the first (17 cm), take 4 (24 cm) and meeting room 2 (44 cm, the worst for VGGT).</p>
   <figure>
     <img src="media/capture-moka-pot-test-mapanything.jpg?v=1" alt="The moka pot's points from the side, in a grid: rows VGGT, MapAnything from images only, and MapAnything with intrinsics, depth and poses; columns take 4 and meeting room 2. For take 4 all three show a pot; MapAnything from images only gives the cleanest outline, and with everything more stray points remain. For meeting room 2, VGGT and MapAnything from images only are scattered, and MapAnything with everything gives the most compact pot." width="1040" height="1315" loading="lazy">
-    <figcaption>The object’s points from the side, in the object frame (mm). Rows show VGGT, MapAnything from images only, and MapAnything with intrinsics, depth and poses. Take 4 is left, meeting room 2 right.</figcaption>
+    <figcaption>The object’s points from the side (mm). Rows show VGGT, MapAnything from images only, and MapAnything with everything. Take 4 left, meeting room 2 right.</figcaption>
   </figure>
   <div class="scroll"><table>
     <thead><tr><th>Camera RMS against ARKit (similarity fit unless noted)</th><th class="num">First (17 cm)</th><th class="num">Take 4 (24 cm)</th><th class="num">Meeting room 2 (44 cm)</th></tr></thead>
@@ -627,12 +620,12 @@
       <tr><td>LiDAR (in range from 25 cm only)</td><td class="num">—</td><td class="num">111 mm</td><td class="num">110 mm</td></tr>
     </tbody>
   </table></div>
-  <p class="verdict">With everything as input, MapAnything’s cameras come closest to ARKit. It got the ARKit poses as input, so this is agreement, not accuracy. After the similarity fit, its heights agree with the LiDAR where the LiDAR is in range, but the LiDAR depth is also an input, and the LiDAR misses the knob (step 3). On these recordings, MapAnything from images only has larger camera errors than VGGT and needs a scale factor of 0.06–0.37. With depth but no poses its cameras broke, for a reason not found yet. With all inputs, more stray points remain around the pot. Each run takes about 3.5 s and 8.8 GB on one GPU.</p>
+  <p class="verdict">With everything as input, MapAnything’s cameras come closest to ARKit, but ARKit is one of its inputs, so this is agreement, not accuracy. From images only, its cameras are worse than VGGT’s, and its scale is off by a factor of 0.06–0.37. With depth but no poses, its cameras broke (cause not found). Each run takes about 3.5 s and 8.8 GB.</p>
 </div>
 
 <div class="test" id="test-7">
   <h3>Ablation 7. Astra instead of Claude</h3>
-  <p><b>Change.</b> The joint proposal (step 5) and the mass estimate (step 6) go to Astra (OpenAI’s gpt-6-astra, through Codex) instead of Claude Fable (through Claude Code). The views, prompt, answer format and lifting code are the same. Three recordings, take 4, take 5 and the first.</p>
+  <p><b>Change.</b> The joint proposal (step 5) and the mass estimate (step 6) go to Astra (OpenAI’s gpt-6-astra, through Codex) instead of Claude Fable, with the same views, prompt and code, on take 4, take 5 and the first recording.</p>
   <figure>
     <img src="media/capture-moka-pot-test-models.jpg?v=2" alt="The moka pot's points from the side and from above for take 4 and take 5, with each model's hinge drawn as a short line with dots at its ends, red for Claude Fable and blue for Astra. On both recordings the two lines nearly coincide at the top of the handle. On take 4 they are short and point along the handle; on take 5 they are longer and run across it." width="810" height="756" loading="lazy">
     <figcaption>Each model’s hinge, lifted to 3D, over the pot’s points (mm). Claude is red, Astra blue. Take 4 is above, take 5 below.</figcaption>
@@ -643,27 +636,27 @@
       <tr><td>Take 4: moving part</td><td>lid, revolute, 0–100°</td><td>lid with the knob, revolute, 0–90°</td></tr>
       <tr><td>Take 5: moving part</td><td>lid, revolute, 0–100°</td><td>lid with the knob, revolute, 0–100°</td></tr>
       <tr><td>First recording: moving part</td><td>lid, revolute, 0–100°</td><td>lid, revolute, 0–110°, no hinge marked in any view</td></tr>
-      <tr><td>The two hinges, take 4 / take 5 (where both marked one)</td><td colspan="2">axes 6° / 8.5° apart, midpoints 1.4 / 4.4 mm apart</td></tr>
+      <tr><td>The two hinges, take 4 / take 5</td><td colspan="2">axes 6° / 8.5° apart, midpoints 1.4 / 4.4 mm apart</td></tr>
       <tr><td>Time for the joint (three recordings)</td><td>3.0–6.4 min</td><td>3.0–3.3 min</td></tr>
       <tr><td>Mass: take 4 / take 5 / first</td><td>270 / 270 / 380 g, weight even</td><td>350 / 300 / 400 g, weight toward the base</td></tr>
       <tr><td>Time for the mass</td><td>0.7–1.1 min</td><td>1.3–1.9 min</td></tr>
     </tbody>
   </table></div>
-  <p class="verdict"><b>Joint.</b> Both models find the lid and a revolute joint. Where both mark a hinge, the axes are 6–9° and the midpoints about 1–4 mm apart. Astra’s joint answer took up to half as long, but it marked no hinge on the first recording, so that answer gives no hinge. Agreement is not accuracy, and the lines through the marks are unstable.</p>
+  <p class="verdict"><b>Joint.</b> Both models find the lid and a revolute joint, with hinges 6–9° and 1–4 mm apart. Astra answered up to twice as fast but marked no hinge on the first recording. Agreement is not accuracy, and the lines through the marks are unstable.</p>
   <div class="scroll"><table>
-    <thead><tr><th>Recording</th><th>Line through the marks, against the estimated rim tangent</th><th>Line length</th></tr></thead>
+    <thead><tr><th>Recording</th><th>Line through the marks, against the rim tangent</th><th>Line length</th></tr></thead>
     <tbody>
-      <tr><td>Take 4</td><td>about 64° off, close to running along the handle</td><td>about a pin’s length</td></tr>
+      <tr><td>Take 4</td><td>about 64° off, along the handle</td><td>about a pin’s length</td></tr>
       <tr><td>Take 5 and the first recording</td><td>8–15° off</td><td>28–53 mm, much longer than a pin</td></tr>
     </tbody>
   </table></div>
-  <p class="verdict">The real pin runs across the handle, tangent to the rim. The marks sit at the top of the handle, the right place, so the pipeline keeps their position and takes the axis along the rim (step 5).</p>
-  <p class="verdict"><b>Mass.</b> The models differ. Astra gives 300–400 g with the weight toward the base, which fits a moka pot’s thick boiler. Claude gives 270–380 g spread evenly, and 240–410 g for this pot across all runs. Only a scale can check either. These are single runs through two agent tools, so the times are wall times, not a benchmark.</p>
+  <p class="verdict">The real pin runs across the handle, tangent to the rim, so the pipeline keeps the marks’ position and takes the axis along the rim (step 5).</p>
+  <p class="verdict"><b>Mass.</b> Astra puts the weight toward the base, which fits a moka pot’s thick boiler. Claude gave 240–410 g across all runs. Only a scale can check either. The times are single runs, not a benchmark.</p>
 </div>
 
 <div class="test" id="test-8">
   <h3>Ablation 8. LiDAR depth in the splat training</h3>
-  <p><b>Change.</b> The splats also fit the iPhone’s LiDAR depth: the rendered depth is pulled toward the high-confidence LiDAR depth within 1.5 m, relative to the depth, with weight 0.2. Other variants ran alongside, one or two changes each. Scores are the object-mask PSNR at fitted and at ARKit held-out cameras, before the refinement of Ablation 12.</p>
+  <p><b>Change.</b> The splats also fit the LiDAR depth (weight 0.2, step 4). Other variants ran alongside, one or two changes each. Scores are object-mask PSNR at fitted and ARKit held-out cameras, before the refinement of Ablation 12.</p>
   <div class="scroll"><table>
   <thead><tr><th>Variant</th><th class="num">Fitted</th><th class="num">ARKit</th><th class="num">Gaussians</th></tr></thead>
   <tbody>
@@ -682,7 +675,7 @@
     <tr><td>+ depth 0.2, 60,000 steps</td><td colspan="3">crashed after 45 min with a singular camera matrix</td></tr>
   </tbody>
 </table></div>
-  <p>On take 5, depth at weight 0.2 gives 21.81 → 22.05 dB at fitted cameras and 16.44 → 16.49 dB at ARKit cameras. Depth + MCMC scores highest at fitted cameras, but after the cut it keeps fewer Gaussians on the pot and scores lower:</p>
+  <p>On take 5, depth 0.2 gives 21.81 → 22.05 dB (fitted) and 16.44 → 16.49 dB (ARKit). Depth + MCMC scores highest at fitted cameras, but after the cut it keeps fewer Gaussians on the pot and scores lower.</p>
   <div class="scroll"><table>
   <thead><tr><th>Cut to the object, three held-out frames</th><th class="num">Gaussians on the object</th><th class="num">PSNR</th></tr></thead>
   <tbody>
@@ -690,26 +683,26 @@
     <tr><td>Depth 0.2 and MCMC</td><td class="num">9,093</td><td class="num">12.68 dB</td></tr>
   </tbody>
 </table></div>
-  <p class="verdict">Several variants raise both scores a little. The pipeline uses depth at weight 0.2, the simplest of them, and its fused mesh has straighter walls (step B). The gains are a few tenths of a dB, and two unchanged runs differ by 0.12 dB.</p>
+  <p class="verdict">Several variants raise both scores by a few tenths of a dB, close to the 0.12 dB between two unchanged runs. The pipeline uses depth 0.2, the simplest, whose fused mesh also has straighter walls (step B).</p>
 </div>
 
 <div class="test" id="test-9">
   <h3>Ablation 9. Mesh from the masks instead of fused depth</h3>
-  <p><b>Change.</b> The mesh is carved from the object masks of all 606 frames (a visual hull), instead of fusing the splats’ rendered depth. A cell of a 1 mm grid stays if it falls inside the mask in at least 90 % of the frames that see it. Each point takes the median color of the photos that see it face on.</p>
+  <p><b>Change.</b> The mesh is carved from the masks (the visual hull of step 5) instead of fused from the splats’ rendered depth.</p>
   <figure>
     <img src="media/capture-moka-pot-mesh-overnight.jpg?v=1" alt="Three meshes of the moka pot from two sides, colored. Left, the mesh fused from the depth of splats trained without LiDAR depth: lumpy, with holes and a skirt of the table. Middle, the mesh from fused splat depth after LiDAR training: straighter walls but vertical drips and a hole in the back. Right, the visual hull: clean octagonal walls, the waist, the handle and the knob, with a smooth top." width="1410" height="929" loading="lazy">
-    <figcaption>Take 4 from two sides. Left, fused splat depth, splats trained without LiDAR depth. Middle, fused splat depth, splats trained with LiDAR depth. Right, the visual hull.</figcaption>
+    <figcaption>Take 4 from two sides. Left and middle, fused splat depth, trained without and with LiDAR depth. Right, the visual hull.</figcaption>
   </figure>
   <div class="scroll"><table>
     <thead><tr><th>Mesh method</th><th>Result</th></tr></thead>
     <tbody>
       <tr><td>Fused splat depth (before)</td><td>Drips, a hole in the back, fins on the top. Knob top at 133 mm</td></tr>
       <tr><td>Fused depth of 2DGS splats</td><td>Open3D crashed while fusing, on two machines. No mesh to compare</td></tr>
-      <tr><td>Apple Object Capture (RealityKit, on the Mac)</td><td>A mesh in 44 s, but its cameras fit ARKit with 126 mm RMS error, so it cannot be placed in the object frame</td></tr>
+      <tr><td>Apple Object Capture (RealityKit, on the Mac)</td><td>A mesh in 44 s, but its cameras are 126 mm RMS from ARKit, so it cannot be placed in the object frame</td></tr>
       <tr><td><b>Visual hull (now)</b></td><td><b>Closed, 94,056 triangles, 131 mm tall, 366 cm³, 97 s on a laptop CPU</b></td></tr>
     </tbody>
   </table></div>
-  <p>The cameras sat at about the rim’s height, so no outline can carve the space just above the rim. Depth did not carve it either:</p>
+  <p>No outline carves the space just above the rim, and depth did not carve it either.</p>
   <div class="scroll"><table>
     <thead><tr><th>Carving the hull with depth</th><th>Cells removed</th></tr></thead>
     <tbody>
@@ -718,12 +711,12 @@
       <tr><td>VGGT’s depth (6 mm margin)</td><td>2,449 (0.7 %), all at 20–105 mm, none above the rim</td></tr>
     </tbody>
   </table></div>
-  <p class="verdict">On this shiny pot the masks give a cleaner mesh than depth, judged by eye. No accuracy is measured. Reflections that the splats place behind the metal are the likely cause of the drips, but that is inferred, not measured.</p>
+  <p class="verdict">On this shiny pot the masks give a cleaner mesh than depth, judged by eye, not measured. Reflections that the splats place behind the metal likely cause the drips (inferred).</p>
 </div>
 
 <div class="test" id="test-10">
   <h3>Ablation 10. Lid cut exactly from the closed mesh</h3>
-  <p><b>Change.</b> The lid is the part of the closed hull inside a cylinder above the seam, cut by Boolean operations (manifold3d). Before, the shell was filled voxel by voxel (1.2 mm) and the lid was cut from the voxels.</p>
+  <p><b>Change.</b> Boolean operations (manifold3d) cut the lid from the closed hull, instead of from a 1.2 mm voxel fill of the shell.</p>
   <div class="scroll"><table>
     <thead><tr><th></th><th>Voxel solid (step B)</th><th>Exact cut (step C)</th></tr></thead>
     <tbody>
@@ -732,7 +725,7 @@
       <tr><td>Body and lid closed</td><td>yes</td><td>yes</td></tr>
     </tbody>
   </table></div>
-  <p>The mass model spreads 240 g over the surface as a thin shell. The two flat cut faces are not on the real pot, whose upper chamber is open under the lid.</p>
+  <p>The mass model spreads 240 g over the surface as a thin shell. The flat cut faces are not on the real pot, so they now carry no mass.</p>
   <div class="scroll"><table>
     <thead><tr><th>Mass of 240 g (Claude’s estimate)</th><th class="num">Body</th><th class="num">Lid</th></tr></thead>
     <tbody>
@@ -740,12 +733,12 @@
       <tr><td>Cut faces without mass (now)</td><td class="num">198.8 g</td><td class="num">41.2 g</td></tr>
     </tbody>
   </table></div>
-  <p class="verdict">The exact cut keeps the hull’s surface and gives two closed parts. Without mass on the flat faces the lid is 41 g, but that splits Claude’s unweighed estimate, it is not a measurement.</p>
+  <p class="verdict">The exact cut keeps the hull’s surface and gives two closed parts. The 41 g lid splits Claude’s unweighed estimate. It is not a measurement.</p>
 </div>
 
 <div class="test" id="test-11">
   <h3>Ablation 11. Shading of the cut faces and edges</h3>
-  <p><b>Change.</b> Two changes to the USD asset. First, each corner of a triangle gets a normal that averages only the faces within 60° of its own, instead of one normal per vertex. Then the flat cut faces take one color, the median of their part.</p>
+  <p><b>Change.</b> Two changes to the USD asset. Each triangle corner averages only the faces within 60° of its own normal, instead of one normal per vertex. The flat cut faces take one color, their part’s median.</p>
   <figure>
     <img src="media/capture-moka-pot-ablation-edges.jpg?v=1" alt="Close-up of the open lid and the body's top edge in Isaac Sim, without and with the fix. Without it, the lid's rim band and the body's top edge are soft and blend into the faces around them. With it, both edges are crisp." width="1182" height="766" loading="lazy">
     <figcaption>The lid’s rim band and the body’s top edge, without and with the fix.</figcaption>
@@ -762,12 +755,12 @@
       <tr><td>Normals within 60° and one color on the cut faces (now)</td><td>Plain</td><td>Sharp</td></tr>
     </tbody>
   </table></div>
-  <p class="verdict">This changes the look only. The simulator does not use normals or colors. A unit test checks the normals: a box keeps its face normals, and a sphere’s normals stay within 0.7° of the true ones.</p>
+  <p class="verdict">This changes the look only. The simulator does not use normals or colors. A unit test checks the normals (a box keeps its face normals, a sphere stays within 0.7°).</p>
 </div>
 
 <div class="test" id="test-12">
   <h3>Ablation 12. Object splats trained alone after the cut</h3>
-  <p><b>Change.</b> After the 3D cut, the kept Gaussians train 3,000 more steps alone, over a random background color, against the hull’s outline in each frame. The cameras stay fixed, and no Gaussians are added.</p>
+  <p><b>Change.</b> The kept Gaussians train alone after the cut (step 4). The cameras stay fixed, and no Gaussians are added.</p>
   <figure>
     <img src="media/capture-moka-pot-splat-refine.jpg?v=1" alt="Three held-out frames of the moka pot in three rows. Top, the photos with the background removed. Middle, the object splats before refinement, with gray streaks that fan out from the lower chamber toward the table. Bottom, the object splats after refinement, without those streaks." width="1034" height="1612" loading="lazy">
     <figcaption>Take 4, three held-out frames. Top, the photos. Middle, the object splats before refinement. Bottom, after refinement.</figcaption>
@@ -780,12 +773,12 @@
       <tr><td>Time on the RTX 5090</td><td class="num">62 s</td><td class="num">53 s</td></tr>
     </tbody>
   </table></div>
-  <p class="verdict">The refinement removes the streaks at the base and the haze around the pot. Inside the pot it gains 0.1 dB on take 4 and 1.1 dB on take 5. The web copy uses the refined Gaussians.</p>
+  <p class="verdict">The streaks at the base and the haze around the pot go. The web copy uses the refined Gaussians.</p>
 </div>
 
 <div class="test" id="test-13">
   <h3>Ablation 13. Mask holes filled, and a second recording</h3>
-  <p><b>Change.</b> rembg drops dark parts, such as the black handle, from some masks, so the vote carved a groove behind the handle along the rays through those holes (up to 3.7 mm deep, figure below). Each mask’s holes are now filled before carving. A real gap, such as the handle loop, shows as background in most views and still goes. Then take 5, another recording of the same pot, ran through the whole upload pipeline.</p>
+  <p><b>Change.</b> rembg drops dark parts, such as the black handle, from some masks, so the vote carved a groove behind the handle (up to 3.7 mm deep). Mask holes are now filled before carving, and the real gap of the handle loop still goes. Take 5, a second recording of the pot, then ran through the whole pipeline.</p>
   <figure>
     <img src="media/capture-moka-pot-ablation-maskfill.jpg?v=1" alt="The visual hull seen from the handle side, without and with the fix. Without it, a dark groove runs behind the handle. With it, the groove is filled, and red marks where the surface moved, up to 3.7 mm." width="913" height="766" loading="lazy">
     <figcaption>The visual hull from the handle side, without and with the fix. Red marks where the surface moved.</figcaption>
@@ -799,13 +792,13 @@
       <tr><td>Take 4 against take 5, largest distance</td><td class="num">25.6 mm</td><td class="num">3.3 mm</td></tr>
     </tbody>
   </table></div>
-  <p>The hulls are aligned by a turn about the vertical and a shift. Heights are 131.0 and 130.7 mm. On take 5 the splat step took 13.4 min (training 11 min, hull 57 s, refinement 53 s). The rest of the pipeline took 10.5 min by itself: Claude named the pot and proposed the lid joint (0–100°) and 250 g, and the Isaac Sim check passed with a lid of 41.9 g.</p>
-  <p class="verdict">Two recordings give the same hull within about 1 mm. This shows that the method repeats, not that the shape is right, because both hulls share the same blind spots.</p>
+  <p>Heights are 131.0 and 130.7 mm, with the hulls aligned by a turn about the vertical and a shift. Take 5’s upload took about 24 min, and its Isaac Sim check passed.</p>
+  <p class="verdict">Two recordings give the same hull within about 1 mm. That shows repeatability, not accuracy, because both hulls share the same blind spots.</p>
 </div>
 
 <div class="test" id="test-14">
   <h3>Ablation 14. Hinge moved when the lid would swing into the body</h3>
-  <p><b>Change.</b> The simulator does not collide a joint’s two parts, so the check cannot see a lid that swings into the body. The pipeline now opens the solid lid at six angles up to the end of its range and measures its overlap with the body. Above 0.1 cm³, it moves the hinge axis up or out by the smallest shift, in 1 mm steps.</p>
+  <p><b>Change.</b> The simulator does not collide a joint’s two parts, so it cannot see a lid that swings into the body. The pipeline opens the lid at six angles and measures its overlap with the body. Above 0.1 cm³, it moves the hinge up or out by the smallest shift, in 1 mm steps.</p>
   <figure>
     <img src="media/capture-moka-pot-test-hinge.jpg?v=1" alt="Two Isaac Sim frames of take 5 with the lid open. Left, with the hinge at Claude's marks, the lid's lower edge sinks behind the rim into the body. Right, with the hinge 8 mm higher, the lid rests on the rim." width="932" height="726" loading="lazy">
     <figcaption>Take 5 in Isaac Sim, lid open. Left, the hinge at Claude’s marks. Right, 8 mm higher.</figcaption>
@@ -817,12 +810,12 @@
       <tr><td>Take 5</td><td class="num">1.99 cm³</td><td>8 mm up</td><td class="num">0.04 cm³</td></tr>
     </tbody>
   </table></div>
-  <p class="verdict">On take 5, Claude’s marks put the hinge 1.8 mm under the cut, and the lid’s back corner swept into the body. The moved hinge sits at the rim’s height, where a moka pot’s pin is. The real hinge is not measured.</p>
+  <p class="verdict">On take 5, the hinge at Claude’s marks sat 1.8 mm under the cut. The moved hinge sits at the rim’s height, where a moka pot’s pin is, but the real hinge is not measured.</p>
 </div>
 
 <div class="test" id="test-15">
   <h3>Ablation 15. The visual hull on poor recordings, and SAM 2.1 masks</h3>
-  <p><b>Change.</b> The hull ran on the six meeting-room recordings (36–46 cm, low angles), first from their earlier splat runs, then on rooms 2 and 6 retrained with the current settings. Room 2 then got masks from <a href="https://arxiv.org/abs/2408.00714" rel="noopener" target="_blank">SAM 2.1</a>, tracked through the video from box prompts every 30 frames. Takes 4 and 5 got SAM 2.1 masks too.</p>
+  <p><b>Change.</b> The hull ran on six meeting-room recordings (36–46 cm, low angles), and again on rooms 2 and 6 retrained with the current settings. Room 2 and takes 4 and 5 also got <a href="https://arxiv.org/abs/2408.00714" rel="noopener" target="_blank">SAM 2.1</a> masks, tracked through the video from box prompts every 30 frames.</p>
   <figure>
     <img src="media/capture-moka-pot-test-masks.jpg?v=1" alt="Three frames of meeting room 2 in two rows, with the mask in red. Top row, rembg: the mask misses the bright lower chamber in two frames, and in the middle frame it covers part of a beach painting and not the pot's base. Bottom row, SAM 2.1: the mask covers the whole pot in all three frames and leaves out the painting." width="1074" height="612" loading="lazy">
     <figcaption>Meeting room 2, three frames, mask in red. Top, rembg. Bottom, SAM 2.1.</figcaption>
@@ -837,8 +830,8 @@
       <tr><td>Room 2, current training, SAM 2.1</td><td class="num">most of the pot carved away</td><td class="num">5 %</td></tr>
     </tbody>
   </table></div>
-  <p>On takes 4 and 5, SAM 2.1’s masks overlap rembg’s at IoU 0.96 and 0.94, and the two takes agree within 0.84 mm (0.86 mm with rembg). The retrained meeting rooms score much higher than before: 20.6 and 19.7 dB at fitted cameras.</p>
-  <p class="verdict">The hull needs good masks and consistent cameras. SAM 2.1 keeps the bright base that rembg drops and leaves out the painting, but room 2’s hull still fails, so its cameras disagree too. On takes 4 and 5 SAM 2.1 changes nothing measurable. The pipeline stays on rembg and checks that the hull holds VGGT’s points. Below 60 % at votes of 90, 75 and 60 %, it keeps the fused mesh.</p>
+  <p>On takes 4 and 5, SAM 2.1’s masks match rembg’s (IoU 0.96 and 0.94). The retrained rooms score 20.6 and 19.7 dB at fitted cameras, much higher than before.</p>
+  <p class="verdict">The hull needs good masks and consistent cameras. SAM 2.1 fixes room 2’s masks, but its hull still fails, so its cameras disagree too. The pipeline stays on rembg and keeps the fused mesh when the hull holds less than 60 % of VGGT’s points.</p>
 </div>
 
 
@@ -846,19 +839,19 @@
 <div class="scroll"><table>
   <thead><tr><th>Finding</th><th>Numbers</th><th>Where</th></tr></thead>
   <tbody>
-    <tr><td><b>The pipeline runs end to end.</b> Nothing is measured on the real pot yet, so shape, mass and motion are not checked.</td><td>Take 4 splats score 21.2 dB inside the object mask at fitted held-out cameras, 16.3 dB at ARKit cameras. The simulator drives a solid lid.</td><td>Steps 1–6</td></tr>
-    <tr><td><b>Cutting the object out after reconstruction scored higher on these recordings.</b></td><td>Splats +1.6 dB on take 4 and +2.3–2.6 dB on the first recording. VGGT’s cameras are 2.4 times closer to ARKit with full frames.</td><td><a href="#test-1">Ablations 1</a>, <a href="#test-2">2</a></td></tr>
-    <tr><td><b>On this shiny pot, the masks give a cleaner mesh than depth.</b> A visual comparison, not a measured accuracy.</td><td>The visual hull from 606 masks is closed and shows the walls, the waist, the handle and the knob. The mesh from fused splat depth has drips and holes.</td><td><a href="#test-9">Ablation 9</a></td></tr>
-    <tr><td><b>Two recordings give the same hull within about 1 mm.</b> Repeatability, not accuracy.</td><td>Take 4 and take 5: heights 131.0 and 130.7 mm, volumes 366.3 and 363.4 cm³, mean surface distance 0.86 mm.</td><td><a href="#test-13">Ablation 13</a></td></tr>
-    <tr><td><b>The LiDAR likely misses the thin black knob.</b> The real height is not measured.</td><td>The rim is at 105–107 mm in every source. Knob top: LiDAR 110 mm, VGGT 124 mm, fused splat depth 133 mm, hull 131 mm.</td><td><a href="#step-3">Step 3</a></td></tr>
-    <tr><td><b>The per-frame camera correction gave no clear gain</b> at fitted held-out cameras.</td><td>20.2 against 20.1 dB.</td><td><a href="#test-3">Ablation 3</a></td></tr>
-    <tr><td><b>Fine-tuning a mask model gave no measurable IoU gain</b> against generated masks, which have errors.</td><td>0.803 against 0.803 IoU.</td><td><a href="#test-5">Ablation 5</a></td></tr>
-    <tr><td><b>MapAnything follows the phone’s measurements more closely than VGGT.</b> It got the ARKit poses as input, so this is agreement, not accuracy.</td><td>Camera RMS after a similarity fit, three recordings: MapAnything 2.7–4.6 mm, VGGT 6.7–38 mm. MapAnything receives intrinsics, LiDAR depth and ARKit poses.</td><td><a href="#test-6">Ablation 6</a></td></tr>
-    <tr><td><b>Claude and Astra both find a revolute lid joint.</b> Their hinge marks agree on two recordings, but neither is checked against a measured hinge.</td><td>Take 4 / take 5: axes 6° / 8.5° apart, midpoints 1.4 / 4.4 mm apart. Astra marks no hinge on the first recording. The masses differ: 270–380 g against 300–400 g.</td><td><a href="#test-7">Ablation 7</a></td></tr>
-    <tr><td><b>LiDAR depth in the splat training helps a little.</b></td><td>+0.35 dB on take 4 and +0.24 dB on take 5 at fitted held-out cameras. Two unchanged runs differ by 0.12 dB.</td><td><a href="#test-8">Ablation 8</a></td></tr>
-    <tr><td><b>Training the object’s splats alone after the cut removes the streaks at the base.</b></td><td>Inside the pot +0.1 dB on take 4 and +1.1 dB on take 5. The whole frame on white gains about 7 dB.</td><td><a href="#test-12">Ablation 12</a></td></tr>
-    <tr><td><b>The simulator check cannot see a lid that swings into the body.</b></td><td>Take 5: 1.99 cm³ overlap with the hinge at Claude’s marks. Moving it 8 mm up clears it.</td><td><a href="#test-14">Ablation 14</a></td></tr>
-    <tr><td><b>The visual hull needs good masks and consistent cameras.</b></td><td>On six meeting-room recordings it keeps 0.1–114 cm³ of the pot’s 366 cm³. SAM 2.1 masks do not fix it.</td><td><a href="#test-15">Ablation 15</a></td></tr>
+    <tr><td><b>The pipeline runs end to end.</b> Shape, mass and motion are not checked on the real pot.</td><td>Splats 21.2 dB at fitted cameras, 16.3 dB at ARKit cameras. A solid lid moves in the simulator.</td><td>Steps 1–6</td></tr>
+    <tr><td><b>Cutting the object out after reconstruction scores higher.</b></td><td>Splats +1.6 to 2.6 dB. VGGT’s cameras 2.4 times closer to ARKit.</td><td><a href="#test-1">Ablations 1</a>, <a href="#test-2">2</a></td></tr>
+    <tr><td><b>On this shiny pot, the masks give a cleaner mesh than depth</b>, judged by eye.</td><td>The hull is closed. Fused splat depth has drips and holes.</td><td><a href="#test-9">Ablation 9</a></td></tr>
+    <tr><td><b>Two recordings give the same hull within about 1 mm.</b> Repeatability, not accuracy.</td><td>Heights 131.0 and 130.7 mm, volumes 366.3 and 363.4 cm³, mean surface distance 0.86 mm.</td><td><a href="#test-13">Ablation 13</a></td></tr>
+    <tr><td><b>The LiDAR likely misses the thin black knob.</b></td><td>Knob top: LiDAR 110, VGGT 124, hull 131 mm. The rim agrees within 2 mm.</td><td><a href="#step-3">Step 3</a></td></tr>
+    <tr><td><b>The camera correction gave no clear gain.</b></td><td>20.2 against 20.1 dB.</td><td><a href="#test-3">Ablation 3</a></td></tr>
+    <tr><td><b>Fine-tuning a mask model gave no measurable gain.</b></td><td>IoU 0.803 against 0.803.</td><td><a href="#test-5">Ablation 5</a></td></tr>
+    <tr><td><b>MapAnything follows the phone more closely than VGGT</b>, but the phone’s poses are an input.</td><td>Camera RMS 2.7–4.6 mm against 6.7–38 mm.</td><td><a href="#test-6">Ablation 6</a></td></tr>
+    <tr><td><b>Claude and Astra both find a revolute lid joint</b>, not checked against the real hinge.</td><td>Axes 6–9° apart. Masses 270–380 g against 300–400 g.</td><td><a href="#test-7">Ablation 7</a></td></tr>
+    <tr><td><b>LiDAR depth in the splat training helps a little.</b></td><td>+0.35 dB on take 4, +0.24 dB on take 5. Two unchanged runs differ by 0.12 dB.</td><td><a href="#test-8">Ablation 8</a></td></tr>
+    <tr><td><b>Training the object’s splats alone after the cut removes the streaks at the base.</b></td><td>+0.1 and +1.1 dB inside the pot.</td><td><a href="#test-12">Ablation 12</a></td></tr>
+    <tr><td><b>The simulator check cannot see a lid that swings into the body.</b></td><td>Take 5: 1.99 cm³ overlap, cleared by moving the hinge 8 mm up.</td><td><a href="#test-14">Ablation 14</a></td></tr>
+    <tr><td><b>The visual hull needs good masks and consistent cameras.</b></td><td>Meeting-room hulls keep 0.1–114 of the pot’s 366 cm³, also with SAM 2.1 masks.</td><td><a href="#test-15">Ablation 15</a></td></tr>
   </tbody>
 </table></div>
 <p><b>Next.</b> Measure the real pot (calipers, a scale, the hinge), then run the <a href="#sota">next ablations</a> against those measurements.</p>
@@ -868,114 +861,108 @@
 <div class="scroll"><table>
   <thead><tr><th>Limit</th><th>Details</th><th>Planned check</th></tr></thead>
   <tbody>
-    <tr><td>One object</td><td>All ablations use one moka pot. The results do not establish performance on other objects.</td><td>10–15 new recordings across objects (A1–A8)</td></tr>
-    <tr><td>The mass is not measured</td><td>The first recording’s asset used a 400 g placeholder, take 4 uses Claude’s unconfirmed 240 g. Claude gave 240, 290 and 410 g for the same pot in three runs. The inertia assumes a thin shell of even thickness.</td><td>A kitchen scale (A7)</td></tr>
+    <tr><td>One object</td><td>All ablations use one moka pot.</td><td>10–15 new recordings across objects (A1–A8)</td></tr>
+    <tr><td>The mass is not measured</td><td>Claude gave 240, 290 and 410 g for this pot in three runs. The inertia assumes a thin shell.</td><td>A kitchen scale (A7)</td></tr>
     <tr><td>The joint range is a typical value</td><td>The recordings show the lid closed only.</td><td>Measure the opening range (A6)</td></tr>
-    <tr><td>The hinge direction is a rule</td><td>The axis follows the rim at Claude’s marks. The real hinge is not measured yet (Ablation 7).</td><td>Measure the hinge (A6)</td></tr>
-    <tr><td>The mesh accuracy is not measured</td><td>The hull cannot see hollows that no outline shows, and no outline carves the space just above the rim. The bottom is flat.</td><td>Calipers, a view from above, 2DGS, MILo (A5)</td></tr>
-    <tr><td>The hull needs good masks and consistent cameras</td><td>On the meeting-room recordings rembg misses the bright base, and even with SAM 2.1 masks the hull fails the point check. The pipeline falls back to the fused mesh with its drips.</td><td>The recording rules, A4</td></tr>
+    <tr><td>The hinge direction is a rule</td><td>The axis follows the rim at Claude’s marks (Ablation 7).</td><td>Measure the hinge (A6)</td></tr>
+    <tr><td>The mesh accuracy is not measured</td><td>The hull cannot carve hollows, such as the space just above the rim. The bottom is flat.</td><td>Calipers, a view from above, 2DGS, MILo (A5)</td></tr>
+    <tr><td>The hull needs good masks and consistent cameras</td><td>The meeting-room hulls fail, even with SAM 2.1 masks. The pipeline falls back to the fused mesh.</td><td>The recording rules, A4</td></tr>
     <tr><td>The splats blur fine detail</td><td>The printed logo blurs.</td><td>PPISP, FlashSplat (A8)</td></tr>
-    <tr><td>The first recording was too close</td><td>About 17 cm, so the LiDAR helped little. Later recordings varied in distance, angle and speed, and only takes 4 and 5 pass every check.</td><td>The recording rules, A4</td></tr>
+    <tr><td>The first recording was too close</td><td>About 17 cm, so the LiDAR helped little.</td><td>The recording rules, A4</td></tr>
   </tbody>
 </table></div>
 
 <h2 id="sota">5 Next steps</h2>
-<p>Candidate methods and the next ablation for each step. MapAnything ran in Ablation 6. The other candidates are untested on these captures.</p>
+<p>Candidate methods and the next ablation for each step. Only MapAnything is tested here (Ablation 6).</p>
 <h3>1–2 Recording and its check</h3>
 <div class="scroll"><table>
   <thead><tr><th>Method</th><th>What it does, why here</th><th>Source</th><th>Code, license</th></tr></thead>
   <tbody>
-    <tr><td>Apple Object Capture, guided capture</td><td>On the phone. Picks sharp frames, warns about speed, distance and light, and shows which sides are missing.</td><td><a href="https://developer.apple.com/videos/play/wwdc2023/10191/" rel="noopener" target="_blank">WWDC23 “Meet Object Capture for iOS”</a>, June 2023</td><td>Apple RealityKit, iPhone 12 Pro and later, USDZ out</td></tr>
-    <tr><td>Object-centerd capture guidance</td><td>Live coverage of the view directions on a sphere around the object, from above and below too. Fewer images than free capture.</td><td><a href="https://arxiv.org/abs/2604.19216" rel="noopener" target="_blank">arXiv 2604.19216</a>, April 2026</td><td>No code found</td></tr>
-    <tr><td>FisherRF</td><td>Picks the frames that add the most information to the splats, and flags parts that no frame covers well.</td><td><a href="https://arxiv.org/abs/2311.17874" rel="noopener" target="_blank">arXiv 2311.17874</a>, November 2023</td><td>Code, Inria license (non-commercial)</td></tr>
+    <tr><td>Apple Object Capture, guided capture</td><td>On the phone. Picks sharp frames, warns about speed, distance and light, and shows missing sides.</td><td><a href="https://developer.apple.com/videos/play/wwdc2023/10191/" rel="noopener" target="_blank">WWDC23 “Meet Object Capture for iOS”</a></td><td>Apple RealityKit, iPhone 12 Pro and later, USDZ out</td></tr>
+    <tr><td>Object-centered capture guidance</td><td>Shows live which view directions around the object are covered.</td><td><a href="https://arxiv.org/abs/2604.19216" rel="noopener" target="_blank">arXiv 2604.19216</a></td><td>No code found</td></tr>
+    <tr><td>FisherRF</td><td>Picks the most informative frames and flags poorly covered parts.</td><td><a href="https://arxiv.org/abs/2311.17874" rel="noopener" target="_blank">arXiv 2311.17874</a></td><td>Inria, non-commercial</td></tr>
   </tbody>
 </table></div>
-<p><b>Next ablation.</b> About 12 takes on purpose (20, 25, 35, 45 cm × 15, 30, 45°) of the pot and two other objects. First define “usable” (size within 3 % of a caliper, PSNR at least 20 dB), then score how well each check predicts it (A4).</p>
+<p><b>Next ablation.</b> About 12 takes on purpose (20–45 cm, 15–45°) of the pot and two other objects. Define “usable” (size within 3 % of a caliper, PSNR at least 20 dB), then score how well each check predicts it (A4).</p>
 <h3>3 Shape and scale</h3>
 <div class="scroll"><table>
   <thead><tr><th>Method</th><th>What it does, why here</th><th>Source</th><th>Code, license</th></tr></thead>
   <tbody>
-    <tr><td>MapAnything</td><td>Takes the phone’s intrinsics, depth and poses, and returns metric depth and cameras. Already in Ablation 6.</td><td><a href="https://arxiv.org/abs/2509.13414" rel="noopener" target="_blank">arXiv 2509.13414</a>, September 2025, 3DV 2026</td><td>Apache-2.0 (code and the apache weights)</td></tr>
-    <tr><td>Prompt Depth Anything</td><td>Uses the iPhone’s LiDAR depth as a prompt and returns sharp metric depth.</td><td><a href="https://arxiv.org/abs/2412.14015" rel="noopener" target="_blank">arXiv 2412.14015</a>, December 2024, CVPR 2025</td><td>Apache-2.0</td></tr>
-    <tr><td>Depth Anything 3</td><td>Depth and cameras from any number of views. Can take known poses. Has a metric model.</td><td><a href="https://arxiv.org/abs/2511.10647" rel="noopener" target="_blank">arXiv 2511.10647</a>, November 2025</td><td>Code Apache-2.0, metric model Apache-2.0, largest model CC BY-NC</td></tr>
-    <tr><td>VGGT-Ω</td><td>VGGT’s successor. Images only, no metric scale, so less useful when the phone gives poses and depth.</td><td><a href="https://arxiv.org/abs/2605.15195" rel="noopener" target="_blank">arXiv 2605.15195</a>, May 2026, CVPR 2026</td><td>FAIR non-commercial</td></tr>
+    <tr><td>MapAnything</td><td>Uses the phone’s intrinsics, depth and poses for metric output (Ablation 6).</td><td><a href="https://arxiv.org/abs/2509.13414" rel="noopener" target="_blank">arXiv 2509.13414</a>, 3DV 2026</td><td>Apache-2.0</td></tr>
+    <tr><td>Prompt Depth Anything</td><td>Uses the iPhone’s LiDAR depth as a prompt and returns sharp metric depth.</td><td><a href="https://arxiv.org/abs/2412.14015" rel="noopener" target="_blank">arXiv 2412.14015</a>, CVPR 2025</td><td>Apache-2.0</td></tr>
+    <tr><td>Depth Anything 3</td><td>Depth and cameras from any number of views. Can take known poses. Has a metric model.</td><td><a href="https://arxiv.org/abs/2511.10647" rel="noopener" target="_blank">arXiv 2511.10647</a></td><td>Apache-2.0, largest model CC BY-NC</td></tr>
+    <tr><td>VGGT-Ω</td><td>VGGT’s successor. Images only, no metric scale.</td><td><a href="https://arxiv.org/abs/2605.15195" rel="noopener" target="_blank">arXiv 2605.15195</a>, CVPR 2026</td><td>FAIR non-commercial</td></tr>
   </tbody>
 </table></div>
-<p><b>Next ablation.</b> Measure the pot once with calipers (height, boiler diameter, handle to spout, lid). Four arms: VGGT with the fit (now), MapAnything with depth and poses, LiDAR fusion alone, and Prompt Depth Anything fused along the ARKit poses. Score the size error in mm. Agreement with ARKit is not the score, because ARKit is an input to three arms (A1).</p>
+<p><b>Next ablation.</b> Compare VGGT with the fit (now), MapAnything with depth and poses, LiDAR fusion alone, and Prompt Depth Anything by size error against calipers, not by agreement with ARKit (A1).</p>
 <h3>4 Gaussian splats and the cut</h3>
 <div class="scroll"><table>
   <thead><tr><th>Method</th><th>What it does, why here</th><th>Source</th><th>Code, license</th></tr></thead>
   <tbody>
-    <tr><td>PPISP</td><td>Per-frame exposure, vignetting and color, predicted for new views. Targets the iPhone’s auto-exposure on shiny metal. In gsplat.</td><td><a href="https://arxiv.org/abs/2601.18336" rel="noopener" target="_blank">arXiv 2601.18336</a>, January 2026, CVPR 2026</td><td>Apache-2.0</td></tr>
-    <tr><td>3DGUT</td><td>Handles rolling shutter and distorted cameras. In gsplat, exports to Isaac Sim.</td><td><a href="https://arxiv.org/abs/2412.12507" rel="noopener" target="_blank">arXiv 2412.12507</a>, December 2024, CVPR 2025</td><td>Apache-2.0</td></tr>
-    <tr><td>Ref-Gaussian</td><td>For reflective objects. Physically based rendering with inter-reflection, on flat Gaussians.</td><td><a href="https://arxiv.org/abs/2412.19282" rel="noopener" target="_blank">arXiv 2412.19282</a>, December 2024, ICLR 2025</td><td>MIT</td></tr>
-    <tr><td>FlashSplat</td><td>Puts 2D masks onto the Gaussians with an optimal assignment that works with noisy masks.</td><td><a href="https://arxiv.org/abs/2409.08270" rel="noopener" target="_blank">arXiv 2409.08270</a>, September 2024, ECCV 2024</td><td>Inria license (non-commercial)</td></tr>
-    <tr><td>SAM 2.1, SAM 3.1</td><td>Masks tracked through the video from one click (SAM 2.1) or the words “moka pot” (SAM 3.1), consistent from frame to frame.</td><td><a href="https://arxiv.org/abs/2408.00714" rel="noopener" target="_blank">arXiv 2408.00714</a>, August 2024, <a href="https://arxiv.org/abs/2511.16719" rel="noopener" target="_blank">arXiv 2511.16719</a>, November 2025</td><td>SAM 2 Apache-2.0, SAM 3 SAM license with gated weights</td></tr>
-    <tr><td>BiRefNet</td><td>High-resolution masks of thin parts, such as the knob and handle that rembg loses.</td><td><a href="https://arxiv.org/abs/2401.03407" rel="noopener" target="_blank">arXiv 2401.03407</a>, January 2024</td><td>MIT</td></tr>
+    <tr><td>PPISP</td><td>Per-frame exposure, vignetting and color, for the iPhone’s auto-exposure on shiny metal. In gsplat.</td><td><a href="https://arxiv.org/abs/2601.18336" rel="noopener" target="_blank">arXiv 2601.18336</a>, CVPR 2026</td><td>Apache-2.0</td></tr>
+    <tr><td>3DGUT</td><td>Handles rolling shutter and distorted cameras. In gsplat, exports to Isaac Sim.</td><td><a href="https://arxiv.org/abs/2412.12507" rel="noopener" target="_blank">arXiv 2412.12507</a>, CVPR 2025</td><td>Apache-2.0</td></tr>
+    <tr><td>Ref-Gaussian</td><td>Physically based rendering for reflective objects.</td><td><a href="https://arxiv.org/abs/2412.19282" rel="noopener" target="_blank">arXiv 2412.19282</a>, ICLR 2025</td><td>MIT</td></tr>
+    <tr><td>FlashSplat</td><td>Assigns 2D masks to the Gaussians, robust to noisy masks.</td><td><a href="https://arxiv.org/abs/2409.08270" rel="noopener" target="_blank">arXiv 2409.08270</a>, ECCV 2024</td><td>Inria, non-commercial</td></tr>
+    <tr><td>SAM 2.1, SAM 3.1</td><td>Masks tracked through the video from one click (SAM 2.1) or the words “moka pot” (SAM 3.1).</td><td><a href="https://arxiv.org/abs/2408.00714" rel="noopener" target="_blank">arXiv 2408.00714</a>, <a href="https://arxiv.org/abs/2511.16719" rel="noopener" target="_blank">arXiv 2511.16719</a></td><td>SAM 2 Apache-2.0, SAM 3 gated weights</td></tr>
+    <tr><td>BiRefNet</td><td>Sharp masks of thin parts, such as the knob that rembg loses.</td><td><a href="https://arxiv.org/abs/2401.03407" rel="noopener" target="_blank">arXiv 2401.03407</a></td><td>MIT</td></tr>
   </tbody>
 </table></div>
-<p><b>Next ablation.</b> One change at a time on take 4 and take 5. Add PPISP, add 3DGUT, use Ref-Gaussian instead of 3DGS, and use FlashSplat with SAM 2.1 masks instead of the vote with rembg. Score PSNR, SSIM and LPIPS inside 30 hand-labeled masks, at the phone’s own cameras and after fitting them. Two unchanged runs give the spread (A3, A8).</p>
+<p><b>Next ablation.</b> Add PPISP, 3DGUT, Ref-Gaussian, or FlashSplat with SAM 2.1 masks, one at a time on takes 4 and 5, scored inside 30 hand-labeled masks (A3, A8).</p>
 <h3>5 Mesh and lid joint</h3>
 <div class="scroll"><table>
   <thead><tr><th>Method</th><th>What it does, why here</th><th>Source</th><th>Code, license</th></tr></thead>
   <tbody>
-    <tr><td>2DGS (gsplat version)</td><td>Flat Gaussians with consistent depth and normals give cleaner fused meshes.</td><td><a href="https://arxiv.org/abs/2403.17888" rel="noopener" target="_blank">arXiv 2403.17888</a>, March 2024</td><td>gsplat version Apache-2.0 (original Inria, non-commercial)</td></tr>
-    <tr><td>MILo</td><td>Builds the mesh during training, with few vertices.</td><td><a href="https://arxiv.org/abs/2506.24096" rel="noopener" target="_blank">arXiv 2506.24096</a>, June 2025</td><td>Custom license (Inria style)</td></tr>
-    <tr><td>Particulate</td><td>Takes one closed mesh and returns its parts, joints and limits in about 10 s. The same setting as here.</td><td><a href="https://arxiv.org/abs/2512.11798" rel="noopener" target="_blank">arXiv 2512.11798</a>, December 2025, CVPR 2026</td><td>Code Apache-2.0, weights CC BY 4.0 (model card)</td></tr>
-    <tr><td>Articulate-Anything</td><td>A language model writes the joint model, but swaps in a library mesh instead of the scan.</td><td><a href="https://arxiv.org/abs/2410.13882" rel="noopener" target="_blank">arXiv 2410.13882</a>, October 2024, ICLR 2025</td><td>Code public, no license file</td></tr>
+    <tr><td>2DGS (gsplat version)</td><td>Flat Gaussians for cleaner fused meshes.</td><td><a href="https://arxiv.org/abs/2403.17888" rel="noopener" target="_blank">arXiv 2403.17888</a></td><td>gsplat Apache-2.0</td></tr>
+    <tr><td>MILo</td><td>Builds the mesh during training, with few vertices.</td><td><a href="https://arxiv.org/abs/2506.24096" rel="noopener" target="_blank">arXiv 2506.24096</a></td><td>Inria-style license</td></tr>
+    <tr><td>Particulate</td><td>Returns the parts, joints and limits of one closed mesh in about 10 s, the setting here.</td><td><a href="https://arxiv.org/abs/2512.11798" rel="noopener" target="_blank">arXiv 2512.11798</a>, CVPR 2026</td><td>Apache-2.0, weights CC BY 4.0</td></tr>
+    <tr><td>Articulate-Anything</td><td>A language model writes the joint model, but uses a library mesh, not the scan.</td><td><a href="https://arxiv.org/abs/2410.13882" rel="noopener" target="_blank">arXiv 2410.13882</a>, ICLR 2025</td><td>No license file</td></tr>
   </tbody>
 </table></div>
-<p><b>Next ablation.</b> Measure the real hinge (the pin’s ends against the rim and handle, the opening range). On four recordings, compare Claude’s marks with a fitted line, Claude’s marks with the rim rule (now) and Particulate on the same mesh. Score the axis angle error, the pivot distance, the range error and the lid faces against hand-labeled ones. Also score the visual hull (now), 2DGS and MILo against the caliper (A5, A6).</p>
+<p><b>Next ablation.</b> Measure the real hinge. On four recordings, compare Claude’s marks (with a fitted line or the rim rule, now) and Particulate, and score the hull, 2DGS and MILo against calipers (A5, A6).</p>
 <h3>6 Physics check</h3>
 <div class="scroll"><table>
   <thead><tr><th>Method</th><th>What it does, why here</th><th>Source</th><th>Code, license</th></tr></thead>
   <tbody>
-    <tr><td>PhysQuantAgent</td><td>A vision-language model estimates mass from iPhone LiDAR video, helped by visual prompts. About 300 objects weighed.</td><td><a href="https://arxiv.org/abs/2603.16958" rel="noopener" target="_blank">arXiv 2603.16958</a>, March 2026</td><td>Code and data public, no license file</td></tr>
-    <tr><td>Gen2Physics</td><td>Splits a mesh into materials, decides solid or hollow, and gives closed parts. Would replace the thin-shell guess.</td><td><a href="https://arxiv.org/abs/2608.23869" rel="noopener" target="_blank">arXiv 2608.23869</a>, August 2026</td><td>No code found</td></tr>
-    <tr><td>NeRF2Physics</td><td>Mass and friction from language-embedded features. The older baseline.</td><td><a href="https://arxiv.org/abs/2404.04242" rel="noopener" target="_blank">arXiv 2404.04242</a>, April 2024, CVPR 2024</td><td>MIT</td></tr>
+    <tr><td>PhysQuantAgent</td><td>A vision-language model estimates mass from iPhone LiDAR video. About 300 weighed objects.</td><td><a href="https://arxiv.org/abs/2603.16958" rel="noopener" target="_blank">arXiv 2603.16958</a></td><td>Public, no license file</td></tr>
+    <tr><td>Gen2Physics</td><td>Materials, solid or hollow, and closed parts from a mesh. Would replace the thin-shell guess.</td><td><a href="https://arxiv.org/abs/2608.23869" rel="noopener" target="_blank">arXiv 2608.23869</a></td><td>No code found</td></tr>
+    <tr><td>NeRF2Physics</td><td>Mass and friction from language-embedded features. The older baseline.</td><td><a href="https://arxiv.org/abs/2404.04242" rel="noopener" target="_blank">arXiv 2404.04242</a>, CVPR 2024</td><td>MIT</td></tr>
     <tr><td>CoACD, SimReady Foundation</td><td>The standard convex decomposition, and NVIDIA’s checklist for a simulation asset.</td><td><a href="https://arxiv.org/abs/2205.02961" rel="noopener" target="_blank">arXiv 2205.02961</a>, SIGGRAPH 2022, <a href="https://github.com/NVIDIA/simready-foundation" rel="noopener" target="_blank">simready-foundation</a></td><td>MIT, Apache-2.0</td></tr>
   </tbody>
 </table></div>
-<p><b>Next ablation.</b> Weigh the pot. Run Claude Fable, Astra, and Claude with PhysQuantAgent-style prompts (scale axes, a cross-section) five times each on three recordings. Score the error in % and the spread between runs. Then film the lid falling shut at 240 fps and compare it with the simulator, with thin-shell and solid inertia (A7).</p>
+<p><b>Next ablation.</b> Weigh the pot. Run Claude, Astra and PhysQuantAgent-style prompts five times each on three recordings, and score the error and the spread. Film the lid falling shut at 240 fps and compare it with the simulator, with thin-shell and solid inertia (A7).</p>
 
 <h3>Two-week plan</h3>
-<p>Each ablation changes one step. They need 10–15 new recordings of objects with moving parts (drawers, cabinet doors, lids), filmed from 30–60 cm. They also need hand measurements (calipers, a scale, hinge position and range).</p>
+<p>Each ablation changes one step. They need 10–15 new recordings of objects with moving parts (drawers, cabinet doors, lids) from 30–60 cm, and hand measurements (calipers, a scale, the hinge).</p>
 <div class="scroll"><table>
   <thead><tr><th>#</th><th>Change</th><th>Score</th><th>Why</th></tr></thead>
   <tbody>
-    <tr><td>A1</td><td>VGGT → MapAnything with ARKit poses and LiDAR depth as input, → Depth Anything 3</td><td>Size error against calipers, camera error against ARKit with and without scale</td><td>Agreement with ARKit is not an independent accuracy check. Compare dimensions with caliper measurements</td></tr>
-    <tr><td>A2</td><td>Frames given to VGGT: 8, 16, 24, 48</td><td>Camera error, points on the object, time and GPU memory</td><td>We chose 24 frames to fit GPU memory. We did not test whether that count gives the best result</td></tr>
-    <tr><td>A3</td><td>Masks: rembg vs SAM 2 vs the F1 fine-tuned model</td><td>IoU on 30 hand-labeled frames, splat PSNR, camera error</td><td>Thin dark parts fade in the masks, and F1 scores against 3D masks only</td></tr>
-    <tr><td>A4</td><td>Capture distance and angle, on purpose: 20, 25, 35, 45 cm, 15, 30, 45°</td><td>Share of depth in the LiDAR’s range, camera error, size error, splat PSNR</td><td>The recordings so far point to about 25 cm and 25–45°, but changed several things at once</td></tr>
-    <tr><td>A5</td><td>Mesh: visual hull (now) vs fused splat depth vs 2DGS (gsplat), MILo, DN-Splatter, and a view from above for the top</td><td>Chamfer distance and F-score at 5 mm against a reference scan, size against calipers, closed collision mesh or not</td><td>The mesh is the roughest output (step 5)</td></tr>
+    <tr><td>A1</td><td>VGGT → MapAnything with ARKit and LiDAR input → Depth Anything 3</td><td>Size error against calipers, camera error against ARKit</td><td>Agreement with ARKit is not accuracy</td></tr>
+    <tr><td>A2</td><td>Frames given to VGGT: 8, 16, 24, 48</td><td>Camera error, points on the object, time and GPU memory</td><td>24 frames fit the GPU memory, but the count is not tested</td></tr>
+    <tr><td>A3</td><td>Masks: rembg vs SAM 2 vs the F1 fine-tuned model</td><td>IoU on 30 hand-labeled frames, splat PSNR, camera error</td><td>Thin dark parts fade in the masks</td></tr>
+    <tr><td>A4</td><td>Capture distance and angle, on purpose: 20, 25, 35, 45 cm, 15, 30, 45°</td><td>Share of depth in the LiDAR’s range, camera error, size error, splat PSNR</td><td>The recordings so far changed several things at once</td></tr>
+    <tr><td>A5</td><td>Mesh: visual hull (now) vs fused splat depth, 2DGS, MILo, DN-Splatter, plus a view from above</td><td>Chamfer distance and F-score at 5 mm against a reference scan, size against calipers</td><td>The mesh is the roughest output (step 5)</td></tr>
     <tr><td>A6</td><td>Joints: Claude with 1, 2, 4, 8 views vs Particulate on the same mesh</td><td>Axis angle error, pivot distance, range error against measured hinges</td><td>The joint range is a guess, and the axis was never measured</td></tr>
     <tr><td>A7</td><td>Mass: placeholder vs weighed vs NeRF2Physics estimate, thin shell vs solid inertia</td><td>Mass error, lid motion in Isaac Sim against a video of the real lid</td><td>The simulator check proves consistency, not realism</td></tr>
-    <tr><td>A8</td><td>The 3D cut: rembg masks voted onto the Gaussians (now) vs <a href="https://arxiv.org/abs/2409.08270" rel="noopener" target="_blank">FlashSplat</a> with SAM 2.1 masks vs a loss inside the mask only</td><td>PSNR, SSIM, LPIPS inside hand-labeled masks, floaters around the object, streaks at the base</td><td>Ablation 1: cutting out after scores 1.6–2.6 dB higher, and the simple cut leaves streaks at the base</td></tr>
+    <tr><td>A8</td><td>The 3D cut: rembg masks voted onto the Gaussians (now) vs <a href="https://arxiv.org/abs/2409.08270" rel="noopener" target="_blank">FlashSplat</a> with SAM 2.1 masks vs a loss inside the mask only</td><td>PSNR, SSIM, LPIPS inside hand-labeled masks, floaters, streaks</td><td>The simple cut leaves streaks at the base (Ablations 1, 12)</td></tr>
   </tbody>
 </table></div>
-<p>For the planned ablations, report the relevant metrics that published work uses:</p>
-<ul>
-  <li>camera error (ATE), aligned with and without scale,</li>
-  <li>held-out PSNR, SSIM and LPIPS inside the object mask,</li>
-  <li>Chamfer distance and F-score against a reference,</li>
-  <li>mask IoU, joint axis angle error, pivot error and mass error.</li>
-</ul>
+<p>Report the metrics of published work: ATE, PSNR, SSIM, LPIPS, Chamfer distance, F-score, IoU, and joint and mass errors.</p>
 
 <h3>Fine-tuning studies</h3>
-<p>Three steps use a model that could learn from captures like these. F1 ran (Ablation 5). F2 and F3 are designed and need data.</p>
+<p>Three models could learn from captures like these. F1 ran (Ablation 5). F2 and F3 need data.</p>
 <div class="scroll"><table>
   <thead><tr><th>Study</th><th>What is trained</th><th>Training signal</th><th>Score</th><th>State</th></tr></thead>
   <tbody>
-    <tr><td><b>F1 Masks</b></td><td>RMBG-1.4 (IS-Net architecture)</td><td>Masks projected from another recording’s 3D result into many views</td><td>IoU against the test recording’s 3D masks, next against hand-labeled frames</td><td>Done on one object. No measurable gain (Ablation 5)</td></tr>
-    <tr><td><b>F2 Shape and scale</b></td><td>VGGT-1B camera and depth heads (backbone frozen, VGGT’s own training code)</td><td>Metric labels from the phone’s ARKit poses and LiDAR depth</td><td>Camera error against ARKit and depth error against LiDAR, on held-out recordings</td><td>Designed. Needs about 20–50 recordings, or MultiScan (phone LiDAR, ARKit poses, part labels)</td></tr>
-    <tr><td><b>F3 Joints</b></td><td>A joint predictor (axis, pivot, type) from points or images</td><td>PartNet-Mobility, 2,346 objects with joint labels</td><td>Axis angle error, pivot distance, type accuracy, against the Claude proposal and Particulate</td><td>Designed. Data access by request (non-commercial terms)</td></tr>
+    <tr><td><b>F1 Masks</b></td><td>RMBG-1.4 (IS-Net architecture)</td><td>Masks from another recording’s 3D result</td><td>IoU against 3D masks, next against hand-labeled frames</td><td>Done on one object. No measurable gain (Ablation 5)</td></tr>
+    <tr><td><b>F2 Shape and scale</b></td><td>VGGT-1B camera and depth heads (backbone frozen)</td><td>Metric labels from the phone’s ARKit poses and LiDAR depth</td><td>Camera and depth error on held-out recordings</td><td>Needs 20–50 recordings, or MultiScan (phone LiDAR, ARKit poses, part labels)</td></tr>
+    <tr><td><b>F3 Joints</b></td><td>A joint predictor (axis, pivot, type) from points or images</td><td>PartNet-Mobility, 2,346 objects with joint labels</td><td>Axis, pivot and type error, against Claude and Particulate</td><td>Data by request (non-commercial)</td></tr>
   </tbody>
 </table></div>
 
 
 <h2 id="try-it">Try it</h2>
 <div id="try" data-api="https://receive-promote-zoloft-underwear.trycloudflare.com">
-<p>Record an object with the free <a href="https://apps.apple.com/us/app/stray-scanner/id1557051662" rel="noopener" target="_blank">Stray Scanner</a> app (<a href="https://github.com/strayrobots/scanner" rel="noopener" target="_blank">open source</a>) on an iPhone or iPad Pro with LiDAR. Export the recording as a zip and drop it here. The pipeline runs all six steps, the Isaac Sim check included, in about 25 minutes. It takes one upload at a time and returns a page with every step.</p>
+<p>Record an object with the free <a href="https://apps.apple.com/us/app/stray-scanner/id1557051662" rel="noopener" target="_blank">Stray Scanner</a> app (<a href="https://github.com/strayrobots/scanner" rel="noopener" target="_blank">open source</a>) on an iPhone or iPad Pro with LiDAR, export a zip and drop it here. The pipeline runs all six steps in about 25 minutes, one upload at a time, and returns a page with every step.</p>
 <p><b>How to record.</b> Follow the <a href="#step-1">rules in step 1</a>.</p>
 <p id="try-offline" class="note" hidden>The processing server is offline. It runs on Pavel’s computer. Try again later.</p>
 <div id="try-online" hidden>
