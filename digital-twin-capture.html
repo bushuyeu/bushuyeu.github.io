@@ -259,8 +259,12 @@
 <h2 id="overnight">Steps to the current asset</h2>
 <p>How the pot’s look and its lid changed, step by step. Each frame below is the Isaac Sim check of take 4 at the same moment, with the lid open. Each step is a test further down. Nothing is checked against the real pot yet.</p>
 <figure>
-  <img src="media/capture-moka-pot-steps-isaac.jpg?v=2" alt="Six frames of the moka pot in Isaac Sim with the lid open, in a grid of three by two, labeled A to F. A, fused depth and a thin lid: a crumpled shell with holes and a ragged sheet for a lid. B, depth training and a voxel lid: straighter walls but drips, and a lumpy lid. C, visual hull and exact lid: a clean pot body and a solid disc with the knob, with fan-shaped shading on the flat cut faces. D, sharp edges: a crisp rim, fans still on the cut faces. E, plain cut faces. F, mask holes filled: the same as E, the asset on this page now." width="1443" height="1490" loading="lazy">
-  <figcaption>Take 4 in Isaac Sim, lid open, after each step. F is the asset on this page now.</figcaption>
+  <img src="media/capture-moka-pot-steps-isaac.jpg?v=3" alt="Six frames of the moka pot in Isaac Sim with the lid open, in a grid of three by two, labeled A to F. A, fused depth and a thin lid: a crumpled shell with holes and a ragged sheet for a lid. B, depth training and a voxel lid: straighter walls but drips, and a lumpy lid. C, visual hull and exact lid: a clean pot body and a solid disc with the knob, with fan-shaped shading on the flat cut faces. D, sharp edges: a crisp rim, fans still on the cut faces. E, plain cut faces. F, mask holes filled: the same as E, the asset on this page now." width="1443" height="1490" loading="lazy">
+  <figcaption>Take 4 in Isaac Sim, lid open, after each step. Red boxes in D–F mark what changed from the panel before. F is the asset on this page now.</figcaption>
+</figure>
+<figure>
+  <img src="media/capture-moka-pot-steps-closeup.jpg?v=1" alt="Close-ups in three rows. Row one, C and D: the lid's rim band and the body's top edge are soft in C and crisp in D. Row two, D and E: the flat cut faces of the lid and the body show fan-shaped streaks of light in D and are plain in E. Row three, E and F, on the mesh seen from the handle side: in E a dark groove runs behind the handle; in F it is filled, and red marks where the surface moved, up to 3.7 mm." width="1182" height="2446" loading="lazy">
+  <figcaption>Close-ups of steps D to F. Top, the edges sharpen. Middle, the cut faces go plain. Bottom, on the mesh, the groove behind the handle fills (red, up to 3.7 mm).</figcaption>
 </figure>
 <div class="scroll"><table>
   <thead><tr><th>Step</th><th>Change</th><th>Result</th><th>Test</th></tr></thead>
@@ -269,7 +273,7 @@
     <tr><td>B → C</td><td>The mesh is carved from the object masks (visual hull). The lid is cut exactly from it</td><td>Clean walls, waist, handle and knob. A solid lid with the knob</td><td><a href="#test-9">9</a>, <a href="#test-10">10</a></td></tr>
     <tr><td>C → D</td><td>Edges sharper than 60° keep their shading</td><td>A crisp rim. Fans of light remain on the cut faces</td><td><a href="#test-11">11</a></td></tr>
     <tr><td>D → E</td><td>The cut faces take one color</td><td>Plain cut faces</td><td><a href="#test-11">11</a></td></tr>
-    <tr><td>E → F</td><td>Holes in the masks are filled before carving</td><td>No dent at the logo (+4.7 cm³)</td><td><a href="#test-13">13</a></td></tr>
+    <tr><td>E → F</td><td>Holes in the masks are filled before carving</td><td>The groove behind the handle fills (+4.7 cm³)</td><td><a href="#test-13">13</a></td></tr>
   </tbody>
 </table></div>
 <p><b>Not visible in the frames.</b> The splats on the web train alone after the cut (<a href="#test-12">Test 12</a>). Take 5 runs the whole pipeline and gives the same shape within about 1 mm (<a href="#test-13">Test 13</a>). The hinge moves when the lid would swing into the body (<a href="#test-14">Test 14</a>). On poor recordings the pipeline keeps the older mesh (<a href="#test-15">Test 15</a>).</p>
@@ -402,7 +406,7 @@
     </div>
     <div class="step__text">
       <h3><span class="step__n">4</span> Mesh and lid joint</h3>
-      <p><b>Mesh.</b> The masks give the shape, not the depth. The pipeline carves a 1 mm grid with the object masks of all 606 frames. A cell stays if it falls inside the mask in at least 90 % of the frames that see it (a visual hull). Holes inside a mask, such as the dark logo that rembg drops, are filled first. Each point takes the median color of the photos that see it face on. The mesh is closed, 94,056 triangles and 131 mm tall, and takes 97 s on a laptop CPU. The splats’ fused depth was wrong on the shiny metal (drips and holes, <a href="#test-9">Test 9</a>).</p>
+      <p><b>Mesh.</b> The masks give the shape, not the depth. The pipeline carves a 1 mm grid with the object masks of all 606 frames. A cell stays if it falls inside the mask in at least 90 % of the frames that see it (a visual hull). Holes inside a mask, such as dark parts that rembg drops, are filled first. Each point takes the median color of the photos that see it face on. The mesh is closed, 94,056 triangles and 131 mm tall, and takes 97 s on a laptop CPU. The splats’ fused depth was wrong on the shiny metal (drips and holes, <a href="#test-9">Test 9</a>).</p>
       <p class="aside">The hull is an outer bound. It cannot see hollows that no outline shows. No camera looked down on the lid, so no outline carves the space just above the rim. The LiDAR, the fused splat depth and VGGT do not show that space as empty either. No camera sees the bottom, so it is flat.</p>
       <p><b>Joint.</b> Claude (Fable, through Claude Code) marks the ends of the hinge pin and the seam of the lid on four views. VGGT’s depth lifts the marks to 3D. The lid is the part of the closed mesh inside a cylinder above the seam (16,674 triangles), cut by Boolean operations into a solid piece with a flat underside. The simulator does not collide the lid with the body, so the pipeline checks the opening itself. If the lid would swing into the body, the hinge moves out or up by the smallest shift that clears it (take 4: none, take 5: 8 mm up). The hinge (red) sits at Claude’s marks and runs along the rim, because on take 4 the line through the marks is about 64° off the rim tangent (<a href="#test-7">Test 7</a>). Claude proposes a revolute lid joint, 0–95°. The range is a typical value, because the recording shows the lid closed only.</p>
     </div>
@@ -754,7 +758,7 @@
 
 <div class="test" id="test-13">
   <h3>Test 13. Mask holes filled, and a second recording</h3>
-  <p><b>Change.</b> rembg drops the dark logo from some masks, so the vote carved a dent along the rays through those holes. Each mask’s holes are now filled before carving. A real gap, such as the handle loop, shows as background in most views and still goes. Then take 5, another recording of the same pot, ran through the whole upload pipeline.</p>
+  <p><b>Change.</b> rembg drops dark parts, such as the black handle, from some masks, so the vote carved a groove behind the handle along the rays through those holes (up to 3.7 mm deep, close-up at the top). Each mask’s holes are now filled before carving. A real gap, such as the handle loop, shows as background in most views and still goes. Then take 5, another recording of the same pot, ran through the whole upload pipeline.</p>
   <div class="scroll"><table>
     <thead><tr><th>Visual hull</th><th class="num">Holes in the masks</th><th class="num">Holes filled (now)</th></tr></thead>
     <tbody>
