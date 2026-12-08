@@ -13,7 +13,7 @@ The arrows follow the capture app's data flow (haw-ai-i/heco, digital-twins/capt
   joints.py        keyframe views (Claude) + keyframes.npz + mesh     -> joint.json (hinge, lid cut)
   mass.py          keyframe views (Claude) + mesh size                -> mass estimate
   physics.py       mesh + joint.json + mass                           -> USD asset, Isaac Sim gate, clip
-  web_export.py / vr_serve.py: mesh split by the joint + splats      -> 3D views on the page, VR headset, gallery
+  web_export.py / vr_serve.py: mesh split by the joint + splats      -> 3D views on the page, VR headset
 Text is measured with the system font (SF Pro), so every label wraps inside its box; the script stops if one does not fit.
 Colours come from the site's tokens (classes styled in the page's <style> block), so both themes work.
 """
@@ -36,7 +36,7 @@ NODES = {
     "asset":  (6, "Physics check", "Mesh, joint and mass as a USD asset; Isaac Sim tests it", "#step-6", "step"),
     "out":    (None, "Results", None, None, "out"),
 }
-OUT_LINKS = [("3D views below", "#pipeline"), ("VR headset", "/digital-twin-capture-vr"), ("Gallery", "#gallery")]
+OUT_LINKS = [("3D views below", "#pipeline"), ("VR headset", "/digital-twin-capture-vr")]
 LANE_LABEL = "frames and ARKit cameras"
 
 # rows top to bottom; columns 0 (left), 1 (middle), 2 (right)

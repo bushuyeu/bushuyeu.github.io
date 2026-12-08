@@ -1,4 +1,4 @@
-// Drop zone and gallery for /digital-twin-capture (bushuyeu/bushuyeu.github.io#121).
+// Drop zone for /digital-twin-capture (bushuyeu/bushuyeu.github.io#121).
 // The page is static; uploads go to the capture app's API (data-api on #try), which runs the pipeline.
 const root = document.getElementById("try");
 const API = root?.dataset.api || "";
@@ -127,7 +127,6 @@ async function follow(id) {
     if (j.confirmed && !confirmShown) $("job-confirm").innerHTML = `<p><b>Confirmed:</b> ${Math.round(j.confirmed.mass_g)} g (${esc(j.confirmed.mass_source)}).</p>`;
     if (j.status === "done" || j.status === "waiting") {
       $("job-done").innerHTML = `${j.status === "done" ? "All stages are done" : "The shape is ready"}: <a href="/digital-twin-capture-object?id=${encodeURIComponent(id)}">see every step</a>, or <a href="/digital-twin-capture-vr?c=${encodeURIComponent(id)}">view it in VR</a>.`;
-      loadGallery();
     }
     if (j.status === "done" || j.status === "failed") { clearInterval(timer); if (j.status === "done") store.set("dt-job", null); }
   };
@@ -135,46 +134,15 @@ async function follow(id) {
   timer = setInterval(tick, 4000);
 }
 
-// ---------------------------------------------------------------- gallery
-async function loadGallery() {
-  const box = $("gallery-items");
-  let items;
-  try { items = (await api("/api/gallery")).items; } catch (e) { box.innerHTML = `<p class="aside">The gallery is offline right now.</p>`; return; }
-  if (!items.length) { box.innerHTML = `<p class="aside">Nothing here yet: be the first.</p>`; return; }
-  box.innerHTML = items.map((it) => {
-    const f = it.files || {}, u = (k) => API + f[k];
-    const nums = [it.height_mm && `${Math.round(it.height_mm)} mm high`,
-                  it.footprint_mm && `${Math.round(it.footprint_mm[0])} × ${Math.round(it.footprint_mm[1])} mm`,
-                  it.mass_g && `${Math.round(it.mass_g)} g (${esc(it.mass_source || "")})`,
-                  it.psnr_db && `splats ${it.psnr_db} dB`,
-                  it.gate_pass != null && `Isaac Sim check: ${it.gate_pass ? "pass" : "fail"}`].filter(Boolean).join(" · ");
-    return `<article class="g-item" id="g-${esc(it.id)}">
-      <h3>${esc(it.label)} <span class="aside">${esc((it.uploaded || "").replace("T", " ").slice(0, 16))}</span></h3>
-      <div class="g-media">
-        ${f["original.mp4"] ? `<video controls muted playsinline preload="none" poster="${u("original_poster.jpg")}"><source src="${u("original.mp4")}" type="video/mp4"></video>` : ""}
-        ${f["object.mp4"] ? `<video controls muted playsinline preload="none" poster="${u("object_poster.jpg")}"><source src="${u("object.mp4")}" type="video/mp4"></video>` : ""}
-      </div>
-      <p>${nums || "Processing…"}</p>
-      ${it.checks?.length ? `<p class="aside">Capture warnings: ${esc(it.checks.join(", "))}</p>` : ""}
-      <p class="g-links"><a href="/digital-twin-capture-object?id=${encodeURIComponent(it.id)}"><b>See all steps</b></a>
-        ${f["original.mp4"] ? `<a href="${u("original.mp4")}">original recording (MP4)</a>` : ""}
-        ${f["object.mp4"] ? `<a href="${u("object.mp4")}">background removed (MP4)</a>` : ""}
-        ${f["web.glb"] ? `<a href="/digital-twin-capture-vr?c=${encodeURIComponent(it.id)}">view in 3D / VR</a>` : ""}</p>
-    </article>`;
-  }).join("");
-}
-
 // ---------------------------------------------------------------- start
 (async () => {
   if (!root) return;
   if (!API || !(await online())) {
     $("try-offline").hidden = false;
-    $("gallery-items").innerHTML = `<p class="aside">The gallery is offline right now: it lives on the processing server.</p>`;
     return;
   }
   $("try-online").hidden = false;
   setupUpload();
-  loadGallery();
   const last = new URLSearchParams(location.search).get("job") || store.get("dt-job");
   if (last) follow(last);
 })();
