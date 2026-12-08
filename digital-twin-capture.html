@@ -139,6 +139,7 @@
   <li><b>Removing the background hurt in both places it was used.</b> Splats trained with the background score 2.3–2.6 dB higher on the object (Test 1), and VGGT’s cameras are 2.4 times closer to ARKit’s with full frames (Test 2). The object should be cut out after reconstruction, not before.</li>
   <li><b>The per-frame camera correction adds nothing</b> once both runs are scored the same way: 20.2 against 20.1 dB (Test 3). An earlier gain of 1.2 dB came from scoring the two runs differently.</li>
   <li><b>Masks from a 3D result inherit the mistakes of the model that made them.</b> Fine-tuning a mask model on 3D masks of another recording gave no measurable gain (0.803 against 0.803 IoU, Test 5); the reference is the limit, not the models.</li>
+  <li><b>MapAnything with the phone’s own measurements beats VGGT on the cameras.</b> Given the intrinsics, LiDAR depth and ARKit poses, its cameras are within 2.7–4.6 mm of ARKit on three recordings, against 6.7–38 mm for VGGT, and its heights match the LiDAR (Test 6). From images alone it is worse.</li>
   <li><b>Next:</b> start from the state of the art where the tests point: MapAnything with the phone’s poses and depth for shape and scale, splats trained with the background and cut out in 3D, measured objects (calipers, scale, hinge), and joints compared with Articulate-Anything.</li>
 </ul>
 
@@ -367,6 +368,34 @@
   <p class="verdict">No measurable gain. All three models agree with the reference to about 0.80 IoU, and the reference’s own errors (the blobs near the base, which every model “misses”) set that ceiling, so the test cannot separate them. The figure shows what to fix: every model loses the black knob in most frames, and fine-tuning on one other recording of the same object also taught one clear error (a hole in the frame with the hand). Next: a hand-drawn reference on 30 frames, training recordings of several objects, SAM 2 as the baseline, and a cleaner 3D cut (ablation A3).</p>
 </div>
 
+<div class="test" id="test-6">
+  <h3>Test 6 — We replaced VGGT with MapAnything</h3>
+  <p><b>Change.</b> <a href="https://arxiv.org/abs/2509.13414" rel="noopener" target="_blank">MapAnything</a> (Meta, 2025; the Apache-licensed weights) instead of VGGT, on the same 24 frames of each recording, in four modes: images only; plus the phone’s camera intrinsics; plus the LiDAR depth; plus the ARKit camera poses. Three recordings: the first one (17 cm), take 4 (24 cm, made by the recording rules) and meeting room 2 (44 cm, where VGGT’s cameras were worst).</p>
+  <figure>
+    <img src="media/capture-moka-pot-test-mapanything.jpg?v=1" alt="The moka pot's points from the side, in a grid: rows VGGT, MapAnything from images only, and MapAnything with intrinsics, depth and poses; columns take 4 and meeting room 2. For take 4 all three show a pot; MapAnything from images only gives the cleanest outline, and with everything more stray points remain. For meeting room 2, VGGT and MapAnything from images only are scattered, and MapAnything with everything gives the most compact pot." width="1040" height="1315" loading="lazy">
+    <figcaption>The object’s points from the side (mm), in the object frame. Rows: VGGT; MapAnything from images only; MapAnything with intrinsics, depth and poses. Columns: take 4 and meeting room 2.</figcaption>
+  </figure>
+  <div class="scroll"><table>
+    <thead><tr><th>Cameras against ARKit (RMS)</th><th class="num">First (17 cm)</th><th class="num">Take 4 (24 cm)</th><th class="num">Meeting room 2 (44 cm)</th></tr></thead>
+    <tbody>
+      <tr><td>VGGT + fit to ARKit</td><td class="num">6.7 mm</td><td class="num">7.8 mm</td><td class="num">38.2 mm</td></tr>
+      <tr><td>MapAnything, images only</td><td class="num">11.6 mm</td><td class="num">32.2 mm</td><td class="num">201 mm</td></tr>
+      <tr><td>+ intrinsics</td><td class="num">10.4 mm</td><td class="num">30.7 mm</td><td class="num">192 mm</td></tr>
+      <tr><td>+ LiDAR depth</td><td class="num">71.5 mm</td><td class="num">136 mm</td><td class="num">222 mm</td></tr>
+      <tr><td><b>+ ARKit poses (everything)</b></td><td class="num"><b>2.7 mm</b></td><td class="num"><b>4.6 mm</b></td><td class="num"><b>4.1 mm</b></td></tr>
+    </tbody>
+  </table></div>
+  <div class="scroll"><table>
+    <thead><tr><th>Height of the pot</th><th class="num">First (17 cm)</th><th class="num">Take 4 (24 cm)</th><th class="num">Meeting room 2 (44 cm)</th></tr></thead>
+    <tbody>
+      <tr><td>VGGT</td><td class="num">117 mm</td><td class="num">122 mm</td><td class="num">130 mm</td></tr>
+      <tr><td>MapAnything, everything</td><td class="num">138 mm</td><td class="num">112 mm</td><td class="num">113 mm</td></tr>
+      <tr><td>LiDAR (only in range from 25 cm)</td><td class="num">—</td><td class="num">111 mm</td><td class="num">110 mm</td></tr>
+    </tbody>
+  </table></div>
+  <p class="verdict">Given everything the phone measured, MapAnything puts the cameras within 2.7–4.6 mm of ARKit on all three recordings, against 6.7–38 mm for VGGT, and it rescues the meeting-room recording. Where the LiDAR was in range, its heights agree with the LiDAR (112 and 113 mm against 111 and 110 mm), while VGGT gives 122–130 mm; a ruler on the real pot is the final check. From images alone it is worse than VGGT on these close-ups, and its own scale is far off (it needs a factor of 0.06–0.37). With depth but without poses its cameras broke (72–222 mm), for a reason not found yet. The point clouds are not cleaner: with everything, more stray points remain around the pot. Each run takes about 3.5 s and 8.8 GB on one GPU. Next: MapAnything with the phone’s poses and depth in step 3.</p>
+</div>
+
 
 <h2>Fine-tuning studies</h2>
 <p>Three of the pipeline’s steps use a model that could learn from captures like this one. The first ran today (Test 5 above); the other two are designed and need data.</p>
@@ -398,7 +427,7 @@
 <div class="scroll"><table>
   <thead><tr><th>#</th><th>Change</th><th>Score</th><th>Why</th></tr></thead>
   <tbody>
-    <tr><td>A1</td><td>VGGT → MapAnything with ARKit poses and LiDAR depth as input; → Depth Anything 3</td><td>Camera error against ARKit (aligned with and without scale), size error against calipers</td><td>Test 2: VGGT’s cameras depend on what it sees; MapAnything uses the phone’s own poses and depth instead of fitting to them</td></tr>
+    <tr><td>A1</td><td>VGGT → MapAnything with ARKit poses and LiDAR depth as input; → Depth Anything 3</td><td>Camera error against ARKit (aligned with and without scale), size error against calipers</td><td>First run done (Test 6): with poses and depth, 2.7–4.6 mm against 6.7–38 mm. Next: more recordings, and the size against a ruler</td></tr>
     <tr><td>A2</td><td>Frames given to VGGT: 8, 16, 24, 48</td><td>Camera error, points on the object, time and GPU memory</td><td>24 was chosen to fit the GPU, not measured</td></tr>
     <tr><td>A3</td><td>Masks: rembg vs SAM 2 vs the F1 fine-tuned model</td><td>IoU on 30 hand-labelled frames; splat PSNR; camera error</td><td>Thin dark parts fade (step 2); F1 scores against 3D masks only</td></tr>
     <tr><td>A4</td><td>Capture distance and angle, on purpose: 20, 25, 35, 45 cm; 15, 30, 45°</td><td>Share of depth in the LiDAR’s range, camera error, size error, splat PSNR</td><td>17 recordings so far point to about 25 cm and 25–45°, but changed several things at once</td></tr>
