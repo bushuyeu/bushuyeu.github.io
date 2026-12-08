@@ -26,11 +26,11 @@ PAD_TOP, PAD_BOT, ROW_GAP = 10, 10, 34
 # id: (step number or None, title, detail text, link, kind)
 NODES = {
     "rec":    (1, "Recording", "An iPhone video with LiDAR depth and ARKit camera poses, graded by 9 capture checks", "#step-1", "step"),
-    "lidar":  (None, "LiDAR fusion", "The table plane and the object’s frame, in metres", None, "sub"),
-    "vggt":   (None, "VGGT-1B", "Depth and cameras for 24 frames, fitted to the ARKit cameras; rembg keeps the object’s pixels", None, "sub"),
+    "lidar":  (None, "LiDAR fusion", "The table plane and the object’s frame, in metres", "#step-3", "sub"),
+    "vggt":   (None, "VGGT-1B", "Depth and cameras for 24 frames, fitted to the ARKit cameras; rembg keeps the object’s pixels", "#step-3", "sub"),
     "points": (3, "Shape and scale", "The object’s points in metres: height and footprint", "#step-3", "step"),
     "masks":  (2, "Background removed", "rembg on each frame, kept where the object’s points project", "#step-2", "step"),
-    "mass":   (None, "Mass", "Claude estimates it from 4 views and the mesh’s size", None, "claude"),
+    "mass":   (None, "Mass", "Claude estimates it from 4 views and the mesh’s size", "#step-6", "claude"),
     "mesh":   (4, "Mesh and lid joint", "Poisson mesh; Claude marks the hinge and the lid on 4 views", "#step-4", "step"),
     "splats": (5, "Gaussian splats", "gsplat on the frames and ARKit cameras, inside the masks, from the object’s points", "#step-5", "step"),
     "asset":  (6, "Physics check", "Mesh, joint and mass as a USD asset; Isaac Sim tests it", "#step-6", "step"),
@@ -89,11 +89,14 @@ def build(name):
         x = colx[col] + cw / 2 - w / 2
         num, title, detail, link, kind = NODES[nid]
         inner = w - 2 * m["pad"]
-        tl = wrap(title, ft, inner - (m["badge"] if num else 0))
+        tag = f"step {link[-1]}" if (link and not num) else None
+        tag_line = bool(tag) and m["corner"]          # phones: the tag gets a line of its own under the text
+        tag_w = fd.getlength(tag) * SLACK + 8 if (tag and not tag_line) else 0
+        tl = wrap(title, ft, inner - (m["badge"] if num else 0) - tag_w)
         dl = [t for t, _ in OUT_LINKS] if kind == "out" else wrap(detail, fd, inner)
         shift = 3 if (num and m["corner"]) else 0
-        h = PAD_TOP + shift + m["lt"] * len(tl) + 3 + m["ld"] * len(dl) + PAD_BOT
-        boxes[nid] = dict(id=nid, row=row, x=x, w=w, h=h, t=tl, d=dl, num=num, link=link, kind=kind, shift=shift)
+        h = PAD_TOP + shift + m["lt"] * len(tl) + 3 + m["ld"] * (len(dl) + tag_line) + PAD_BOT
+        boxes[nid] = dict(id=nid, row=row, x=x, w=w, h=h, t=tl, d=dl, num=num, link=link, kind=kind, shift=shift, tag=tag, tag_line=tag_line)
     y, cy = 10 if m["corner"] else 2, {}
     for r in sorted({b["row"] for b in boxes.values()}):
         rh = max(b["h"] for b in boxes.values() if b["row"] == r)
@@ -190,16 +193,21 @@ def build(name):
             tx2 = tx + m["badge"]
         for i, ln in enumerate(b["t"]):
             g.append(f'<text class="pg-title"{ts} x="{tx2:.1f}" y="{ty + i * m["lt"]:.1f}">{ln}</text>')
+        if b["tag"] and not b["tag_line"]:
+            g.append(f'<text class="pg-tag"{ds} x="{x + w - m["pad"]:.1f}" y="{ty:.1f}" text-anchor="end">{b["tag"]}</text>')
         dy = ty + m["lt"] * (len(b["t"]) - 1) + 3 + m["ld"]
         for i, ln in enumerate(b["d"]):
             if b["kind"] == "out":
                 g.append(f'<a href="{OUT_LINKS[i][1]}"><text class="pg-link"{ds} x="{tx:.1f}" y="{dy + i * m["ld"]:.1f}">{ln}</text></a>')
             else:
                 g.append(f'<text class="pg-detail"{ds} x="{tx:.1f}" y="{dy + i * m["ld"]:.1f}">{ln}</text>')
+        if b["tag_line"]:
+            g.append(f'<text class="pg-tag"{ds} x="{tx:.1f}" y="{dy + len(b["d"]) * m["ld"]:.1f}">{b["tag"]}</text>')
         g.append("</g>")
         s = "".join(g)
         if b["link"]:
-            s = f'<a href="{b["link"]}" class="pg-a" aria-label="Step {b["num"]}: {" ".join(b["t"])}">{s}</a>'
+            lab = f'Step {b["num"]}: {" ".join(b["t"])}' if b["num"] else f'{" ".join(b["t"])}, explained in {b["tag"]}'
+            s = f'<a href="{b["link"]}" class="pg-a" aria-label="{lab}">{s}</a>'
         out.append(s)
     out.append("</svg>")
     return "\n".join(out)
