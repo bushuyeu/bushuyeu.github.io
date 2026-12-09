@@ -11,6 +11,8 @@ The arrows follow the capture app's data flow (haw-ai-i/heco, digital-twins/capt
                                                                          object_points.ply, Poisson mesh, keyframes.npz
   splat_pass.py    recording (frames, ARKit poses) + object points    -> masks (rembg on each frame, kept where the
                                                                          object points project), splats
+  sam2_masks.py    splat frames + cameras + object points          -> SAM 2.1 masks, which replace rembg's for the
+                                                                         hull and the cut (haw-ai-i/heco#20)
   joints.py        keyframe views (Claude) + keyframes.npz + mesh     -> joint.json (hinge, lid cut)
   mass.py          keyframe views (Claude) + mesh size                -> mass estimate
   physics.py       mesh + joint.json + mass                           -> USD asset, Isaac Sim gate, clip
@@ -29,10 +31,10 @@ NODES = {
     "rec":    (1, "Recording", "An iPhone video with LiDAR depth and ARKit camera poses", "#step-1", "step"),
     "check":  (2, "Recording check", "9 rules on the camera path, the depth and the sharpness; they warn with advice", "#step-2", "step"),
     "lidar":  (None, "LiDAR fusion", "The table plane and the object’s frame, in meters", "#step-3", "sub"),
-    "vggt":   (None, "VGGT-1B", "Depth and cameras for 24 frames, fitted to the ARKit cameras; rembg keeps the object’s pixels", "#step-3", "sub"),
+    "vggt":   (None, "VGGT-1B", "Depth and cameras for 24 frames, fitted to the ARKit cameras; the object’s points in a box sized from the LiDAR", "#step-3", "sub"),
     "points": (3, "Shape and scale", "The object’s points in meters: height and footprint", "#step-3", "step"),
-    "splats": (4, "Gaussian splats", "gsplat on the whole frames and ARKit cameras; the object is cut out with masks afterwards", "#step-4", "step"),
-    "mesh":   (5, "Mesh and lid joint", "A visual hull from the masks, colored from the photos; Claude marks the hinge and the lid on 4 views", "#step-5", "step"),
+    "splats": (4, "Gaussian splats", "gsplat on the whole frames and ARKit cameras; the object is cut out afterwards with SAM 2.1 masks", "#step-4", "step"),
+    "mesh":   (5, "Mesh and lid joint", "A visual hull from SAM 2.1 masks, colored from the photos; Claude marks the hinge and the lid on 4 views", "#step-5", "step"),
     "asset":  (6, "Physics check", "Mesh, joint and mass as a USD asset; Isaac Sim tests it", "#step-6", "step"),
 }
 OUT_LINKS = [("3D views below", "#pipeline"), ("VR headset", "/digital-twin-capture-vr")]
@@ -177,7 +179,7 @@ def build(name):
 
     label = ("The pipeline: the recording's LiDAR depth gives the object's frame; VGGT gives depth and cameras fitted to "
              "ARKit; together they give the object's points in meters. Gaussian splats are trained on the whole frames and "
-             "the object is cut out with masks afterwards; the masks and the fitted cameras give the mesh, a visual hull. Claude marks the lid's hinge."
+             "the object is cut out afterwards with SAM 2.1 masks; the masks and the fitted cameras give the mesh, a visual hull. Claude marks the lid's hinge."
              " The mesh, joint and mass make the physics asset that Isaac Sim tests.")
     out = [f'<svg class="pg pg--{name}" viewBox="0 0 {W} {H:.0f}" width="{W}" height="{H:.0f}" aria-labelledby="pg-title-{name}">',
            f'<title id="pg-title-{name}">{label}</title>',
