@@ -115,7 +115,7 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "WebPage", "author": {"@type": "Person", "@id": "https://bushuyeu.com/#person", "name": "Pavel Bushuyeu", "url": "https://bushuyeu.com/"}}
 </script>
-<script>window.DT_BASE = "/media/capture-moka-pot-take4-v4";  /* the 3D views show take 4 */</script>
+<script>window.DT_BASE = "/media/capture-moka-pot-take4-v6";  /* the 3D views show take 4 */</script>
 <script type="module" src="media/digital-twin-capture.js?v=4"></script>
 <script type="module" src="media/digital-twin-capture-drop.js?v=3"></script>
 <script src="faro.js" async></script>
@@ -311,12 +311,12 @@
     <div class="step__text">
       <h3><span class="step__n">3</span> Shape and scale</h3>
       <p><b>LiDAR fusion</b> merges the depth maps along the phone’s ARKit poses. It gives the table plane, the object frame (meters, Z up) and the object’s size.</p>
-      <p><b>VGGT-1B</b>, a pretrained model, estimates the depth of every pixel and the camera of 24 sharp frames: where the phone stood, which way it pointed and how wide it saw. A fit to the ARKit cameras gives the meters (7.8 mm apart). The object’s pixels then give 62,557 points, in a box sized from the LiDAR object.</p>
+      <p><b>VGGT-1B</b>, a pretrained model, estimates the depth of every pixel and the camera of 24 sharp frames: where the phone stood, which way it pointed and how wide it saw. A fit to the ARKit cameras gives the meters (7.8 mm apart). The object’s pixels then give 62,623 points, in a box sized from the LiDAR object.</p>
     </div>
   </li>
   <li class="step" id="step-4">
     <div class="step__visual">
-      <div class="viewer" id="splat-view"><p class="viewer__status" role="status">Loading the splats (5.5 MB)…<noscript> The 3D view needs JavaScript.</noscript></p></div>
+      <div class="viewer" id="splat-view"><p class="viewer__status" role="status">Loading the splats (5.0 MB)…<noscript> The 3D view needs JavaScript.</noscript></p></div>
       <figure>
         <img src="media/capture-moka-pot-take4-training.png?v=1" alt="Two plots of take 4's training against the training step, 0 to 30,000. Top, the loss of one training frame falls from 0.19 at the start to about 0.03, with jumps to 0.06 and 0.07 at steps 4,000 and 12,000. Bottom, the number of Gaussians grows from 200,000 to 702,888 by step 16,000 and then stays the same. A separate point at step 30,000 shows the 556,735 Gaussians saved. A dashed line at step 15,000 marks where densification stops." width="682" height="990" loading="lazy">
         <figcaption>Take 4’s training log, every 2,000th step. Each loss is for one frame, so it is noisy. At the end, the pipeline drops the almost transparent Gaussians.</figcaption>
@@ -330,7 +330,7 @@
   </li>
   <li class="step" id="step-5">
     <div class="step__visual">
-      <div class="viewer" id="mesh-view"><p class="viewer__status" role="status">Loading the mesh (2.0 MB)…<noscript> The 3D view needs JavaScript.</noscript></p></div>
+      <div class="viewer" id="mesh-view"><p class="viewer__status" role="status">Loading the mesh (1.9 MB)…<noscript> The 3D view needs JavaScript.</noscript></p></div>
       <div class="lid-controls">
         <label for="lid-angle">Lid angle</label>
         <input type="range" id="lid-angle" min="0" max="95" step="1" value="0" disabled>
@@ -347,10 +347,10 @@
   </li>
   <li class="step" id="step-6">
     <div class="step__visual">
-      <video class="clip" controls muted playsinline loop preload="metadata" poster="media/capture-moka-pot-take4-v5-isaac-poster.jpg" width="960" height="720">
-        <source src="media/capture-moka-pot-take4-v5-isaac.mp4" type="video/mp4">
+      <video class="clip" controls muted playsinline loop preload="metadata" poster="media/capture-moka-pot-take4-v6-isaac-poster.jpg" width="960" height="720">
+        <source src="media/capture-moka-pot-take4-v6-isaac.mp4" type="video/mp4">
       </video>
-      <p class="dl"><a href="media/capture-moka-pot-take4-v5-isaac.mp4">Isaac Sim clip (MP4, 0.2 MB)</a></p>
+      <p class="dl"><a href="media/capture-moka-pot-take4-v6-isaac.mp4">Isaac Sim clip (MP4, 0.2 MB)</a></p>
     </div>
     <div class="step__text">
       <h3><span class="step__n">6</span> Physics check in Isaac Sim</h3>
