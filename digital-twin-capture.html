@@ -231,6 +231,7 @@
       <tr><td>gsplat</td><td>The open-source library that trains the splats</td></tr>
       <tr><td>Held-out frames</td><td>Frames left out of splat training and used to score it</td></tr>
       <tr><td>Hinge, revolute joint</td><td>A joint that turns about one axis, like the lid</td></tr>
+      <tr><td>image2mass</td><td>A benchmark of weighed household objects with photos and human guesses</td></tr>
       <tr><td>Inertia</td><td>How the mass is spread, which sets how a part turns</td></tr>
       <tr><td>Intrinsics</td><td>A camera’s focal length and image center</td></tr>
       <tr><td>IoU</td><td>The overlap of two masks, from 0 to 1</td></tr>
@@ -245,11 +246,14 @@
       <tr><td>Mask</td><td>The object’s pixels in a frame</td></tr>
       <tr><td>MCMC</td><td>A densification method that moves Gaussians by random sampling (Ablation 8)</td></tr>
       <tr><td>Mesh</td><td>The reconstructed surface. The simulator uses separate collision shapes for contact</td></tr>
+      <tr><td>MnRE</td><td>Mean of min(estimate / truth, truth / estimate): 1 is exact, 0.5 means a factor of 2 off</td></tr>
+      <tr><td>MobileBrick</td><td>A benchmark of LEGO models recorded with iPhone and iPad LiDAR, with exact 3D ground truth</td></tr>
       <tr><td>Normals</td><td>The direction each surface point faces, used for shading</td></tr>
       <tr><td>Object Capture</td><td>Apple’s photogrammetry in RealityKit, on the Mac (Ablation 9)</td></tr>
       <tr><td>Object frame</td><td>Coordinates in meters, Z up, with the origin on the table under the object</td></tr>
       <tr><td>Opacity</td><td>How much a Gaussian hides what lies behind it, from 0 to 1</td></tr>
       <tr><td>Open3D</td><td>A library for 3D data, used to fuse depth</td></tr>
+      <tr><td>PARIS</td><td>A benchmark of objects with a hinge, with the true axis</td></tr>
       <tr><td>PartNet-Mobility</td><td>A dataset of 3D objects with labeled joints</td></tr>
       <tr><td>Pose</td><td>A camera’s position and direction</td></tr>
       <tr><td>PSNR</td><td>How close two images are, in decibels (higher is closer)</td></tr>
@@ -269,7 +273,7 @@
 </details>
 
 <h2 id="abstract">Abstract</h2>
-<p>A 30-second iPhone recording becomes a moka pot in meters: Gaussian splats for its look, a closed mesh with a solid lid on a revolute joint, and a USD asset that passes an Isaac Sim check. The splats also fit the phone’s LiDAR depth and score 21.2 dB inside the object mask at held-out frames. The mesh is a visual hull carved from the object masks, which avoids the depth errors on shiny metal. Two recordings give the same hull within 0.86 mm. Fifteen ablations test the steps. Size, mass and hinge are not yet measured on the real pot.</p>
+<p>A 30-second iPhone recording becomes a moka pot in meters: Gaussian splats for its look, a closed mesh with a solid lid on a revolute joint, and a USD asset that passes an Isaac Sim check. The splats also fit the phone’s LiDAR depth and score 21.2 dB inside the object mask at held-out frames. The mesh is a visual hull carved from the object masks, which avoids the depth errors on shiny metal. Two recordings give the same hull within 0.86 mm. Fifteen ablations test the steps. On public benchmarks, SAM 2.1 masks raise the cut object by 7.5 dB, the hull is the weakest mesh on matte objects, and Claude’s mass estimate beats people’s. Size, mass and hinge are not yet measured on the real pot.</p>
 
 <h2 id="pipeline">1 Method</h2>
 <p>All outputs below come from take 4, which passes every capture check, as the upload pipeline made them.</p>
@@ -835,7 +839,47 @@
 </div>
 
 
-<h2 id="findings">3 Findings</h2>
+<h2 id="benchmarks">3 Benchmarks</h2>
+<p>The pipeline as it is, then the eight planned ablations (A1–A8), on public data with ground truth. One benchmark per step:</p>
+<div class="scroll"><table>
+  <thead><tr><th>Step</th><th>Benchmark</th><th>Ground truth</th><th>Used</th></tr></thead>
+  <tbody>
+    <tr><td>Shape and scale (steps 1–5)</td><td><a href="https://arxiv.org/abs/2303.01932" rel="noopener" target="_blank">MobileBrick</a> (CVPR 2023): iPhone and iPad LiDAR with ARKit poses, the same input as Stray Scanner</td><td>LEGO models built from known bricks (about 0.2 mm), object masks</td><td>18 recordings; 7 fit the pipeline’s size limit</td></tr>
+    <tr><td>Joint (step 5)</td><td><a href="https://arxiv.org/abs/2308.07391" rel="noopener" target="_blank">PARIS</a> (ICCV 2023)</td><td>Hinge axis</td><td>9 objects with a hinge (8 rendered, 1 real)</td></tr>
+    <tr><td>Mass (step 6)</td><td><a href="https://github.com/tstandley/image2mass" rel="noopener" target="_blank">image2mass</a> household set (CoRL 2017)</td><td>Weighed mass, 4 human guesses</td><td>30 objects</td></tr>
+  </tbody>
+</table></div>
+<p class="aside">Each MobileBrick recording becomes a Stray Scanner recording, and the shape is scored with MobileBrick’s own protocol (Chamfer distance; F-score at 5 mm, 1 is perfect). Its poses are bundle-adjusted ARKit poses, better than a raw capture’s. The ablations ran on the lab’s RTX 5090 and an RTX 3090 at ʻIolani.</p>
+<h3 id="baseline">The pipeline as it is</h3>
+<div class="scroll"><table>
+  <thead><tr><th>Step</th><th>Result on the 7 models in range</th></tr></thead>
+  <tbody>
+    <tr><td>3 Shape and scale</td><td>VGGT’s points 3.3 mm from the GT surface on average; 82 % of the surface has a point within 5 mm; height within 2.7 mm</td></tr>
+    <tr><td>4 Gaussian splats</td><td>21–29 dB at fitted held-out cameras. The cut object scores 14.1 dB inside the GT mask: it loses dark parts</td></tr>
+    <tr><td>5 Mesh</td><td>Visual hull: Chamfer distance 12.1 mm, F-score 0.58</td></tr>
+  </tbody>
+</table></div>
+<p>The other 11 models are larger than the pipeline expects: it keeps points within 15 cm of the object’s axis and below 40 cm, and cuts their height by up to 266 mm. With a 40 cm radius and an 80 cm height cap, most heights return.</p>
+<h3 id="bench-ablations">Ablations A1–A8</h3>
+<div class="scroll"><table>
+  <thead><tr><th>#</th><th>Change</th><th>Result</th><th>Verdict</th></tr></thead>
+  <tbody>
+    <tr><td>A1</td><td>VGGT against MapAnything (images; plus intrinsics and LiDAR depth; plus the phone’s poses)</td><td>VGGT’s points 2.8–4.5 mm off, MapAnything’s 3.8–16 mm. With the poses, MapAnything covers more of the surface (89–98 %)</td><td>Keep VGGT</td></tr>
+    <tr><td>A2</td><td>Frames given to VGGT: 8, 16, 24, 48</td><td>3.2, 3.1, 3.3, 3.6 mm; surface covered 69, 79, 82, 86 %; 48 frames need 6.2 GB</td><td>Keep 16–24</td></tr>
+    <tr><td>A3</td><td>Masks: rembg (now), SAM 2.1 tracked through the frames, GT masks</td><td>IoU with GT 0.83 → 0.94 (worst frame 0.46 → 0.90); hull 12.1 → 10.4 mm; cut 14.1 → 21.6 dB</td><td>Use SAM 2.1</td></tr>
+    <tr><td>A4</td><td>Cameras by elevation, by distance, or fewer</td><td>Hull 10.4–12.1 mm, no clear effect. Set distances need new recordings</td><td>Open</td></tr>
+    <tr><td>A5</td><td>Mesh: visual hull (now), fused splat depth, VGGT’s Poisson mesh, LiDAR fusion</td><td>Chamfer 12.1, 5.6, 5.4, 8.8 mm; F-score 0.58, 0.91, 0.86, 0.74</td><td>The hull is worst on matte LEGO, best on the shiny pot: choose per object</td></tr>
+    <tr><td>A6</td><td>Claude’s hinge marks with 1 or 4 views</td><td>Axis error 11.1° → 3.1°, pivot error 5.2 → 1.4 % of the object’s size (medians). Fails on scissors and a USB drive</td><td>Keep 4 views; check that the views agree</td></tr>
+    <tr><td>A7</td><td>Mass: Claude (now), people, the image2mass model, the 400 g placeholder</td><td>MnRE 0.89, 0.73, 0.70, 0.35 (1 is exact)</td><td>Keep Claude. Common products: it may know their weights</td></tr>
+    <tr><td>A8</td><td>The 3D cut with the pipeline’s, SAM 2.1 or GT masks; the refinement</td><td>Inside the GT mask: 14.1, 21.6, 19.9 dB. After the refinement 13.4 dB</td><td>Use SAM 2.1 masks. The refinement does not help inside the object</td></tr>
+  </tbody>
+</table></div>
+<figure>
+  <img src="media/capture-benchmark-cut-camera.jpg?v=1" alt="MobileBrick's LEGO camera at a held-out frame, four panels: the photo on a patterned rug; the pipeline's cut, which loses most of the camera's black back half; the cut with SAM 2.1 masks, which keeps it; and the cut with GT masks, which looks like the SAM 2.1 one." width="1864" height="402" loading="lazy">
+  <figcaption>MobileBrick’s LEGO camera at a held-out frame. The pipeline’s cut loses the dark back half; SAM 2.1 masks keep it.</figcaption>
+</figure>
+
+<h2 id="findings">4 Findings</h2>
 <div class="scroll"><table>
   <thead><tr><th>Finding</th><th>Numbers</th><th>Where</th></tr></thead>
   <tbody>
@@ -852,16 +896,21 @@
     <tr><td><b>Training the object’s splats alone after the cut removes the streaks at the base.</b></td><td>+0.1 and +1.1 dB inside the pot.</td><td><a href="#test-12">Ablation 12</a></td></tr>
     <tr><td><b>The simulator check cannot see a lid that swings into the body.</b></td><td>Take 5: 1.99 cm³ overlap, cleared by moving the hinge 8 mm up.</td><td><a href="#test-14">Ablation 14</a></td></tr>
     <tr><td><b>The visual hull needs good masks and consistent cameras.</b></td><td>Meeting-room hulls keep 0.1–114 of the pot’s 366 cm³, also with SAM 2.1 masks.</td><td><a href="#test-15">Ablation 15</a></td></tr>
+    <tr><td><b>On matte objects, fused splat depth and VGGT give meshes twice as accurate as the hull.</b></td><td>Chamfer 5.6 and 5.4 against 12.1 mm on 7 LEGO models.</td><td><a href="#bench-ablations">A5</a></td></tr>
+    <tr><td><b>SAM 2.1 masks fix the cut.</b> rembg drops dark parts in some frames.</td><td>Inside the object 21.6 against 14.1 dB; mask IoU 0.94 against 0.83.</td><td><a href="#bench-ablations">A3, A8</a></td></tr>
+    <tr><td><b>The pipeline assumes an object about the size of a pot.</b></td><td>11 of 18 LEGO models are too big for its 15 cm radius and 40 cm height.</td><td><a href="#baseline">Benchmarks</a></td></tr>
+    <tr><td><b>More views place the hinge better.</b></td><td>4 views: axis 3.1°, pivot 1.4 % of the size; 1 view: 11.1°, 5.2 %.</td><td><a href="#bench-ablations">A6</a></td></tr>
+    <tr><td><b>Claude’s mass estimate beats people’s on household objects.</b></td><td>MnRE 0.89 against 0.73; the placeholder 0.35.</td><td><a href="#bench-ablations">A7</a></td></tr>
   </tbody>
 </table></div>
-<p><b>Next.</b> Measure the real pot (calipers, a scale, the hinge), then run the <a href="#sota">next ablations</a> against those measurements.</p>
+<p><b>Next.</b> Use SAM 2.1 masks, choose the mesh per object, and take the size limits from the LiDAR. Then measure the real pot (calipers, a scale, the hinge) and run the <a href="#sota">next ablations</a> against those measurements.</p>
 
 
-<h2 id="limits">4 Limitations</h2>
+<h2 id="limits">5 Limitations</h2>
 <div class="scroll"><table>
   <thead><tr><th>Limit</th><th>Details</th><th>Planned check</th></tr></thead>
   <tbody>
-    <tr><td>One object</td><td>All ablations use one moka pot.</td><td>10–15 new recordings across objects (A1–A8)</td></tr>
+    <tr><td>One real object</td><td>Ablations 1–15 use one moka pot. A1–A8 ran on LEGO models, rendered objects and household products (<a href="#benchmarks">3 Benchmarks</a>).</td><td>10–15 new recordings across objects (A1–A8)</td></tr>
     <tr><td>The mass is not measured</td><td>Claude gave 240, 290 and 410 g for this pot in three runs. The inertia assumes a thin shell.</td><td>A kitchen scale (A7)</td></tr>
     <tr><td>The joint range is a typical value</td><td>The recordings show the lid closed only.</td><td>Measure the opening range (A6)</td></tr>
     <tr><td>The hinge direction is a rule</td><td>The axis follows the rim at Claude’s marks (Ablation 7).</td><td>Measure the hinge (A6)</td></tr>
@@ -872,7 +921,7 @@
   </tbody>
 </table></div>
 
-<h2 id="sota">5 Next steps</h2>
+<h2 id="sota">6 Next steps</h2>
 <p>Candidate methods and the next ablation for each step. Only MapAnything is tested here (Ablation 6).</p>
 <h3>1–2 Recording and its check</h3>
 <div class="scroll"><table>
@@ -932,7 +981,7 @@
 <p><b>Next ablation.</b> Weigh the pot. Run Claude, Astra and PhysQuantAgent-style prompts five times each on three recordings, and score the error and the spread. Film the lid falling shut at 240 fps and compare it with the simulator, with thin-shell and solid inertia (A7).</p>
 
 <h3>Two-week plan</h3>
-<p>Each ablation changes one step. They need 10–15 new recordings of objects with moving parts (drawers, cabinet doors, lids) from 30–60 cm, and hand measurements (calipers, a scale, the hinge).</p>
+<p>A1–A8 ran on public benchmarks (<a href="#bench-ablations">results</a>); on the pot they still need the measurements below. Each ablation changes one step. They need 10–15 new recordings of objects with moving parts (drawers, cabinet doors, lids) from 30–60 cm, and hand measurements (calipers, a scale, the hinge).</p>
 <div class="scroll"><table>
   <thead><tr><th>#</th><th>Change</th><th>Score</th><th>Why</th></tr></thead>
   <tbody>
