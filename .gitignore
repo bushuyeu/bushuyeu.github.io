@@ -1,1 +1,4 @@
 .DS_Store
+/hearts-api/.vercel/
+/hearts-api/node_modules/
+/hearts-api/.env*
