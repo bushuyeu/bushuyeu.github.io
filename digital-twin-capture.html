@@ -113,6 +113,17 @@
   #vr-button-slot button { position: static !important; transform: none !important; }
   .vr-note { font-size: 0.85rem; color: var(--muted, #6e6e73); margin: 0.6em 0 0; }
   @media (max-width: 720px) { .vr-box { aspect-ratio: 4 / 3; } }
+  /* demo-first layout (site#174) */
+  .sub { margin-top: 0.4em; }
+  .jump { margin-top: 1em; font-size: 0.9rem; color: var(--muted, #6e6e73); }
+  .prose details.how { margin-top: 0.2em; }
+  .prose details.how > summary { font-size: 0.9rem; color: var(--link); font-weight: 500; }
+  .prose details.how[open] > summary { margin-bottom: 0.8em; }
+  .prose details.how > * + * { margin-top: 0.8em; }
+  .prose details.how--graph { margin: 0.6em 0 1em; }
+  .prose .chain .step--out .step__text { grid-column: 1 / -1; }
+  .prose .mask-fig img { display: block; width: 100%; max-width: 260px; height: auto; border-radius: 10px; }
+  .step__visual > .mask-fig + .viewer { margin-top: 1.2em; }
 </style>
 <script type="importmap">
 {
@@ -171,22 +182,26 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
       </button>
     </div>
     <h1>Real objects to simulation</h1>
+    <p class="sub">A 30-second iPhone video of a moka pot becomes an object for a robot simulator: its look, a closed mesh with the lid on a hinge and a mass, checked in Isaac Sim.</p>
     <div class="meta">
       <span>December 2026</span>
+      <a class="pill-link" href="https://docs.google.com/document/d/143LumB6379pPy1HBbuUexmiJhKQhXgJz6QDRFGBN4nE/edit?usp=sharing" rel="noopener" target="_blank" style="gap:7px" aria-label="The write-up (Google Doc, opens in a new tab)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6.5 8.5h4M6.5 11h4"/></svg>Paper</a>
       <a class="pill-link" href="https://github.com/haw-ai-i/heco/tree/main/digital-twins/capture-app" rel="noopener" target="_blank" style="gap:7px" aria-label="The pipeline’s code on GitHub (opens in a new tab)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5"/></svg>GitHub</a>
       <a class="pill-link" href="https://apps.apple.com/us/app/stray-scanner/id1557051662" rel="noopener" target="_blank" style="gap:7px" aria-label="Stray Scanner, the camera app, on the App Store (opens in a new tab)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="4.5" width="13" height="9" rx="2"/><path d="M5.5 4.5 6.5 2.5h3l1 2"/><circle cx="8" cy="9" r="2.3"/></svg>Camera app</a>
     </div>
-    <div class="vr-embed" id="vr">
-      <div class="vr-box"><div id="vr-root"></div></div>
-      <div class="vr-panel">
-        <span id="vr-status" role="status">Loading…</span>
-        <span id="vr-lid-row" hidden><label for="vr-lid">Lid</label> <input id="vr-lid" type="range" min="0" max="100" value="0"> <output id="vr-lid-out">0°</output></span>
-        <button id="vr-reset" type="button">Reset</button>
-        <span id="vr-button-slot"></span>
-        <label for="vr-pick">Object</label> <select id="vr-pick"></select>
-      </div>
-      <p class="vr-note">The moka pot at real size: the Gaussian splats on the left, the mesh with its lid joint on the right. In a headset (Pico, Meta Quest, Apple Vision Pro), open this page in its browser and press Enter VR. Trigger on the lid opens it, grip picks an object up, B or Y puts everything back. On a computer, drag to look around and use the slider.</p>
-    </div>
+    <nav class="jump" aria-label="On this page"><a href="#pipeline">Demo</a> · <a href="#improved">What improved</a> · <a href="#benchmarks">Benchmarks</a> · <a href="#try-it">Try your object</a> · <a href="#limits">Limitations</a> · <a href="#glossary">Glossary</a></nav>
+  </div>
+</header>
+
+
+<section>
+  <div class="wrap">
+    <div class="prose">
+
+
+<h2 id="pipeline">1 Demo: one video to a simulator object</h2>
+<p>One video of a moka pot goes in. Each stage shows what the upload pipeline made from it, step by step. The last stage is the object itself, which you can turn, open and pick up in VR. “How it works” under each stage has the details.</p>
+<details class="how how--graph"><summary>The whole pipeline</summary>
     <figure class="pg-figure">
 <svg class="pg pg--desk" viewBox="0 0 760 810" width="760" height="810" aria-labelledby="pg-title-desk">
 <title id="pg-title-desk">The pipeline: the recording's LiDAR depth gives the object's frame; VGGT gives depth and cameras fitted to ARKit; together they give the object's points in meters. Gaussian splats are trained on the whole frames and the object is cut out afterwards with SAM 2.1 masks; the masks and the fitted cameras give the mesh, a visual hull. Claude marks the lid's hinge. The mesh, joint and mass make the physics asset that Isaac Sim tests.</title>
@@ -236,53 +251,7 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
 </svg>
       <figcaption>The upload pipeline runs these stages by itself. The uploader can enter the mass with the upload. If not, Claude Fable estimates it from 4 views and the object’s size (step 6). The uploader can also correct the joint.</figcaption>
     </figure>
-  </div>
-</header>
-
-
-<section>
-  <div class="wrap">
-    <div class="prose">
-<details>
-  <summary>Glossary</summary>
-  <div class="scroll"><table>
-    <tbody>
-      <tr><td>ARKit</td><td>The phone’s own tracking of its camera</td></tr>
-      <tr><td>Boolean operations</td><td>Exact cuts of one closed mesh by another (intersection, difference), here with the manifold3d library</td></tr>
-      <tr><td>Chamfer distance</td><td>The mean distance between two surfaces, in mm</td></tr>
-      <tr><td>Claude Fable</td><td>Anthropic’s model, run through Claude Code. It marks the hinge and estimates the mass</td></tr>
-      <tr><td>D-SSIM</td><td>1 − SSIM, used as a loss</td></tr>
-      <tr><td>F1 (F-score)</td><td>The share of each surface within a distance (such as 5 mm) of the other, precision and recall combined</td></tr>
-      <tr><td>Gaussian splats</td><td>Small colored 3D blobs that render the object’s look</td></tr>
-      <tr><td>gsplat</td><td>The open-source library that trains the splats</td></tr>
-      <tr><td>Hinge, revolute joint</td><td>A joint that turns about one axis, like the lid</td></tr>
-      <tr><td>image2mass</td><td>A benchmark of weighed household objects with photos and human guesses</td></tr>
-      <tr><td>IoU</td><td>The overlap of two masks, from 0 to 1</td></tr>
-      <tr><td>Isaac Sim</td><td>NVIDIA’s robot simulator</td></tr>
-      <tr><td>L1 loss</td><td>The mean absolute difference between two images or two depth maps</td></tr>
-      <tr><td>LiDAR</td><td>The phone’s depth sensor: 256 × 192 depth values per frame</td></tr>
-      <tr><td>LiDAR fusion</td><td>Merging the LiDAR depth maps along the ARKit poses into a coarse surface</td></tr>
-      <tr><td>MapAnything</td><td>A model like VGGT that can also take the camera intrinsics, depth and poses (Ablation 6)</td></tr>
-      <tr><td>Mask</td><td>The object’s pixels in a frame</td></tr>
-      <tr><td>Mesh</td><td>The reconstructed surface. The simulator uses separate collision shapes for contact</td></tr>
-      <tr><td>MnRE</td><td>Mean of min(estimate / truth, truth / estimate): 1 is exact, 0.5 means a factor of 2 off</td></tr>
-      <tr><td>MobileBrick</td><td>A benchmark of LEGO models recorded with iPhone and iPad LiDAR, with exact 3D ground truth</td></tr>
-      <tr><td>PARIS</td><td>A benchmark of objects with a hinge, with the true axis</td></tr>
-      <tr><td>rembg</td><td>A tool that removes the background from an image. It gives the object masks</td></tr>
-      <tr><td>RMS</td><td>Root mean square, a typical size of the errors</td></tr>
-      <tr><td>SAM 2.1</td><td>Meta’s model that tracks an object’s mask through a video (Ablation 15)</td></tr>
-      <tr><td>SSIM</td><td>Image similarity from local structure (higher is closer)</td></tr>
-      <tr><td>Stray Scanner</td><td>The iPhone app that records the video, LiDAR depth and ARKit poses</td></tr>
-      <tr><td>VGGT</td><td>A pretrained model that estimates, from images alone, the depth of every pixel and the camera of each frame (where it stood, which way it pointed, how wide it saw), without scale</td></tr>
-      <tr><td>Visual hull</td><td>The space that falls inside the object’s outline in every view</td></tr>
-    </tbody>
-  </table></div>
 </details>
-
-<h2 id="abstract">Abstract</h2>\n<p>A 30-second iPhone recording becomes a moka pot in meters: Gaussian splats for its look, a closed mesh with a solid lid on a revolute joint, and a simulator asset that passes an Isaac Sim check. The table below lists the changes that improved the object. On public benchmarks, SAM 2.1 masks raised the cut object from 14.1 to 21.6 dB, and Claude’s mass estimates beat people’s. Size, mass and hinge are not yet measured on the real pot.</p>
-
-<h2 id="pipeline">1 Method</h2>
-<p>All outputs below come from one video of the pot, which passes every capture check, as the upload pipeline made them.</p>
 <ol class="chain">
   <li class="step" id="step-1">
     <div class="step__visual">
@@ -292,10 +261,12 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
       <p class="dl"><a href="media/capture-moka-pot-take4-original.mp4">Original recording (MP4, 3.1 MB)</a></p>
     </div>
     <div class="step__text">
-      <h3><span class="step__n">1</span> Recording</h3>
-      <p><a href="https://apps.apple.com/us/app/stray-scanner/id1557051662" rel="noopener" target="_blank">Stray Scanner</a> on an iPhone 14 Pro, held by hand, one circle around the pot.</p>
+      <h3><span class="step__n">1</span> Input: one video</h3>
+      <p>A 30-second iPhone video, with the phone’s LiDAR depth and its camera position for every frame. <a href="https://apps.apple.com/us/app/stray-scanner/id1557051662" rel="noopener" target="_blank">Stray Scanner</a> records it in one slow circle around the pot.</p>
     </div>
     <div class="step__wide">
+      <details class="how"><summary>How it works</summary>
+      <p><a href="https://apps.apple.com/us/app/stray-scanner/id1557051662" rel="noopener" target="_blank">Stray Scanner</a> on an iPhone 14 Pro, held by hand, one circle around the pot.</p>
       <div class="scroll"><table>
         <tbody>
           <tr><td>Length</td><td>30.3 s</td></tr>
@@ -317,6 +288,7 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
         <li><b>Even light</b>, no window behind the object, and nothing else moving in view.</li>
         <li><b>Moving parts closed.</b></li>
       </ol>
+      </details>
     </div>
   </li>
   <li class="step" id="step-2">
@@ -328,9 +300,11 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
     </div>
     <div class="step__text">
       <h3><span class="step__n">2</span> Recording check</h3>
-      <p>Nine checks test the camera path, the depth and the sharpness. A failed check warns, with advice on how to record again, but does not stop the processing.</p>
+      <p>Nine checks look at the camera path, the depth and the sharpness, and give advice when one fails. This video passes all nine. Above: its camera path.</p>
     </div>
     <div class="step__wide">
+      <details class="how"><summary>How it works</summary>
+      <p>Nine checks test the camera path, the depth and the sharpness. A failed check warns, with advice on how to record again, but does not stop the processing.</p>
       <div class="scroll"><table>
         <thead><tr><th>Check</th><th>What it measures</th><th>Limit</th><th>Why</th></tr></thead>
         <tbody>
@@ -345,6 +319,7 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
           <tr><td>VGGT cameras match ARKit (after step 3)</td><td>RMS distance between VGGT’s fitted cameras and ARKit’s, as a share of the camera distance</td><td>≤&nbsp;5&nbsp;%</td><td>If they disagree, shape and size may be off.</td></tr>
         </tbody>
       </table></div>
+      </details>
     </div>
   </li>
   <li class="step" id="step-3">
@@ -353,26 +328,40 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
     </div>
     <div class="step__text">
       <h3><span class="step__n">3</span> Shape and scale</h3>
+      <p>The LiDAR and VGGT, a pretrained model, turn the video into the pot’s points in meters, standing on the table: 62,623 points. Drag to turn them.</p>
+    </div>
+    <div class="step__wide">
+      <details class="how"><summary>How it works</summary>
       <p><b>LiDAR fusion</b> merges the depth maps along the phone’s ARKit poses. It gives the table plane, the object frame (meters, Z up) and the object’s size.</p>
       <p><b>VGGT-1B</b>, a pretrained model, estimates the depth of every pixel and the camera of 24 sharp frames: where the phone stood, which way it pointed and how wide it saw. A fit to the ARKit cameras gives the meters (7.8 mm apart). The object’s pixels then give 62,623 points, in a box sized from the LiDAR object.</p>
+      </details>
     </div>
   </li>
   <li class="step" id="step-4">
     <div class="step__visual">
       <div class="viewer" id="splat-view"><p class="viewer__status" role="status">Loading the splats (5.0 MB)…<noscript> The 3D view needs JavaScript.</noscript></p></div>
+    </div>
+    <div class="step__text">
+      <h3><span class="step__n">4</span> Gaussian splats</h3>
+      <p>A model of about half a million small 3D Gaussians is trained on this one video. Then the pot is cut out of the room. This is what it looks like from any side.</p>
+    </div>
+    <div class="step__wide">
+      <details class="how"><summary>How it works</summary>
+      <p><b>What is trained.</b> About half a million 3D Gaussians, fit to this one video; nothing carries over to the next object. gsplat trains 30,000 steps on 530 whole frames, room included. The loss is 0.8 · L1 + 0.2 · D-SSIM on color, plus 0.2 × an L1 loss against the LiDAR depth, and each ARKit camera gets a small correction. 11–27 minutes on one GPU.</p>
+      <p><b>The cut.</b> After training, the object’s Gaussians are cut out in 3D: inside the visual hull (step 5) or within 4 mm of it, and inside the object’s SAM 2.1 mask in most frames that see them. They then train 3,000 more steps alone over random backgrounds (1 minute), which removes the streaks at the base. On held-out frames the pot scores 21.2 dB inside its mask.</p>
       <figure>
         <img src="media/capture-moka-pot-take4-training.png?v=1" alt="Two plots of the training against the training step, 0 to 30,000. Top, the loss of one training frame falls from 0.19 at the start to about 0.03, with jumps to 0.06 and 0.07 at steps 4,000 and 12,000. Bottom, the number of Gaussians grows from 200,000 to 702,888 by step 16,000 and then stays the same. A separate point at step 30,000 shows the 556,735 Gaussians saved. A dashed line at step 15,000 marks where densification stops." width="682" height="990" loading="lazy">
         <figcaption>The training log, every 2,000th step. Each loss is for one frame, so it is noisy. At the end, the pipeline drops the almost transparent Gaussians.</figcaption>
       </figure>
-    </div>
-    <div class="step__text">
-      <h3><span class="step__n">4</span> Gaussian splats</h3>
-      <p><b>What is trained.</b> About half a million 3D Gaussians, fit to this one video; nothing carries over to the next object. gsplat trains 30,000 steps on 530 whole frames, room included. The loss is 0.8 · L1 + 0.2 · D-SSIM on color, plus 0.2 × an L1 loss against the LiDAR depth, and each ARKit camera gets a small correction. 11–27 minutes on one GPU.</p>
-      <p><b>The cut.</b> After training, the object’s Gaussians are cut out in 3D: inside the visual hull (step 5) or within 4 mm of it, and inside the object’s SAM 2.1 mask in most frames that see them. They then train 3,000 more steps alone over random backgrounds (1 minute), which removes the streaks at the base. On held-out frames the pot scores 21.2 dB inside its mask.</p>
+      </details>
     </div>
   </li>
   <li class="step" id="step-5">
     <div class="step__visual">
+      <figure class="mask-fig">
+        <img src="media/capture-moka-pot-sam-mask.jpg?v=1" alt="The first frame of the video, darkened, with the moka pot covered by a blue mask and a white outline: SAM 2.1 keeps the body, the handle and the knob, and leaves out the table and the wall." width="720" height="960" loading="lazy">
+        <figcaption>SAM 2.1’s mask of the pot in the first frame.</figcaption>
+      </figure>
       <div class="viewer" id="mesh-view"><p class="viewer__status" role="status">Loading the mesh (1.9 MB)…<noscript> The 3D view needs JavaScript.</noscript></p></div>
       <div class="lid-controls">
         <label for="lid-angle">Lid angle</label>
@@ -383,9 +372,14 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
       </div>
     </div>
     <div class="step__text">
-      <h3><span class="step__n">5</span> Mesh and lid joint</h3>
+      <h3><span class="step__n">5</span> Masks, mesh and lid joint</h3>
+      <p>SAM 2.1 finds the pot in every frame (blue). The masks carve a closed mesh. Claude marks the hinge, and the lid becomes a separate part on a joint. Use the slider to open it.</p>
+    </div>
+    <div class="step__wide">
+      <details class="how"><summary>How it works</summary>
       <p><b>Mesh.</b> SAM 2.1 tracks the object through the frames and gives its masks. The pipeline carves a 1 mm grid with them: a cell stays if it is inside the mask in at least 90 % of the frames that see it (a visual hull). Each point takes the median color of the photos that see it face on. The mesh is closed, 131 mm tall.</p>
       <p><b>Joint.</b> Claude marks the hinge pin’s ends and the lid’s seam on four views, and VGGT’s depth lifts the marks to 3D. Boolean operations cut a solid lid from the mesh above the seam. If the lid would swing into the body, the hinge moves until it clears. The joint is revolute, 0–95°, a typical range: the recording shows the lid closed only.</p>
+      </details>
     </div>
   </li>
   <li class="step" id="step-6">
@@ -396,9 +390,32 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
       <p class="dl"><a href="media/capture-moka-pot-take4-v6-isaac.mp4">Isaac Sim clip (MP4, 0.2 MB)</a></p>
     </div>
     <div class="step__text">
-      <h3><span class="step__n">6</span> Physics check in Isaac Sim</h3>
+      <h3><span class="step__n">6</span> Mass and physics check</h3>
+      <p>Claude estimates the mass from four photos and the size: 240 g. Isaac Sim drops the object, opens and closes the lid and weighs it. All four tests pass.</p>
+    </div>
+    <div class="step__wide">
+      <details class="how"><summary>How it works</summary>
       <p><b>Mass.</b> The uploader can enter a weighed mass. Otherwise Claude estimates it from four views and the object’s size: 240 g for the pot, not weighed.</p>
       <p><b>Check.</b> Isaac Sim 5.1 drops the asset on a floor, opens the lid to 90 % of its range and closes it, and pushes the asset to read the mass back. All four tests pass. This shows that the asset works in the simulator, not that it behaves like the real pot.</p>
+      </details>
+    </div>
+  </li>
+  <li class="step step--out" id="step-7">
+    <div class="step__text">
+      <h3><span class="step__n">7</span> Output: the object in VR</h3>
+      <p>The result at real size: the splats for the look and the mesh with its lid for the physics. Drag to look around, open the lid with the slider, or open this page in a headset’s browser (Pico, Meta Quest, Apple Vision Pro) and press Enter VR. In the headset, grip picks an object up, trigger on the lid opens it, and B or Y puts everything back.</p>
+    </div>
+    <div class="step__wide">
+    <div class="vr-embed" id="vr">
+      <div class="vr-box"><div id="vr-root"></div></div>
+      <div class="vr-panel">
+        <span id="vr-status" role="status">Loading…</span>
+        <span id="vr-lid-row" hidden><label for="vr-lid">Lid</label> <input id="vr-lid" type="range" min="0" max="100" value="0"> <output id="vr-lid-out">0°</output></span>
+        <button id="vr-reset" type="button">Reset</button>
+        <span id="vr-button-slot"></span>
+        <label for="vr-pick">Object</label> <select id="vr-pick"></select>
+      </div>
+    </div>
     </div>
   </li>
 </ol>
@@ -455,26 +472,11 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
   <figcaption>MobileBrick’s LEGO camera at a held-out frame. The pipeline’s cut loses the dark back half; SAM 2.1 masks keep it.</figcaption>
 </figure>
 
-<h2 id="limits">4 Limitations</h2>
-<ul>
-  <li><b>One real object.</b> The pot is the only real capture; the benchmarks add LEGO models, rendered objects and household products.</li>
-  <li><b>Nothing is measured on the pot yet:</b> not its size, its mass (240 g is Claude’s estimate) or its hinge.</li>
-  <li><b>The mesh.</b> The hull fills hollows that no outline shows. On matte objects the depth fused from the splats is twice as accurate (A5), on the shiny pot it is worse: the mesh should be chosen per object.</li>
-  <li><b>The joint.</b> The range is a typical value. The hinge axis fails when Claude’s marks disagree between views (A6).</li>
-</ul>
 
-<h2 id="sota">5 Next steps</h2>
-<ol>
-  <li>Measure the pot: calipers, a scale and the hinge.</li>
-  <li>Choose the mesh per object (the hull or the fused depth), with a measured rule.</li>
-  <li>Fit the hinge in each view and check that the views agree; check the table plane on large objects.</li>
-  <li>Record 10–15 objects with moving parts (drawers, cabinet doors, lids) and score them the same way.</li>
-</ol>
-
-<h2 id="try-it">Try it</h2>
+<h2 id="try-it">4 Try your object</h2>
 <div id="try" data-api="https://oasis-well-discovery-portland.trycloudflare.com">
 <p>Record an object with the free <a href="https://apps.apple.com/us/app/stray-scanner/id1557051662" rel="noopener" target="_blank">Stray Scanner</a> app (<a href="https://github.com/strayrobots/scanner" rel="noopener" target="_blank">open source</a>) on an iPhone or iPad Pro with LiDAR, export a zip and drop it here. The pipeline runs all six steps in about 25 minutes, one upload at a time, and returns a page with every step.</p>
-<p><b>How to record.</b> Follow the <a href="#step-1">rules in step 1</a>.</p>
+<p><b>How to record.</b> Follow the rules under “How it works” in <a href="#step-1">stage 1</a>.</p>
 <p id="try-offline" class="note" hidden>The processing server is offline. It runs on Pavel’s computer. Try again later.</p>
 <div id="try-online" hidden>
   <div id="drop" class="drop" role="button" tabindex="0" aria-label="Choose or drop a Stray Scanner zip">
@@ -492,6 +494,56 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
     <p id="job-done"></p>
   </div>
 </div>
+
+<h2 id="limits">5 Limitations and next steps</h2>
+<ul>
+  <li><b>One real object.</b> The pot is the only real capture; the benchmarks add LEGO models, rendered objects and household products.</li>
+  <li><b>Nothing is measured on the pot yet:</b> not its size, its mass (240 g is Claude’s estimate) or its hinge.</li>
+  <li><b>The mesh.</b> The hull fills hollows that no outline shows. On matte objects the depth fused from the splats is twice as accurate (A5), on the shiny pot it is worse: the mesh should be chosen per object.</li>
+  <li><b>The joint.</b> The range is a typical value. The hinge axis fails when Claude’s marks disagree between views (A6).</li>
+</ul>
+
+<h3 id="sota">Next steps</h3>
+<ol>
+  <li>Measure the pot: calipers, a scale and the hinge.</li>
+  <li>Choose the mesh per object (the hull or the fused depth), with a measured rule.</li>
+  <li>Fit the hinge in each view and check that the views agree; check the table plane on large objects.</li>
+  <li>Record 10–15 objects with moving parts (drawers, cabinet doors, lids) and score them the same way.</li>
+</ol>
+
+<h2 id="glossary">Glossary</h2>
+<div class="scroll"><table>
+    <tbody>
+      <tr><td>ARKit</td><td>The phone’s own tracking of its camera</td></tr>
+      <tr><td>Boolean operations</td><td>Exact cuts of one closed mesh by another (intersection, difference), here with the manifold3d library</td></tr>
+      <tr><td>Chamfer distance</td><td>The mean distance between two surfaces, in mm</td></tr>
+      <tr><td>Claude Fable</td><td>Anthropic’s model, run through Claude Code. It marks the hinge and estimates the mass</td></tr>
+      <tr><td>D-SSIM</td><td>1 − SSIM, used as a loss</td></tr>
+      <tr><td>F1 (F-score)</td><td>The share of each surface within a distance (such as 5 mm) of the other, precision and recall combined</td></tr>
+      <tr><td>Gaussian splats</td><td>Small colored 3D blobs that render the object’s look</td></tr>
+      <tr><td>gsplat</td><td>The open-source library that trains the splats</td></tr>
+      <tr><td>Hinge, revolute joint</td><td>A joint that turns about one axis, like the lid</td></tr>
+      <tr><td>image2mass</td><td>A benchmark of weighed household objects with photos and human guesses</td></tr>
+      <tr><td>IoU</td><td>The overlap of two masks, from 0 to 1</td></tr>
+      <tr><td>Isaac Sim</td><td>NVIDIA’s robot simulator</td></tr>
+      <tr><td>L1 loss</td><td>The mean absolute difference between two images or two depth maps</td></tr>
+      <tr><td>LiDAR</td><td>The phone’s depth sensor: 256 × 192 depth values per frame</td></tr>
+      <tr><td>LiDAR fusion</td><td>Merging the LiDAR depth maps along the ARKit poses into a coarse surface</td></tr>
+      <tr><td>MapAnything</td><td>A model like VGGT that can also take the camera intrinsics, depth and poses (Ablation 6)</td></tr>
+      <tr><td>Mask</td><td>The object’s pixels in a frame</td></tr>
+      <tr><td>Mesh</td><td>The reconstructed surface. The simulator uses separate collision shapes for contact</td></tr>
+      <tr><td>MnRE</td><td>Mean of min(estimate / truth, truth / estimate): 1 is exact, 0.5 means a factor of 2 off</td></tr>
+      <tr><td>MobileBrick</td><td>A benchmark of LEGO models recorded with iPhone and iPad LiDAR, with exact 3D ground truth</td></tr>
+      <tr><td>PARIS</td><td>A benchmark of objects with a hinge, with the true axis</td></tr>
+      <tr><td>rembg</td><td>A tool that removes the background from an image. It gives the object masks</td></tr>
+      <tr><td>RMS</td><td>Root mean square, a typical size of the errors</td></tr>
+      <tr><td>SAM 2.1</td><td>Meta’s model that tracks an object’s mask through a video (Ablation 15)</td></tr>
+      <tr><td>SSIM</td><td>Image similarity from local structure (higher is closer)</td></tr>
+      <tr><td>Stray Scanner</td><td>The iPhone app that records the video, LiDAR depth and ARKit poses</td></tr>
+      <tr><td>VGGT</td><td>A pretrained model that estimates, from images alone, the depth of every pixel and the camera of each frame (where it stood, which way it pointed, how wide it saw), without scale</td></tr>
+      <tr><td>Visual hull</td><td>The space that falls inside the object’s outline in every view</td></tr>
+    </tbody>
+  </table></div>
 </div>
 
     </div>
