@@ -36,6 +36,8 @@ camera.position.set(0, 1.32, 0.3);
 const orbit = new OrbitControls(camera, renderer.domElement);
 orbit.target.set(0, TABLE_TOP + 0.06, TABLE_Z);
 orbit.update();
+orbit.enableZoom = false;                         // the page scrolls under the wheel until the scene is clicked
+orbit.addEventListener("start", () => { orbit.enableZoom = true; });
 
 scene.add(new THREE.HemisphereLight(0xffffff, 0x9a9a9a, 2.0));
 const sun = new THREE.DirectionalLight(0xffffff, 1.4);
