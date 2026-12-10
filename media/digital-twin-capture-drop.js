@@ -126,7 +126,7 @@ async function follow(id) {
     }
     if (j.confirmed && !confirmShown) $("job-confirm").innerHTML = `<p><b>Confirmed:</b> ${Math.round(j.confirmed.mass_g)} g (${esc(j.confirmed.mass_source)}).</p>`;
     if (j.status === "done" || j.status === "waiting") {
-      $("job-done").innerHTML = `${j.status === "done" ? "All stages are done" : "The shape is ready"}: <a href="/digital-twin-capture-object?id=${encodeURIComponent(id)}">see every step</a>, or <a href="/digital-twin-capture-vr?c=${encodeURIComponent(id)}">view it in VR</a>.`;
+      $("job-done").innerHTML = `${j.status === "done" ? "All stages are done" : "The shape is ready"}: <a href="/digital-twin-capture-object?id=${encodeURIComponent(id)}">see every step</a>, or <a href="/digital-twin-capture?c=${encodeURIComponent(id)}#vr">view it in VR</a>.`;
     }
     if (j.status === "done" || j.status === "failed") { clearInterval(timer); if (j.status === "done") store.set("dt-job", null); }
   };

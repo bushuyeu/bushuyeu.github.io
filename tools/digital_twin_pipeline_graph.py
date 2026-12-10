@@ -37,7 +37,7 @@ NODES = {
     "mesh":   (5, "Mesh and lid joint", "A visual hull from SAM 2.1 masks, colored from the photos; Claude marks the hinge and the lid on 4 views", "#step-5", "step"),
     "asset":  (6, "Physics check", "Mesh, joint and mass as a USD asset; Isaac Sim tests it", "#step-6", "step"),
 }
-OUT_LINKS = [("3D views below", "#pipeline"), ("VR headset", "/digital-twin-capture-vr")]
+OUT_LINKS = [("3D views below", "#pipeline"), ("VR headset", "#vr")]
 LANE_LABEL = "whole frames and ARKit cameras"
 
 # rows top to bottom; columns 0 (left), 1 (middle), 2 (right)

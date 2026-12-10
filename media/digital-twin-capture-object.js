@@ -41,7 +41,7 @@ async function load() {
   document.title = `${j.label || "An uploaded object"}, step by step — Pavel Bushuyeu`;
   $("obj-date").textContent = (j.events?.[0] || "").slice(0, 5) ? `Uploaded ${ID.slice(0, 10)}` : "";
   $("obj-status").textContent = j.status === "done" ? "All stages done" : `Status: ${j.status}`;
-  $("obj-vr").href = `/digital-twin-capture-vr?c=${encodeURIComponent(ID)}`;
+  $("obj-vr").href = `/digital-twin-capture?c=${encodeURIComponent(ID)}#vr`;
   const busy = j.status !== "done" && j.status !== "failed";
   $("obj-progress").hidden = !busy && j.status !== "failed";
   $("obj-progress").textContent = j.status === "failed" ? `This run failed: ${j.step}` : `Still running: ${j.step}`;
