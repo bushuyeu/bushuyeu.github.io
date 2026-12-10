@@ -97,7 +97,7 @@
 window.DT_ID = new URLSearchParams(location.search).get("id") || "";
 window.DT_API = await window.CAPTURE_API;
 window.DT_BASE = window.DT_API + "/files/" + encodeURIComponent(window.DT_ID) + "/web";
-await import("/media/digital-twin-capture.js?v=4");
+await import("/media/digital-twin-capture.js?v=6");
 await import("/media/digital-twin-capture-object.js?v=4");
 </script>
 <script src="faro.js" async></script>
