@@ -139,7 +139,7 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "WebPage", "author": {"@type": "Person", "@id": "https://bushuyeu.com/#person", "name": "Pavel Bushuyeu", "url": "https://bushuyeu.com/"}}
 </script>
-<script>window.DT_BASE = "/media/capture-moka-pot-take4-v6";  /* the 3D views show the pot */</script>
+<script>window.DT_BASE = "/media/capture-moka-pot-take4-v7";  /* the 3D views show the pot */</script>
 <script type="module" src="media/digital-twin-capture.js?v=4"></script>
 <script type="module" src="media/digital-twin-capture-drop.js?v=5"></script>
 <script src="media/capture-api.js?v=1" data-fallback="https://oasis-well-discovery-portland.trycloudflare.com"></script>
@@ -148,7 +148,7 @@
    The server's address: window.CAPTURE_API (media/capture-api.js, haw-ai-i/heco#24). */
 window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
   ? document.addEventListener("DOMContentLoaded", r) : r()).then(async () => {
-  const list = [{ name: "moka-pot", label: "moka pot", base: "/media/capture-moka-pot-take4-v6", splat: true, ply: true, version: 6 }];
+  const list = [{ name: "moka-pot", label: "moka pot", base: "/media/capture-moka-pot-take4-v7", splat: true, ply: true, version: 7 }];
   const API = (await window.CAPTURE_API) || document.getElementById("try")?.dataset.api;
   try {
     const ctl = new AbortController(); setTimeout(() => ctl.abort(), 6000);
@@ -207,7 +207,7 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
 
 
 <h2 id="pipeline">1 Demo: one video to a simulator object</h2>
-<p>One video of a moka pot goes in. Each stage shows what the upload pipeline made from it, step by step. The last stage is the object itself, which you can turn, open and pick up in VR. “How it works” under each stage has the details.</p>
+<p>One video of a moka pot goes in. Each stage shows what the pipeline made from it, step by step. Steps 4 and 5 use the newer recipe of December 10 (section 2). Uploads still use the previous one until it is tested on more videos. The last stage is the object itself, which you can turn, open and pick up in VR. “How it works” under each stage has the details.</p>
 <details class="how how--graph"><summary>The whole pipeline</summary>
     <figure class="pg-figure">
 <svg class="pg pg--desk" viewBox="0 0 760 810" width="760" height="810" aria-labelledby="pg-title-desk">
@@ -346,19 +346,20 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
   </li>
   <li class="step" id="step-4">
     <div class="step__visual">
-      <div class="viewer" id="splat-view"><p class="viewer__status" role="status">Loading the splats (5.0 MB)…<noscript> The 3D view needs JavaScript.</noscript></p></div>
+      <div class="viewer" id="splat-view"><p class="viewer__status" role="status">Loading the splats (17 MB)…<noscript> The 3D view needs JavaScript.</noscript></p></div>
     </div>
     <div class="step__text">
       <h3><span class="step__n">4</span> Gaussian splats</h3>
-      <p>A model of about half a million small 3D Gaussians is trained on this one video. Then the pot is cut out of the room. This is what it looks like from any side.</p>
+      <p>About 69,000 small 3D Gaussians are trained on the pot alone, from close-up crops of the sharpest frames of this one video. This is what it looks like from any side.</p>
     </div>
     <div class="step__wide">
       <details class="how"><summary>How it works</summary>
-      <p><b>What is trained.</b> About half a million 3D Gaussians, fit to this one video; nothing carries over to the next object. gsplat trains 30,000 steps on 530 whole frames, room included. The loss is 0.8 · L1 + 0.2 · D-SSIM on color, plus 0.2 × an L1 loss against the LiDAR depth, and each ARKit camera gets a small correction. 11–27 minutes on one GPU.</p>
-      <p><b>The cut.</b> After training, the object’s Gaussians are cut out in 3D: inside the visual hull (step 5) or within 4 mm of it, and inside the object’s SAM 2.1 mask in most frames that see them. They then train 3,000 more steps alone over random backgrounds (1 minute), which removes the streaks at the base. On held-out frames the pot scores 21.2 dB inside its mask.</p>
+      <p><b>Cameras.</b> A first model of the whole room aligns the phone’s cameras. gsplat trains about half a million 3D Gaussians for 30,000 steps on 530 whole frames, with 0.2 × an L1 loss against the LiDAR depth. Then each frame’s camera moves until that frame matches the model. Before this step, the training frames scored 2 dB below the held-out ones: their cameras disagreed by a few millimeters, and the model blurred to fit them all.</p>
+      <p><b>The pot alone.</b> A second model learns only the pot. SAM 2.1’s masks (step 5) hide the room. The pipeline crops each frame close around the pot from the full 1920 × 1440 video and scales the crop to 1024 × 1024. The background is a new random color at each step, so a Gaussian that only looked right against one background must fade. The training leaves out the motion-blurred frames. It keeps the 159 sharpest of the 530 training frames, by their sharpness relative to their neighbors. The loss is 0.8 · L1 + 0.2 · D-SSIM on color. 30,000 steps, about 8 minutes on one GPU. Nothing carries over to the next object.</p>
+      <p><b>Score.</b> On 76 held-out frames the pot scores 21.2 dB inside its mask (LPIPS 0.29). The previous pot on this page scored 15.9 dB. The page keeps every Gaussian with its view-dependent color (spherical harmonics of degree 3). The highlights on the metal move as you turn it. Fine print, such as the logo, is still blurred.</p>
       <figure>
         <img src="media/capture-moka-pot-take4-training.png?v=1" alt="Two plots of the training against the training step, 0 to 30,000. Top, the loss of one training frame falls from 0.19 at the start to about 0.03, with jumps to 0.06 and 0.07 at steps 4,000 and 12,000. Bottom, the number of Gaussians grows from 200,000 to 702,888 by step 16,000 and then stays the same. A separate point at step 30,000 shows the 556,735 Gaussians saved. A dashed line at step 15,000 marks where densification stops." width="682" height="990" loading="lazy">
-        <figcaption>The training log, every 2,000th step. Each loss is for one frame, so it is noisy. At the end, the pipeline drops the almost transparent Gaussians.</figcaption>
+        <figcaption>The room model’s training log, every 2,000th step. Each loss is for one frame, so it is noisy. At the end, the pipeline drops the almost transparent Gaussians.</figcaption>
       </figure>
       </details>
     </div>
@@ -380,21 +381,21 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
     </div>
     <div class="step__text">
       <h3><span class="step__n">5</span> Masks, mesh and lid joint</h3>
-      <p>SAM 2.1 finds the pot in every frame (blue). The masks carve a closed mesh. Claude marks the hinge, and the lid becomes a separate part on a joint. Use the slider to open it.</p>
+      <p>SAM 2.1 finds the pot in every frame (blue). The pot’s splats, seen from 320 directions, carve a closed mesh. Claude marks the hinge, and the lid becomes a separate part on a joint. Use the slider to open it.</p>
     </div>
     <div class="step__wide">
       <details class="how"><summary>How it works</summary>
-      <p><b>Mesh.</b> SAM 2.1 tracks the object through the frames and gives its masks. The pipeline carves a 1 mm grid with them: a cell stays if it is inside the mask in at least 90 % of the frames that see it (a visual hull). Each point takes the median color of the photos that see it face on. The mesh is closed, 131 mm tall.</p>
+      <p><b>Mesh.</b> SAM 2.1 tracks the object through the frames and gives its masks, which train the pot’s splats (step 4). The splats’ outline, rendered from 320 directions around the pot (below the table too), carves a 1 mm grid. A cell stays if it is inside the outline in at least 98 % of the directions (a visual hull). These outlines come from one 3D model, so they agree. The phone’s cameras disagree by a few millimeters, so carving with the masks at those cameras thinned the handle and cut off the base. No camera saw the underside, so the base is cut flat where the pot is 55 mm wide. Each point takes the median color of the photos that see it face on. The mesh is closed, 132 mm tall. On held-out frames its outline matches the SAM 2.1 mask with an IoU of 0.97 (the previous mesh: 0.91).</p>
       <p><b>Joint.</b> Claude marks the hinge pin’s ends and the lid’s seam on four views, and VGGT’s depth lifts the marks to 3D. Boolean operations cut a solid lid from the mesh above the seam. If the lid would swing into the body, the hinge moves until it clears. The joint is revolute, 0–95°, a typical range: the recording shows the lid closed only.</p>
       </details>
     </div>
   </li>
   <li class="step" id="step-6">
     <div class="step__visual">
-      <video class="clip" controls muted playsinline loop preload="metadata" poster="media/capture-moka-pot-take4-v6-isaac-poster.jpg" width="960" height="720">
-        <source src="media/capture-moka-pot-take4-v6-isaac.mp4" type="video/mp4">
+      <video class="clip" controls muted playsinline loop preload="metadata" poster="media/capture-moka-pot-take4-v7-isaac-poster.jpg" width="960" height="720">
+        <source src="media/capture-moka-pot-take4-v7-isaac.mp4" type="video/mp4">
       </video>
-      <p class="dl"><a href="media/capture-moka-pot-take4-v6-isaac.mp4">Isaac Sim clip (MP4, 0.2 MB)</a></p>
+      <p class="dl"><a href="media/capture-moka-pot-take4-v7-isaac.mp4">Isaac Sim clip (MP4, 0.2 MB)</a></p>
     </div>
     <div class="step__text">
       <h3><span class="step__n">6</span> Mass and physics check</h3>
@@ -422,7 +423,7 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
 </ol>
 
 <h2 id="improved">2 What improved the object</h2>
-<p>Each change was tested against the step before it, on two videos of the pot or on the public benchmarks (section 3). The pipeline now does all of them.</p>
+<p>Each change was tested against the step before it, on two videos of the pot or on the public benchmarks (section 3). The pipeline now does all of them, except the last three, which the demo object uses and uploads get after more tests (<a href="https://github.com/haw-ai-i/heco/issues/25" rel="noopener" target="_blank">heco#25</a>).</p>
 <div class="scroll"><table>
   <thead><tr><th>Change</th><th>Before → after</th><th>Tested on</th></tr></thead>
   <tbody>
@@ -437,8 +438,15 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
     <tr><td><b>SAM 2.1 masks instead of rembg</b></td><td>The cut object 14.1 → 21.6 dB inside the GT mask; the hull 12.1 → 10.4 mm</td><td>7 LEGO models</td></tr>
     <tr><td><b>The object’s size from the LiDAR</b></td><td>Large objects are no longer cut at 15 cm from the axis or 40 cm up</td><td>11 LEGO models</td></tr>
     <tr><td>Linear colors in the simulator asset</td><td>Isaac Sim shows the photo colors, not washed out</td><td>The pot</td></tr>
+    <tr><td><b>Align the cameras to a room model, then train the pot alone on close-up crops</b></td><td>15.9 → 19.9 dB inside the pot</td><td>The pot, 76 held-out frames</td></tr>
+    <tr><td><b>Leave out the motion-blurred frames</b></td><td>19.9 → 21.2 dB</td><td>The pot, 76 held-out frames</td></tr>
+    <tr><td><b>Carve the mesh from the splats’ outlines</b></td><td>Outline IoU 0.91 → 0.97. The base and the handle keep their shape</td><td>The pot, 76 held-out frames</td></tr>
   </tbody>
 </table></div>
+<figure>
+  <img src="media/capture-moka-pot-v6-v7.jpg?v=1" alt="Three held-out frames of the moka pot, one per row. Left, the photo. Middle, the previous splats: the edges are soft, the logo is a dark smudge and the outline is ragged. Right, the new splats: crisp edges, the safety valve and the hinge show, and part of the logo figure appears; the lettering is still blurred." width="1092" height="1092" loading="lazy">
+  <figcaption>The splats at three frames the training never saw: the photo, the previous pot (15.9 dB inside the mask) and the pot now (21.2 dB).</figcaption>
+</figure>
 <figure>
   <img src="media/capture-moka-pot-steps-isaac.jpg?v=4" alt="Three frames of the moka pot in Isaac Sim with the lid open, labeled A to C. A, fused depth and a thin lid: a crumpled shell with holes and a ragged sheet for a lid. B, depth training and a voxel lid: straighter walls but drips, and a lumpy lid. C, the visual hull and an exact lid, the asset now: a clean pot body and a solid disc with the knob." width="1443" height="739" loading="lazy">
   <figcaption>The pot in Isaac Sim, lid open, after each step. C is the mesh and lid the pipeline makes now.</figcaption>
