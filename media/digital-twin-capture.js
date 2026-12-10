@@ -107,7 +107,9 @@ async function meshViewer(box) {
   const { renderer, scene, camera, controls } = makeView(box);
   await frameObject(camera, controls);
   const info = await (await fetch(`${BASE}.json${V}`)).json();
-  const gltf = await new GLTFLoader().loadAsync(`${BASE}.glb${V}`);
+  // a mesh with a texture baked from the video frames, when there is one (haw-ai-i/heco#25)
+  const tex = info.mesh && info.mesh.textured_glb;
+  const gltf = await new GLTFLoader().loadAsync(tex ? BASE.replace(/[^/]*$/, "") + tex : `${BASE}.glb${V}`);
   // Soft light from all around, as in Isaac Sim, plus a weak key light. The vertex colours are what the camera saw,
   // so the light is set to show the object as bright as in the photos (calibrated on take 4, haw-ai-i/heco#18).
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -137,8 +139,9 @@ async function meshViewer(box) {
     // 0.01-unit grid, which is 1 cm here, so it runs in millimetres.
     g.scale(1000, 1000, 1000);
     o.geometry = toCreasedNormals(g, THREE.MathUtils.degToRad(60)).scale(0.001, 0.001, 0.001);
-    o.material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, metalness: 0.1,
-                                                  side: THREE.DoubleSide });
+    const map = o.material && o.material.map;       // the baked texture keeps its colour space (sRGB)
+    o.material = new THREE.MeshStandardMaterial({ map: map || null, vertexColors: !map, roughness: 0.6,
+                                                  metalness: 0.1, side: THREE.DoubleSide });
     if (o.name === lidName) lid = o;
   });
   scene.add(gltf.scene);

@@ -140,7 +140,7 @@
 {"@context": "https://schema.org", "@type": "WebPage", "author": {"@type": "Person", "@id": "https://bushuyeu.com/#person", "name": "Pavel Bushuyeu", "url": "https://bushuyeu.com/"}}
 </script>
 <script>window.DT_BASE = "/media/capture-moka-pot-take4-v7";  /* the 3D views show the pot */</script>
-<script type="module" src="media/digital-twin-capture.js?v=4"></script>
+<script type="module" src="media/digital-twin-capture.js?v=5"></script>
 <script type="module" src="media/digital-twin-capture-drop.js?v=5"></script>
 <script src="media/capture-api.js?v=1" data-fallback="https://oasis-well-discovery-portland.trycloudflare.com"></script>
 <script>
@@ -163,7 +163,7 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
   return list;
 });
 </script>
-<script type="module" src="media/digital-twin-capture-vr.js?v=6"></script>
+<script type="module" src="media/digital-twin-capture-vr.js?v=7"></script>
 <script src="faro.js" async></script>
 <script src="theme.js?v=2" defer></script>
 </head>
@@ -370,7 +370,7 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
         <img src="media/capture-moka-pot-sam-mask.jpg?v=1" alt="The first frame of the video, darkened, with the moka pot covered by a blue mask and a white outline: SAM 2.1 keeps the body, the handle and the knob, and leaves out the table and the wall." width="720" height="960" loading="lazy">
         <figcaption>SAM 2.1’s mask of the pot in the first frame.</figcaption>
       </figure>
-      <div class="viewer" id="mesh-view"><p class="viewer__status" role="status">Loading the mesh (1.9 MB)…<noscript> The 3D view needs JavaScript.</noscript></p></div>
+      <div class="viewer" id="mesh-view"><p class="viewer__status" role="status">Loading the mesh (5.1 MB)…<noscript> The 3D view needs JavaScript.</noscript></p></div>
       <div class="lid-controls">
         <label for="lid-angle">Lid angle</label>
         <input type="range" id="lid-angle" min="0" max="95" step="1" value="0" disabled>
@@ -381,11 +381,11 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
     </div>
     <div class="step__text">
       <h3><span class="step__n">5</span> Masks, mesh and lid joint</h3>
-      <p>SAM 2.1 finds the pot in every frame (blue). The pot’s splats, seen from 320 directions, carve a closed mesh. Claude marks the hinge, and the lid becomes a separate part on a joint. Use the slider to open it.</p>
+      <p>SAM 2.1 finds the pot in every frame (blue). The pot’s splats, seen from about 290 directions, carve a closed mesh. Claude marks the hinge, and the lid becomes a separate part on a joint. Use the slider to open it.</p>
     </div>
     <div class="step__wide">
       <details class="how"><summary>How it works</summary>
-      <p><b>Mesh.</b> SAM 2.1 tracks the object through the frames and gives its masks, which train the pot’s splats (step 4). The splats’ outline, rendered from 320 directions around the pot (below the table too), carves a 1 mm grid. A cell stays if it is inside the outline in at least 98 % of the directions (a visual hull). These outlines come from one 3D model, so they agree. The phone’s cameras disagree by a few millimeters, so carving with the masks at those cameras thinned the handle and cut off the base. No camera saw the underside, so the base is cut flat where the pot is 55 mm wide. Each point takes the median color of the photos that see it face on. The mesh is closed, 132 mm tall. On held-out frames its outline matches the SAM 2.1 mask with an IoU of 0.97 (the previous mesh: 0.94, each scored at its own cameras).</p>
+      <p><b>Mesh.</b> SAM 2.1 tracks the object through the frames and gives its masks, which train the pot’s splats (step 4). The splats’ outline (alpha above 0.3), rendered from about 290 directions around the pot, carves a 1 mm grid. A cell stays if it is inside the outline in at least 98 % of the directions (a visual hull), and nothing goes below the table. These outlines come from one 3D model, so they agree. The phone’s cameras disagree by a few millimeters, so carving with the masks at those cameras thinned the handle and cut off the base. The directions stay within 25° of the heights the phone filmed from. From far above, the splats of the shiny rim render half transparent and carved notches into it. On this page the mesh carries a 2048 px texture, baked from the 20 sharpest training frames, so the lettering on the pot shows. The simulator asset still takes one color per point: the median of the photos that see it face on. The mesh is closed, 133 mm tall, with a flat base 55 mm wide. On held-out frames its outline matches the SAM 2.1 mask with an IoU of 0.98 (the previous mesh: 0.94, each scored at its own cameras).</p>
       <p><b>Joint.</b> Claude marks the hinge pin’s ends and the lid’s seam on four views, and VGGT’s depth lifts the marks to 3D. Boolean operations cut a solid lid from the mesh above the seam. If the lid would swing into the body, the hinge moves until it clears. The joint is revolute, 0–95°, a typical range: the recording shows the lid closed only.</p>
       </details>
     </div>
@@ -423,7 +423,7 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
 </ol>
 
 <h2 id="improved">2 What improved the object</h2>
-<p>Each change was tested against the step before it, on two videos of the pot or on the public benchmarks (section 3). The pipeline now does all of them, except the last three, which the demo object uses and uploads get after more tests (<a href="https://github.com/haw-ai-i/heco/issues/25" rel="noopener" target="_blank">heco#25</a>).</p>
+<p>Each change was tested against the step before it, on two videos of the pot or on the public benchmarks (section 3). The pipeline now does all of them, except the last four, which the demo object uses and uploads get after more tests (<a href="https://github.com/haw-ai-i/heco/issues/25" rel="noopener" target="_blank">heco#25</a>).</p>
 <div class="scroll"><table>
   <thead><tr><th>Change</th><th>Before → after</th><th>Tested on</th></tr></thead>
   <tbody>
@@ -440,7 +440,8 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
     <tr><td>Linear colors in the simulator asset</td><td>Isaac Sim shows the photo colors, not washed out</td><td>The pot</td></tr>
     <tr><td><b>Align the cameras to a room model, then train the pot alone on close-up crops</b></td><td>15.9 → 19.9 dB inside the pot</td><td>The pot, 76 held-out frames</td></tr>
     <tr><td><b>Leave out the motion-blurred frames</b></td><td>19.9 → 21.2 dB (the whole recipe on the second video: 16.3 → 21.8 dB)</td><td>The pot, 76 held-out frames</td></tr>
-    <tr><td><b>Carve the mesh from the splats’ outlines</b></td><td>Outline IoU 0.94 → 0.97, outline error 5.9 → 2.6 px. The base and the handle keep their shape</td><td>The pot, 76 held-out frames; second video 0.94 → 0.98</td></tr>
+    <tr><td><b>A texture on the mesh, baked from the sharpest frames</b></td><td>The lettering and the logo show. LPIPS 0.30 → 0.25 at held-out frames</td><td>The pot, 76 held-out frames</td></tr>
+    <tr><td><b>Carve the mesh from the splats’ outlines</b></td><td>Outline IoU 0.94 → 0.98, outline error 5.9 → 2.0 px. The base and the handle keep their shape</td><td>The pot, 76 held-out frames; second video 0.94 → 0.98</td></tr>
   </tbody>
 </table></div>
 <figure>

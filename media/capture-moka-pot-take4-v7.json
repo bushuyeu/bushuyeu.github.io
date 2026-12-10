@@ -34,19 +34,29 @@
   "trained": "the pot alone (SAM 2.1 masks, random backgrounds), 1024 px crops of the 1920 px frames, the 159 sharpest of 530 training frames, cameras aligned to a room model (haw-ai-i/heco#25)"
  },
  "mesh": {
-  "triangles": 102106,
-  "part_triangles": 18228,
-  "source": "visual hull carved from the splats' outlines (320 directions), flat base (haw-ai-i/heco#25)"
+  "triangles": 98318,
+  "part_triangles": 17720,
+  "source": "visual hull carved from the splats' outlines, views within 25 degrees of the recording's camera elevations, alpha 0.3, table floor (haw-ai-i/heco#25)",
+  "textured_glb": "capture-moka-pot-take4-v7-textured.glb",
+  "texture": {
+   "size": 2048,
+   "frames": 20,
+   "source": "the 20 sharpest training frames, back-projected (Open3D UVAtlas + project_images_to_albedo, haw-ai-i/heco#25)",
+   "lpips_heldout": 0.247,
+   "lpips_vertex_colors": 0.302,
+   "psnr_heldout_db": 14.51,
+   "psnr_vertex_colors_db": 14.92
+  }
  },
  "gate_pass": true,
  "view": {
   "target": [
-   0.0207,
-   -0.023,
-   0.0659
+   0.0208,
+   -0.0229,
+   0.0663
   ],
-  "height": 0.1317,
-  "width": 0.1411
+  "height": 0.1326,
+  "width": 0.1454
  },
  "points": 62623
 }

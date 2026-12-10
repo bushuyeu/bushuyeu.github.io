@@ -139,7 +139,8 @@ function mountVR(box) {
     const v = cap.version ? `?v=${cap.version}` : "";
 
     const info = await fetch(`${cap.base}.json${v}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-    const gltf = await new GLTFLoader().loadAsync(`${cap.base}.glb${v}`);
+    const tex = info && info.mesh && info.mesh.textured_glb;     // baked from the video frames (haw-ai-i/heco#25)
+    const gltf = await new GLTFLoader().loadAsync(tex ? cap.base.replace(/[^/]*$/, "") + tex : `${cap.base}.glb${v}`);
     let minZ = Infinity;
     gltf.scene.traverse((o) => {
       if (!o.isMesh) return;
@@ -155,7 +156,9 @@ function mountVR(box) {
         }
         g.setAttribute("color", new THREE.BufferAttribute(lin, 3));
       }
-      o.material = new THREE.MeshStandardMaterial({ vertexColors: !!c, color: c ? 0xffffff : 0xb8b8b8,
+      const map = o.material && o.material.map;
+      o.material = new THREE.MeshStandardMaterial({ map: map || null, vertexColors: !map && !!c,
+                                                    color: map || c ? 0xffffff : 0xb8b8b8,
                                                     roughness: 0.6, metalness: 0.1, side: THREE.DoubleSide });
     });
     if (!isFinite(minZ)) minZ = 0;
