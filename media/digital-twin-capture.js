@@ -109,7 +109,7 @@ async function meshViewer(box) {
   const info = await (await fetch(`${BASE}.json${V}`)).json();
   // a mesh with a texture baked from the video frames, when there is one (haw-ai-i/heco#25)
   const tex = info.mesh && info.mesh.textured_glb;
-  const gltf = await new GLTFLoader().loadAsync(tex ? BASE.replace(/[^/]*$/, "") + tex : `${BASE}.glb${V}`);
+  const gltf = await new GLTFLoader().loadAsync(tex ? `${BASE}-textured.glb${V}` : `${BASE}.glb${V}`);
   // Soft light from all around, as in Isaac Sim, plus a weak key light. The vertex colours are what the camera saw,
   // so the light is set to show the object as bright as in the photos (calibrated on take 4, haw-ai-i/heco#18).
   const pmrem = new THREE.PMREMGenerator(renderer);

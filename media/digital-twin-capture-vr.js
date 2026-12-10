@@ -140,7 +140,7 @@ function mountVR(box) {
 
     const info = await fetch(`${cap.base}.json${v}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
     const tex = info && info.mesh && info.mesh.textured_glb;     // baked from the video frames (haw-ai-i/heco#25)
-    const gltf = await new GLTFLoader().loadAsync(tex ? cap.base.replace(/[^/]*$/, "") + tex : `${cap.base}.glb${v}`);
+    const gltf = await new GLTFLoader().loadAsync(tex ? `${cap.base}-textured.glb${v}` : `${cap.base}.glb${v}`);
     let minZ = Infinity;
     gltf.scene.traverse((o) => {
       if (!o.isMesh) return;

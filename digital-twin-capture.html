@@ -140,7 +140,7 @@
 {"@context": "https://schema.org", "@type": "WebPage", "author": {"@type": "Person", "@id": "https://bushuyeu.com/#person", "name": "Pavel Bushuyeu", "url": "https://bushuyeu.com/"}}
 </script>
 <script>window.DT_BASE = "/media/capture-moka-pot-take4-v7";  /* the 3D views show the pot */</script>
-<script type="module" src="media/digital-twin-capture.js?v=5"></script>
+<script type="module" src="media/digital-twin-capture.js?v=6"></script>
 <script type="module" src="media/digital-twin-capture-drop.js?v=5"></script>
 <script src="media/capture-api.js?v=1" data-fallback="https://oasis-well-discovery-portland.trycloudflare.com"></script>
 <script>
@@ -156,14 +156,14 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
     for (const it of items) {
       if (it.files && it.files["web.glb"]) {
         list.push({ name: it.id, label: it.label || it.id, base: API + "/files/" + it.id + "/web",
-                    splat: !!it.files["web.splat"], version: 1 });
+                    splat: !!it.files["web.splat"], ply: !!it.files["web.ply"], version: 1 });
       }
     }
   } catch (e) { /* offline: the moka pot only */ }
   return list;
 });
 </script>
-<script type="module" src="media/digital-twin-capture-vr.js?v=7"></script>
+<script type="module" src="media/digital-twin-capture-vr.js?v=8"></script>
 <script src="faro.js" async></script>
 <script src="theme.js?v=2" defer></script>
 </head>
@@ -207,7 +207,7 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
 
 
 <h2 id="pipeline">1 Demo: one video to a simulator object</h2>
-<p>One video of a moka pot goes in. Each stage shows what the pipeline made from it, step by step. Steps 4 and 5 use the newer recipe of December 10 (section 2). Uploads still use the previous one until it is tested on more videos. The last stage is the object itself, which you can turn, open and pick up in VR. “How it works” under each stage has the details.</p>
+<p>One video of a moka pot goes in. Each stage shows what the upload pipeline made from it, step by step. The last stage is the object itself, which you can turn, open and pick up in VR. “How it works” under each stage has the details.</p>
 <details class="how how--graph"><summary>The whole pipeline</summary>
     <figure class="pg-figure">
 <svg class="pg pg--desk" viewBox="0 0 760 810" width="760" height="810" aria-labelledby="pg-title-desk">
@@ -423,7 +423,7 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
 </ol>
 
 <h2 id="improved">2 What improved the object</h2>
-<p>Each change was tested against the step before it, on two videos of the pot or on the public benchmarks (section 3). The pipeline now does all of them, except the last four, which the demo object uses and uploads get after more tests (<a href="https://github.com/haw-ai-i/heco/issues/25" rel="noopener" target="_blank">heco#25</a>).</p>
+<p>Each change was tested against the step before it, on two videos of the pot or on the public benchmarks (section 3). The pipeline now does all of them. The last four came on December 10 (<a href="https://github.com/haw-ai-i/heco/issues/25" rel="noopener" target="_blank">heco#25</a>).</p>
 <div class="scroll"><table>
   <thead><tr><th>Change</th><th>Before → after</th><th>Tested on</th></tr></thead>
   <tbody>
@@ -485,7 +485,7 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
 
 <h2 id="try-it">4 Try your object</h2>
 <div id="try" data-api="https://oasis-well-discovery-portland.trycloudflare.com">
-<p>Record an object with the free <a href="https://apps.apple.com/us/app/stray-scanner/id1557051662" rel="noopener" target="_blank">Stray Scanner</a> app (<a href="https://github.com/strayrobots/scanner" rel="noopener" target="_blank">open source</a>) on an iPhone or iPad Pro with LiDAR, export a zip and drop it here. The pipeline runs all six steps in about 25 minutes, one upload at a time, and returns a page with every step.</p>
+<p>Record an object with the free <a href="https://apps.apple.com/us/app/stray-scanner/id1557051662" rel="noopener" target="_blank">Stray Scanner</a> app (<a href="https://github.com/strayrobots/scanner" rel="noopener" target="_blank">open source</a>) on an iPhone or iPad Pro with LiDAR, export a zip and drop it here. The pipeline runs all six steps in about 40 minutes, one upload at a time, and returns a page with every step.</p>
 <p><b>How to record.</b> Follow the rules under “How it works” in <a href="#step-1">stage 1</a>.</p>
 <p id="try-offline" class="note" hidden>The processing server is offline. It runs on Pavel’s computer. Try again later.</p>
 <div id="try-online" hidden>
