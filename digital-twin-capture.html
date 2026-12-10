@@ -112,7 +112,7 @@
   .vr-panel { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 0.6em; font-size: 0.9rem; }
   .vr-panel:not(:has(:not([hidden]))) { display: none; }
   .vr-panel [hidden] { display: none !important; }
-  .vr-button-slot button { position: static !important; transform: none !important; }
+  .vr-button-slot > * { position: static !important; transform: none !important; }
   .vr-embed--hero { margin: 1.4em 0 0.4em; }
   @media (max-width: 720px) { .vr-box { aspect-ratio: 4 / 3; } }
   /* demo-first layout (site#174) */
@@ -162,7 +162,7 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
   return list;
 });
 </script>
-<script type="module" src="media/digital-twin-capture-vr.js?v=4"></script>
+<script type="module" src="media/digital-twin-capture-vr.js?v=5"></script>
 <script src="faro.js" async></script>
 <script src="theme.js?v=2" defer></script>
 </head>
