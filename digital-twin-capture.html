@@ -126,7 +126,7 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "WebPage", "author": {"@type": "Person", "@id": "https://bushuyeu.com/#person", "name": "Pavel Bushuyeu", "url": "https://bushuyeu.com/"}}
 </script>
-<script>window.DT_BASE = "/media/capture-moka-pot-take4-v6";  /* the 3D views show take 4 */</script>
+<script>window.DT_BASE = "/media/capture-moka-pot-take4-v6";  /* the 3D views show the pot */</script>
 <script type="module" src="media/digital-twin-capture.js?v=4"></script>
 <script type="module" src="media/digital-twin-capture-drop.js?v=4"></script>
 <script>
@@ -282,7 +282,7 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
 <h2 id="abstract">Abstract</h2>\n<p>A 30-second iPhone recording becomes a moka pot in meters: Gaussian splats for its look, a closed mesh with a solid lid on a revolute joint, and a simulator asset that passes an Isaac Sim check. The table below lists the changes that improved the object. On public benchmarks, SAM 2.1 masks raised the cut object from 14.1 to 21.6 dB, and Claude’s mass estimates beat people’s. Size, mass and hinge are not yet measured on the real pot.</p>
 
 <h2 id="pipeline">1 Method</h2>
-<p>All outputs below come from take 4, which passes every capture check, as the upload pipeline made them.</p>
+<p>All outputs below come from one video of the pot, which passes every capture check, as the upload pipeline made them.</p>
 <ol class="chain">
   <li class="step" id="step-1">
     <div class="step__visual">
@@ -323,7 +323,7 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
     <div class="step__visual">
       <figure>
         <img src="media/capture-moka-pot-take4-camera-path.png?v=2" alt="The camera path of the input recording, as dots that darken from start to end. Seen from above, it circles the pot once at about 22 to 26 cm, outside a dashed 20 cm circle. Seen from the side, it stays about 11 cm above the table, on a dashed line at 25 degrees from the pot's base; a second dashed line marks 70 degrees." width="682" height="1265" loading="lazy">
-        <figcaption>Take 4’s camera path from above and from the side. Dashed lines mark two check limits.</figcaption>
+        <figcaption>The video’s camera path from above and from the side. Dashed lines mark two check limits.</figcaption>
       </figure>
     </div>
     <div class="step__text">
@@ -361,8 +361,8 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
     <div class="step__visual">
       <div class="viewer" id="splat-view"><p class="viewer__status" role="status">Loading the splats (5.0 MB)…<noscript> The 3D view needs JavaScript.</noscript></p></div>
       <figure>
-        <img src="media/capture-moka-pot-take4-training.png?v=1" alt="Two plots of take 4's training against the training step, 0 to 30,000. Top, the loss of one training frame falls from 0.19 at the start to about 0.03, with jumps to 0.06 and 0.07 at steps 4,000 and 12,000. Bottom, the number of Gaussians grows from 200,000 to 702,888 by step 16,000 and then stays the same. A separate point at step 30,000 shows the 556,735 Gaussians saved. A dashed line at step 15,000 marks where densification stops." width="682" height="990" loading="lazy">
-        <figcaption>Take 4’s training log, every 2,000th step. Each loss is for one frame, so it is noisy. At the end, the pipeline drops the almost transparent Gaussians.</figcaption>
+        <img src="media/capture-moka-pot-take4-training.png?v=1" alt="Two plots of the training against the training step, 0 to 30,000. Top, the loss of one training frame falls from 0.19 at the start to about 0.03, with jumps to 0.06 and 0.07 at steps 4,000 and 12,000. Bottom, the number of Gaussians grows from 200,000 to 702,888 by step 16,000 and then stays the same. A separate point at step 30,000 shows the 556,735 Gaussians saved. A dashed line at step 15,000 marks where densification stops." width="682" height="990" loading="lazy">
+        <figcaption>The training log, every 2,000th step. Each loss is for one frame, so it is noisy. At the end, the pipeline drops the almost transparent Gaussians.</figcaption>
       </figure>
     </div>
     <div class="step__text">
@@ -404,18 +404,18 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
 </ol>
 
 <h2 id="improved">2 What improved the object</h2>
-<p>Each change was tested against the step before it, on the pot (takes 4 and 5) or on the public benchmarks (section 3). The pipeline now does all of them.</p>
+<p>Each change was tested against the step before it, on two videos of the pot or on the public benchmarks (section 3). The pipeline now does all of them.</p>
 <div class="scroll"><table>
   <thead><tr><th>Change</th><th>Before → after</th><th>Tested on</th></tr></thead>
   <tbody>
     <tr><td>Train the splats on whole frames and cut the object out afterwards</td><td>+1.6 to 2.6 dB inside the object</td><td>The pot</td></tr>
-    <tr><td>Fit the LiDAR depth in the splat training</td><td>+0.35 dB; straighter walls</td><td>Takes 4 and 5</td></tr>
+    <tr><td>Fit the LiDAR depth in the splat training</td><td>+0.14 to +0.61 dB over 3 seeds, straighter walls</td><td>Two videos of the pot</td></tr>
     <tr><td>Carve the mesh from the masks (a visual hull)</td><td>A closed mesh, without the drips and holes of the fused depth on shiny metal</td><td>The pot</td></tr>
     <tr><td>Cut the lid exactly with Boolean operations</td><td>A solid lid with its knob, 41 g</td><td>The pot</td></tr>
     <tr><td>Keep sharp edges; one color on the cut faces</td><td>A crisp rim, no fans of light</td><td>The pot</td></tr>
     <tr><td>Fill holes in the masks before carving</td><td>The groove behind the handle fills (up to 3.7 mm)</td><td>The pot</td></tr>
-    <tr><td>Train the cut object’s splats alone</td><td>The streaks at the base go</td><td>Takes 4 and 5</td></tr>
-    <tr><td>Move the hinge when the lid hits the body</td><td>Take 5: 8 mm up, no overlap</td><td>Take 5</td></tr>
+    <tr><td>Train the cut object’s splats alone</td><td>The streaks at the base go</td><td>Two videos of the pot</td></tr>
+    <tr><td>Move the hinge when the lid hits the body</td><td>The hinge moves 8 mm up, no overlap</td><td>Second video</td></tr>
     <tr><td><b>SAM 2.1 masks instead of rembg</b></td><td>The cut object 14.1 → 21.6 dB inside the GT mask; the hull 12.1 → 10.4 mm</td><td>7 LEGO models</td></tr>
     <tr><td><b>The object’s size from the LiDAR</b></td><td>Large objects are no longer cut at 15 cm from the axis or 40 cm up</td><td>11 LEGO models</td></tr>
     <tr><td>Linear colors in the simulator asset</td><td>Isaac Sim shows the photo colors, not washed out</td><td>The pot</td></tr>
@@ -423,7 +423,7 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
 </table></div>
 <figure>
   <img src="media/capture-moka-pot-steps-isaac.jpg?v=4" alt="Three frames of the moka pot in Isaac Sim with the lid open, labeled A to C. A, fused depth and a thin lid: a crumpled shell with holes and a ragged sheet for a lid. B, depth training and a voxel lid: straighter walls but drips, and a lumpy lid. C, the visual hull and an exact lid, the asset now: a clean pot body and a solid disc with the knob." width="1443" height="739" loading="lazy">
-  <figcaption>Take 4 in Isaac Sim, lid open, after each step. C is the mesh and lid the pipeline makes now.</figcaption>
+  <figcaption>The pot in Isaac Sim, lid open, after each step. C is the mesh and lid the pipeline makes now.</figcaption>
 </figure>
 
 <h2 id="benchmarks">3 Benchmarks</h2>
