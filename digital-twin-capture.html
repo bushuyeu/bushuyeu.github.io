@@ -385,7 +385,7 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
     </div>
     <div class="step__wide">
       <details class="how"><summary>How it works</summary>
-      <p><b>Mesh.</b> SAM 2.1 tracks the object through the frames and gives its masks, which train the pot’s splats (step 4). The splats’ outline, rendered from 320 directions around the pot (below the table too), carves a 1 mm grid. A cell stays if it is inside the outline in at least 98 % of the directions (a visual hull). These outlines come from one 3D model, so they agree. The phone’s cameras disagree by a few millimeters, so carving with the masks at those cameras thinned the handle and cut off the base. No camera saw the underside, so the base is cut flat where the pot is 55 mm wide. Each point takes the median color of the photos that see it face on. The mesh is closed, 132 mm tall. On held-out frames its outline matches the SAM 2.1 mask with an IoU of 0.97 (the previous mesh: 0.91).</p>
+      <p><b>Mesh.</b> SAM 2.1 tracks the object through the frames and gives its masks, which train the pot’s splats (step 4). The splats’ outline, rendered from 320 directions around the pot (below the table too), carves a 1 mm grid. A cell stays if it is inside the outline in at least 98 % of the directions (a visual hull). These outlines come from one 3D model, so they agree. The phone’s cameras disagree by a few millimeters, so carving with the masks at those cameras thinned the handle and cut off the base. No camera saw the underside, so the base is cut flat where the pot is 55 mm wide. Each point takes the median color of the photos that see it face on. The mesh is closed, 132 mm tall. On held-out frames its outline matches the SAM 2.1 mask with an IoU of 0.97 (the previous mesh: 0.94, each scored at its own cameras).</p>
       <p><b>Joint.</b> Claude marks the hinge pin’s ends and the lid’s seam on four views, and VGGT’s depth lifts the marks to 3D. Boolean operations cut a solid lid from the mesh above the seam. If the lid would swing into the body, the hinge moves until it clears. The joint is revolute, 0–95°, a typical range: the recording shows the lid closed only.</p>
       </details>
     </div>
@@ -439,8 +439,8 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
     <tr><td><b>The object’s size from the LiDAR</b></td><td>Large objects are no longer cut at 15 cm from the axis or 40 cm up</td><td>11 LEGO models</td></tr>
     <tr><td>Linear colors in the simulator asset</td><td>Isaac Sim shows the photo colors, not washed out</td><td>The pot</td></tr>
     <tr><td><b>Align the cameras to a room model, then train the pot alone on close-up crops</b></td><td>15.9 → 19.9 dB inside the pot</td><td>The pot, 76 held-out frames</td></tr>
-    <tr><td><b>Leave out the motion-blurred frames</b></td><td>19.9 → 21.2 dB</td><td>The pot, 76 held-out frames</td></tr>
-    <tr><td><b>Carve the mesh from the splats’ outlines</b></td><td>Outline IoU 0.91 → 0.97. The base and the handle keep their shape</td><td>The pot, 76 held-out frames</td></tr>
+    <tr><td><b>Leave out the motion-blurred frames</b></td><td>19.9 → 21.2 dB (the whole recipe on the second video: 16.3 → 21.8 dB)</td><td>The pot, 76 held-out frames</td></tr>
+    <tr><td><b>Carve the mesh from the splats’ outlines</b></td><td>Outline IoU 0.94 → 0.97, outline error 5.9 → 2.6 px. The base and the handle keep their shape</td><td>The pot, 76 held-out frames; second video 0.94 → 0.98</td></tr>
   </tbody>
 </table></div>
 <figure>
