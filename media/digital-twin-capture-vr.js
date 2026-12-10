@@ -34,10 +34,13 @@ function mountVR(box) {
   const vrButton = VRButton.createButton(renderer);
     vrButton.removeAttribute("id");               // two scenes: no duplicate ids
     const slot = $("vr-button-slot");
-  if (slot) {                                   // Enter VR only where immersive VR works (a headset)
-    slot.hidden = true;
-    slot.appendChild(vrButton);
-    navigator.xr?.isSessionSupported("immersive-vr").then((ok) => { slot.hidden = !ok; }).catch(() => {});
+  if (slot) {                                   // Enter VR only where immersive VR works (a headset); browsers
+    slot.hidden = true;                         // without WebXR get no button and no "WebXR not available" note
+    if (navigator.xr) {
+      navigator.xr.isSessionSupported("immersive-vr").then((ok) => {
+        if (ok) { slot.appendChild(vrButton); slot.hidden = false; }
+      }).catch(() => {});
+    }
   }
 
   const scene = new THREE.Scene();
