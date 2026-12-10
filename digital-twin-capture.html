@@ -141,14 +141,15 @@
 </script>
 <script>window.DT_BASE = "/media/capture-moka-pot-take4-v6";  /* the 3D views show the pot */</script>
 <script type="module" src="media/digital-twin-capture.js?v=4"></script>
-<script type="module" src="media/digital-twin-capture-drop.js?v=4"></script>
+<script type="module" src="media/digital-twin-capture-drop.js?v=5"></script>
+<script src="media/capture-api.js?v=1" data-fallback="https://oasis-well-discovery-portland.trycloudflare.com"></script>
 <script>
 /* The VR scene's objects: the moka pot, plus the gallery of the processing server when it is online (site#121).
-   The server's address is the one of the drop zone (#try data-api). */
+   The server's address: window.CAPTURE_API (media/capture-api.js, haw-ai-i/heco#24). */
 window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
   ? document.addEventListener("DOMContentLoaded", r) : r()).then(async () => {
   const list = [{ name: "moka-pot", label: "moka pot", base: "/media/capture-moka-pot-take4-v6", splat: true, version: 6 }];
-  const API = document.getElementById("try")?.dataset.api;
+  const API = (await window.CAPTURE_API) || document.getElementById("try")?.dataset.api;
   try {
     const ctl = new AbortController(); setTimeout(() => ctl.abort(), 6000);
     const items = (await (await fetch(API + "/api/gallery", { signal: ctl.signal })).json()).items || [];

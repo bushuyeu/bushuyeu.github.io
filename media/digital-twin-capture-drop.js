@@ -1,7 +1,7 @@
 // Drop zone for /digital-twin-capture (bushuyeu/bushuyeu.github.io#121).
 // The page is static; uploads go to the capture app's API (data-api on #try), which runs the pipeline.
 const root = document.getElementById("try");
-const API = root?.dataset.api || "";
+const API = (await window.CAPTURE_API) || root?.dataset.api || "";   // haw-ai-i/heco#24
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const store = {
