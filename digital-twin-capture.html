@@ -105,13 +105,15 @@
   /* the VR scene at the top (WebXR; media/digital-twin-capture-vr.js) */
   .vr-embed { margin: 1.2em 0 1.6em; }
   .vr-box { position: relative; aspect-ratio: 16 / 9; background: #e9eaee; border-radius: 10px; overflow: hidden; }
-  #vr-root { position: absolute; inset: 0; }
-  #vr-root canvas { display: block; width: 100%; height: 100%; }
-  .vr-panel { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 0.8em; font-size: 0.9rem; }
-  .vr-panel input[type="range"] { flex: 1 1 9rem; accent-color: var(--link); }
-  .vr-panel [hidden] { display: none; }
-  #vr-button-slot button { position: static !important; transform: none !important; }
-  .vr-note { font-size: 0.85rem; color: var(--muted, #6e6e73); margin: 0.6em 0 0; }
+  .vr-root { position: absolute; inset: 0; }
+  .vr-root canvas { display: block; width: 100%; height: 100%; }
+  .vr-status { position: absolute; left: 0; right: 0; bottom: 10px; margin: 0; text-align: center; font-size: 0.85rem;
+               color: #6e6e73; pointer-events: none; }
+  .vr-panel { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 0.6em; font-size: 0.9rem; }
+  .vr-panel:not(:has(:not([hidden]))) { display: none; }
+  .vr-panel [hidden] { display: none !important; }
+  .vr-button-slot button { position: static !important; transform: none !important; }
+  .vr-embed--hero { margin: 1.4em 0 0.4em; }
   @media (max-width: 720px) { .vr-box { aspect-ratio: 4 / 3; } }
   /* demo-first layout (site#174) */
   .sub { margin-top: 0.4em; }
@@ -160,7 +162,7 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
   return list;
 });
 </script>
-<script type="module" src="media/digital-twin-capture-vr.js?v=3"></script>
+<script type="module" src="media/digital-twin-capture-vr.js?v=4"></script>
 <script src="faro.js" async></script>
 <script src="theme.js?v=2" defer></script>
 </head>
@@ -190,6 +192,10 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
       <a class="pill-link" href="https://apps.apple.com/us/app/stray-scanner/id1557051662" rel="noopener" target="_blank" style="gap:7px" aria-label="Stray Scanner, the camera app, on the App Store (opens in a new tab)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="4.5" width="13" height="9" rx="2"/><path d="M5.5 4.5 6.5 2.5h3l1 2"/><circle cx="8" cy="9" r="2.3"/></svg>Camera app</a>
     </div>
     <nav class="jump" aria-label="On this page"><a href="#pipeline">Demo</a> · <a href="#improved">What improved</a> · <a href="#benchmarks">Benchmarks</a> · <a href="#try-it">Try your object</a> · <a href="#limits">Limitations</a> · <a href="#glossary">Glossary</a></nav>
+    <div class="vr-embed vr-embed--hero">
+      <div class="vr-box"><div class="vr-root"></div><p class="vr-status" role="status">Loading the moka pot…</p></div>
+      <div class="vr-panel"><span class="vr-button-slot"></span><select class="vr-pick" aria-label="Object" hidden></select></div>
+    </div>
   </div>
 </header>
 
@@ -403,18 +409,12 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
   <li class="step step--out" id="step-7">
     <div class="step__text">
       <h3><span class="step__n">7</span> Output: the object in VR</h3>
-      <p>The result at real size: the splats for the look and the mesh with its lid for the physics. Drag to look around, open the lid with the slider, or open this page in a headset’s browser (Pico, Meta Quest, Apple Vision Pro) and press Enter VR. In the headset, grip picks an object up, trigger on the lid opens it, and B or Y puts everything back.</p>
+      <p>The result at real size: the splats for the look and the mesh with its lid for the physics. Drag to look around, or open this page in a headset’s browser (Pico, Meta Quest, Apple Vision Pro) and press Enter VR. In the headset, grip picks an object up, trigger on the lid opens it, and B or Y puts everything back.</p>
     </div>
     <div class="step__wide">
     <div class="vr-embed" id="vr">
-      <div class="vr-box"><div id="vr-root"></div></div>
-      <div class="vr-panel">
-        <span id="vr-status" role="status">Loading…</span>
-        <span id="vr-lid-row" hidden><label for="vr-lid">Lid</label> <input id="vr-lid" type="range" min="0" max="100" value="0"> <output id="vr-lid-out">0°</output></span>
-        <button id="vr-reset" type="button">Reset</button>
-        <span id="vr-button-slot"></span>
-        <label for="vr-pick">Object</label> <select id="vr-pick"></select>
-      </div>
+      <div class="vr-box"><div class="vr-root"></div><p class="vr-status" role="status">Loading the moka pot…</p></div>
+      <div class="vr-panel"><span class="vr-button-slot"></span><select class="vr-pick" aria-label="Object" hidden></select></div>
     </div>
     </div>
   </li>
