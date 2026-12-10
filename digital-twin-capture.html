@@ -148,7 +148,7 @@
    The server's address: window.CAPTURE_API (media/capture-api.js, haw-ai-i/heco#24). */
 window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
   ? document.addEventListener("DOMContentLoaded", r) : r()).then(async () => {
-  const list = [{ name: "moka-pot", label: "moka pot", base: "/media/capture-moka-pot-take4-v6", splat: true, version: 6 }];
+  const list = [{ name: "moka-pot", label: "moka pot", base: "/media/capture-moka-pot-take4-v6", splat: true, ply: true, version: 6 }];
   const API = (await window.CAPTURE_API) || document.getElementById("try")?.dataset.api;
   try {
     const ctl = new AbortController(); setTimeout(() => ctl.abort(), 6000);
@@ -163,7 +163,7 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
   return list;
 });
 </script>
-<script type="module" src="media/digital-twin-capture-vr.js?v=5"></script>
+<script type="module" src="media/digital-twin-capture-vr.js?v=6"></script>
 <script src="faro.js" async></script>
 <script src="theme.js?v=2" defer></script>
 </head>

@@ -184,7 +184,9 @@ function mountVR(box) {
     if (slider && loaded.lid) { slider.min = loaded.lid.range[0]; slider.max = loaded.lid.range[1]; slider.value = 0; }
 
     if (cap.splat !== false) {
-      const splat = new SplatMesh({ url: `${cap.base}.splat${v}`, fileType: SplatFileType.SPLAT });
+      // a PLY keeps the view-dependent colour (SH 3): the metal's highlights move as you walk around (heco#25)
+      const splat = cap.ply ? new SplatMesh({ url: `${cap.base}.ply${v}`, fileType: SplatFileType.PLY })
+                            : new SplatMesh({ url: `${cap.base}.splat${v}`, fileType: SplatFileType.SPLAT });
       hs.userData.inner.add(splat);
       await splat.initialized;
     }
