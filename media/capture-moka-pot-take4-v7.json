@@ -1,0 +1,52 @@
+{
+ "hinge": {
+  "pivot": [
+   0.01987,
+   -0.05285,
+   0.10277
+  ],
+  "axis": [
+   0.98227,
+   0.18749,
+   0.0
+  ],
+  "range_deg": [
+   0,
+   95
+  ],
+  "joint_type": "revolute",
+  "part": "lid"
+ },
+ "size_mm": {
+  "height": 132.0,
+  "footprint": [
+   124.2,
+   67.0
+  ]
+ },
+ "splat": {
+  "gaussians_web": 69102,
+  "sh_degree_web": 3,
+  "ply": true,
+  "refined": false,
+  "psnr_test_db": 21.18,
+  "lpips_test": 0.292,
+  "trained": "the pot alone (SAM 2.1 masks, random backgrounds), 1024 px crops of the 1920 px frames, the 159 sharpest of 530 training frames, cameras aligned to a room model (haw-ai-i/heco#25)"
+ },
+ "mesh": {
+  "triangles": 102106,
+  "part_triangles": 18228,
+  "source": "visual hull carved from the splats' outlines (320 directions), flat base (haw-ai-i/heco#25)"
+ },
+ "gate_pass": true,
+ "view": {
+  "target": [
+   0.0207,
+   -0.023,
+   0.0659
+  ],
+  "height": 0.1317,
+  "width": 0.1411
+ },
+ "points": 62623
+}
