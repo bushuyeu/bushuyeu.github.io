@@ -9,7 +9,7 @@ Pages from the root of `main`.
 - `projects.html`, `paper-review.html` and `review-*.html` are hidden from the tab row
   but stay in `sitemap.xml`, so search engines still index them. To bring one back,
   add its tab to every page.
-- `sports.html` (sports results) is hidden from the tab row and linked from the footer of every page. `sports-*.html` are race
+- `sports.html` (sports results) is not linked from the tab row or the footer. `sports-*.html` are race
   write-ups in the shape of the paper reviews, each linked from its row there.
 - `reading.html` (pages read per day, current books) is not linked from the tab row or the footer.
   Its calendar and "Reading now" come from `data.json` in the public repo
