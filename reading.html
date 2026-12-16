@@ -35,6 +35,9 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cal { --l0: var(--tint); --l1: #0e4429; --l2: #006d32; --l3: #26a641; --l4: #39d353; } }
 :root[data-theme="dark"] .cal { --l0: var(--tint); --l1: #0e4429; --l2: #006d32; --l3: #26a641; --l4: #39d353; }
 .cal { position: relative; border: 1px solid var(--hair); border-radius: 10px; padding: 14px 16px 12px; margin-top: 16px; }
+.streaks { display: flex; flex-wrap: wrap; gap: 8px 48px; margin: 0; }
+.streaks dt { font-size: 0.85rem; color: var(--ink-3); }
+.streaks dd { margin: 2px 0 0; font-size: clamp(1.28rem, 2.2vw, 1.55rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
 .cal__scroll { overflow-x: auto; }
 .cal table { border-collapse: separate; border-spacing: var(--g); margin: 0 auto; font-size: 0.75rem; line-height: 1; color: var(--ink-2); }
 .cal th { font-weight: 400; text-align: left; padding: 0; white-space: nowrap; }
@@ -78,7 +81,11 @@
 
 <section id="pages">
   <div class="wrap">
-    <h2 id="total">Pages read in the last year</h2>
+    <h2 class="vh" id="total">Pages read per day</h2>
+    <dl class="streaks">
+      <div><dt>Longest streak</dt><dd id="streak-max">–</dd></div>
+      <div><dt>Current streak</dt><dd id="streak-now">–</dd></div>
+    </dl>
     <div class="cal" id="cal">
       <div class="cal__scroll" tabindex="0" role="region" aria-labelledby="total"><table id="grid"></table></div>
       <div class="cal__foot">
@@ -162,7 +169,7 @@
     var here = new Intl.DateTimeFormat("en-CA", { timeZone: "Pacific/Honolulu" }).format(new Date());
     var end = utc([here].concat(Object.keys(days)).sort().pop());
     var first = end - 364 * DAY, start = first - new Date(first).getUTCDay() * DAY;
-    var weeks = Math.ceil((end - start + DAY) / (7 * DAY)), total = 0, read = 0, grid = $("grid"), w, d;
+    var weeks = Math.ceil((end - start + DAY) / (7 * DAY)), grid = $("grid"), w, d;
 
     var thead = grid.appendChild(el("thead")), hr = thead.appendChild(el("tr")), span = 0, name = "";
     hr.appendChild(el("th")).appendChild(el("span", "vh", "Day"));
@@ -185,13 +192,11 @@
         var t = start + (w * 7 + d) * DAY, td = tr.appendChild(el("td"));
         if (t < first || t > end) continue;
         var v = days[iso(t)], n = v ? v[0] + v[1] : 0, sq = td.appendChild(el("i"));
-        total += n; if (n) read++;
         if (n) sq.setAttribute("data-l", level(n));
         td.setAttribute("data-tip", (n ? pages(n) + (v[0] && v[1] ? ", " + v[0] + " of Great Books" : v[0] ? " of Great Books" : "") : "No pages") + " on " + fmt(t, { month: "long", day: "numeric", year: "numeric" }));
         td.appendChild(el("span", "vh", td.getAttribute("data-tip")));
       }
     }
-    $("total").textContent = pages(total) + " in the last year";
     $("cal-note").textContent = "";
     var box = grid.parentNode; box.scrollLeft = box.scrollWidth;
   }
@@ -226,6 +231,9 @@
     return r.json();
   }).then(function (data) {
     draw(data.days); tips();
+    var count = function (n) { return n === 1 ? "1 day" : n.toLocaleString("en-US") + " days"; };
+    $("streak-max").textContent = count(data.streak.longest);
+    $("streak-now").textContent = count(data.streak.current);
     data.now.forEach(function (b) {
       $("now-rows").appendChild(row(b.track, b.author, b.title));
     });

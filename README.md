@@ -12,7 +12,7 @@ Pages from the root of `main`.
 - `sports.html` (sports results) is not linked from the tab row or the footer. `sports-*.html` are race
   write-ups in the shape of the paper reviews, each linked from its row there.
 - `reading.html` (pages read per day, current books) is not linked from the tab row or the footer.
-  Its calendar and "Reading now" come from `data.json` in the public repo
+  Its streaks, calendar and "Reading now" come from `data.json` in the public repo
   [reading-log](https://github.com/bushuyeu/reading-log), which GitHub Pages serves at `/reading-log/data.json` and a daily
   script updates. So a new day or a finished book needs no change here.
 - `style.css` — shared styles; colours and type are the variables at the top.
