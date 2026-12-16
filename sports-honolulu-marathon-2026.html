@@ -6,11 +6,11 @@
 <meta name="color-scheme" content="light dark">
 <script>/* Theme: apply a stored Light/Dark pick before the first paint (theme.js) */(function(){var r=document.documentElement;try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){r.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t}}catch(e){}r.classList.add("theme-js")})()</script>
 <title>Honolulu Marathon 2026 in 4:08 — Pavel Bushuyeu</title>
-<meta name="description" content="My first marathon, finished in 4:08. The route, the pace by kilometer, what worked and what I would change.">
+<meta name="description" content="My first marathon, which I finished in 4:08, with the route, my pace and heart rate, and what I would change.">
 <link rel="canonical" href="https://bushuyeu.com/sports-honolulu-marathon-2026">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Honolulu Marathon 2026 in 4:08 — Pavel Bushuyeu">
-<meta property="og:description" content="My first marathon, finished in 4:08. The route, the pace by kilometer, what worked and what I would change.">
+<meta property="og:description" content="My first marathon, which I finished in 4:08, with the route, my pace and heart rate, and what I would change.">
 <meta property="og:url" content="https://bushuyeu.com/sports-honolulu-marathon-2026">
 <meta property="og:image" content="https://bushuyeu.com/media/og-card.jpg">
 <meta property="og:image:width" content="1200">
@@ -55,11 +55,17 @@
 .prose .route { max-width: 30rem; }
 .splits { max-width: 36rem; }
 .splits td:first-child { white-space: nowrap; }
+.units { display: inline-flex; margin-left: auto; padding: 3px; border-radius: 999px; background: var(--tint); }
+.units button { font: inherit; font-size: 0.84rem; line-height: 1; padding: 8px 14px; border: 0; border-radius: 999px; background: none; color: var(--ink-2); cursor: pointer; }
+.units button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+@media (max-width: 640px) { .units { margin: 8px 0 4px; } .units button { padding: 11px 16px; } }
+:root:not([data-units="metric"]) .u-km, :root[data-units="metric"] .u-mi { display: none; }
 .prose .race-photo { max-width: 17rem; margin-top: 1.2em; }
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "WebPage", "author": {"@type": "Person", "@id": "https://bushuyeu.com/#person", "name": "Pavel Bushuyeu", "url": "https://bushuyeu.com/"}}
 </script>
+<script>/* Units: apply a stored pick before the first paint. Imperial is the default. */ try { if (localStorage.getItem("units") === "metric") document.documentElement.setAttribute("data-units", "metric"); } catch (e) {}</script>
 <script src="faro.js" async></script>
 <script src="theme.js?v=2" defer></script>
 </head>
@@ -85,6 +91,7 @@
       <span><a rel="noopener" target="_blank" href="https://www.pseresults.com/2026-events/honolulu-marathon-2026">JAL Honolulu Marathon</a>, 13 December 2026</span>
       <span>2,153 of 25,169 overall</span>
       <span>208 of 1,486 in age group</span>
+      <div class="units" role="group" aria-label="Units"><button type="button" data-units="imperial" aria-pressed="true">Imperial</button><button type="button" data-units="metric" aria-pressed="false">Metric</button></div>
     </div>
   </div>
 </header>
@@ -93,36 +100,101 @@
   <div class="wrap">
     <div class="prose">
 <h2>Summary</h2>
-<p>I entered on November 2, 41 days before the start, with a goal of 4:15 to 4:30. I finished in 4:08, about 9:30 per mile, in the top 9% of the field.</p>
+<p>I entered on November 2, 41 days before the start, with a goal of 4:15 to 4:30. I finished in 4:08, about <span class="u-mi">9:30 per mile</span><span class="u-km">5:53 per kilometer</span>, in the top 9% of the field.</p>
 <figure class="race-photo"><img src="media/honolulu-marathon-2026.jpg" alt="Pavel Bushuyeu holding race bib 7405 in front of the JAL Honolulu Marathon backdrop at the race expo" width="1200" height="1600"><figcaption>At the race expo, the day before the start.</figcaption></figure>
 
 <h2>The race</h2>
-<figure class="viz route"><img src="media/honolulu-marathon-2026-map.png?v=2" alt="Map of the marathon route in Honolulu, from Ala Moana through downtown and Waikīkī, around Diamond Head, along the coast to Hawaiʻi Kai and back to Kapiʻolani Park" loading="lazy" width="1240" height="1000"><figcaption>The route from my watch. It missed 2.6 km near the end, drawn here along the official course.</figcaption></figure>
-<p>I came fairly late and started with a slower group. There were a lot of people, and downtown was so congested that it was difficult to move faster. Kilometer 4 took 10:26 per mile, and the first 5 km averaged 9:30.</p>
-<p>After that I picked up speed and ran the next 20 km at 8:30 to 8:47 per mile. The first climb past Diamond Head cost little, and kilometers 13 to 16 averaged 8:58. I was not looking at my watch.</p>
-<p>Around kilometer 30 I met Denis Gulin, and only then did I look at it. I tried to pace Denis until around the Aloha gas station in Kāhala, near kilometer 36. At the same time I was trying to breathe slower to reduce my heart rate, and to slow down a bit, but it was not helping. My heart rate stayed between 176 and 182.</p>
-<p>I was slowing in every block by then. I ran 9:11 per mile from 25 to 30 km, 9:47 from 30 to 35 km, and 10:16 in kilometer 39, right before the second climb at Diamond Head.</p>
-<p>I took a Maurten Gel 100 (40 g, no caffeine) every 30 minutes. My first bottle was Maurten drink mix. When I ran out of it, around 25 km, I started drinking electrolytes, and electrolytes mixed with water, from the aid stations.</p>
-<div class="viz charts">
+<figure class="viz route"><img src="media/honolulu-marathon-2026-map.png?v=2" alt="Map of the marathon route in Honolulu, from Ala Moana through downtown and Waikīkī, around Diamond Head, along the coast to Hawaiʻi Kai and back to Kapiʻolani Park" loading="lazy" width="1240" height="1000"><figcaption>The route from my watch. It missed <span class="u-mi">1.6 miles</span><span class="u-km">2.6 km</span> near the end, drawn here along the official course.</figcaption></figure>
+<p>I came fairly late and started with a slower group. There were a lot of people, and downtown was so congested that it was difficult to move faster. <span class="u-mi">Mile 3 took 10:03, and the first 3 miles averaged 9:29.</span><span class="u-km">Kilometer 4 took 6:29, and the first 5 km averaged 5:54 per kilometer.</span></p>
+<p>I ran the next <span class="u-mi">12 miles at 8:29 to 8:52 per mile</span><span class="u-km">20 km at 5:17 to 5:27 per kilometer</span>. The first climb at Diamond Head did not slow me down much. <span class="u-mi">Miles 9 and 10 averaged 9:00.</span><span class="u-km">Kilometers 13 to 16 averaged 5:34.</span></p>
+<p>I did not look at my watch until I met Denis Gulin, around <span class="u-mi">mile 19</span><span class="u-km">kilometer 30</span>. I tried to pace Denis until around the Aloha gas station in Kāhala, near <span class="u-mi">mile 22.5</span><span class="u-km">kilometer 36</span>. At the same time I was trying to breathe slower to reduce my heart rate, and to slow down a bit. It was not helping, and my heart rate stayed between 176 and <span class="u-mi">180</span><span class="u-km">182</span>.</p>
+<p>By then I was getting slower. I ran <span class="u-mi">9:00 per mile from 15 to 18 miles, 9:44 from 18 to 21 and 9:52 from 21 to 24</span><span class="u-km">5:42 per kilometer from 25 to 30 km and 6:05 from 30 to 35 km</span>. <span class="u-mi">Mile 24 took 10:11</span><span class="u-km">Kilometer 39 took 6:23</span>, right before the second climb at Diamond Head.</p>
+<p>I took a Maurten Gel 100 (40 g, no caffeine) every 30 minutes. My first bottle was Maurten drink mix. It ran out around <span class="u-mi">mile 15</span><span class="u-km">25 km</span>. After that I drank electrolytes, and electrolytes mixed with water, from the aid stations.</p>
+<div class="viz charts u-mi">
+<figure>
+<div class="viz__title">Pace by mile</div>
+<div class="viz__unit">Minutes per mile, faster is higher</div>
+<div class="pace" id="pace-mi" role="img" aria-label="Line chart of pace for miles 1 to 26. It is fastest at 8:00 in mile 6 and slows to 10:11 in mile 24. Diamond Head is marked twice, at miles 8 to 10 and 25 to 26. Mile 25 is missing because the watch was paused.">
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect class="hill" x="27.83" width="9.94" y="0" height="100"/><rect class="hill" x="95.68" width="4.32" y="0" height="100"/><line class="grid" x1="0" x2="100" y1="14.29" y2="14.29"/><line class="grid" x1="0" x2="100" y1="42.86" y2="42.86"/><line class="grid" x1="0" x2="100" y1="71.43" y2="71.43"/><polyline class="line" points="0.00,36.19 4.00,60.95 8.00,72.86 12.00,59.52 16.00,42.86 20.00,14.29 24.00,25.71 28.00,29.05 32.00,41.43 36.00,43.81 40.00,35.24 44.00,30.48 48.00,23.33 52.00,24.29 56.00,36.19 60.00,27.14 64.00,49.52 68.00,51.43 72.00,58.10 76.00,62.38 80.00,70.48 84.00,59.52 88.00,67.14 92.00,76.67"/></svg>
+<span class="y" style="top:14.29%">8:00</span><span class="y" style="top:42.86%">9:00</span><span class="y" style="top:71.43%">10:00</span><span class="x" style="left:16.00%">5 mi</span><span class="x" style="left:36.00%">10</span><span class="x" style="left:56.00%">15</span><span class="x" style="left:76.00%">20</span><span class="x" style="left:96.00%">25</span>
+<span class="note-hill" style="left:32.80%">Diamond Head</span>
+<span class="note-hill note-hill--end" style="left:100.00%">Diamond Head</span>
+<span class="dot" style="left:100.00%;top:76.19%"></span><span class="dot" style="left:20.00%;top:14.29%"></span><span class="tag" style="left:20.00%;top:14.29%">8:00</span>
+<span class="cross" hidden></span><span class="dot dot--hover" hidden></span><span class="tip" hidden></span>
+</div>
+</figure>
+<figure>
+<div class="viz__title">Heart rate by mile</div>
+<div class="viz__unit">Average beats per minute</div>
+<div class="pace" id="heart-mi" role="img" aria-label="Line chart of heart rate for miles 1 to 26. It rises from 137 beats per minute in mile 1 to 157 in mile 5. Miles 6 to 13 have no usable readings. From mile 14 on it stays between 176 and 181. Mile 25 is missing because the watch was paused.">
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect class="hill" x="18.40" width="33.20" y="0" height="100"/><line class="grid" x1="0" x2="100" y1="73.33" y2="73.33"/><line class="grid" x1="0" x2="100" y1="46.67" y2="46.67"/><line class="grid" x1="0" x2="100" y1="20.00" y2="20.00"/><polyline class="line" points="0.00,77.33 4.00,73.33 8.00,64.00 12.00,57.33 16.00,50.67"/><polyline class="line" points="52.00,24.00 56.00,24.00 60.00,18.67 64.00,22.67 68.00,22.67 72.00,24.00 76.00,24.00 80.00,25.33 84.00,22.67 88.00,20.00 92.00,22.67"/></svg>
+<span class="y" style="top:73.33%">140</span><span class="y" style="top:46.67%">160</span><span class="y" style="top:20.00%">180</span><span class="x" style="left:16.00%">5 mi</span><span class="x" style="left:36.00%">10</span><span class="x" style="left:56.00%">15</span><span class="x" style="left:76.00%">20</span><span class="x" style="left:96.00%">25</span>
+<span class="note-hill" style="left:35.20%">No usable readings</span>
+<span class="dot" style="left:100.00%;top:22.67%"></span><span class="dot" style="left:0.00%;top:77.33%"></span><span class="tag tag--start" style="left:0.00%;top:77.33%">137</span><span class="dot" style="left:60.00%;top:18.67%"></span><span class="tag" style="left:60.00%;top:18.67%">181</span>
+<span class="cross" hidden></span><span class="dot dot--hover" hidden></span><span class="tip" hidden></span>
+</div>
+</figure>
+<figure>
+<div class="viz__title">Cadence by mile</div>
+<div class="viz__unit">Steps per minute, average 168</div>
+<div class="pace" id="cadence-mi" role="img" aria-label="Line chart of cadence for miles 1 to 24. It stays between 164 and 171 steps per minute. Miles 25 and 26 have no full readings because the watch was paused.">
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line class="grid" x1="0" x2="100" y1="92.54" y2="92.54"/><line class="grid" x1="0" x2="100" y1="55.22" y2="55.22"/><line class="grid" x1="0" x2="100" y1="17.91" y2="17.91"/><polyline class="line" points="0.00,50.75 4.00,52.24 8.00,53.73 12.00,50.75 16.00,47.76 20.00,47.76 24.00,46.27 28.00,50.75 32.00,49.25 36.00,49.25 40.00,49.25 44.00,49.25 48.00,47.76 52.00,49.25 56.00,53.73 60.00,47.76 64.00,52.24 68.00,53.73 72.00,50.75 76.00,52.24 80.00,53.73 84.00,52.24 88.00,56.72 92.00,53.73"/></svg>
+<span class="y" style="top:92.54%">140</span><span class="y" style="top:55.22%">165</span><span class="y" style="top:17.91%">190</span><span class="x" style="left:16.00%">5 mi</span><span class="x" style="left:36.00%">10</span><span class="x" style="left:56.00%">15</span><span class="x" style="left:76.00%">20</span><span class="x" style="left:96.00%">25</span>
+
+<span class="cross" hidden></span><span class="dot dot--hover" hidden></span><span class="tip" hidden></span>
+</div>
+</figure>
+<figure>
+<div class="viz__title">Stride length by mile</div>
+<div class="viz__unit">Feet, average 3.5</div>
+<div class="pace" id="stride-mi" role="img" aria-label="Line chart of stride length for miles 1 to 26. It is longest at 3.92 feet in mile 6 and shortens to 3.15 in mile 24. Mile 25 is missing because the watch was paused.">
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line class="grid" x1="0" x2="100" y1="85.71" y2="85.71"/><line class="grid" x1="0" x2="100" y1="50.00" y2="50.00"/><line class="grid" x1="0" x2="100" y1="14.29" y2="14.29"/><polyline class="line" points="0.00,45.71 4.00,63.57 8.00,75.71 12.00,63.57 16.00,50.00 20.00,20.00 24.00,34.29 28.00,31.43 32.00,52.86 36.00,50.00 40.00,35.71 44.00,34.29 48.00,30.71 52.00,30.00 56.00,35.00 60.00,32.86 64.00,53.57 68.00,52.14 72.00,60.71 76.00,62.86 80.00,68.57 84.00,62.86 88.00,62.14 92.00,75.00"/></svg>
+<span class="y" style="top:85.71%">3.0</span><span class="y" style="top:50.00%">3.5</span><span class="y" style="top:14.29%">4.0</span><span class="x" style="left:16.00%">5 mi</span><span class="x" style="left:36.00%">10</span><span class="x" style="left:56.00%">15</span><span class="x" style="left:76.00%">20</span><span class="x" style="left:96.00%">25</span>
+<span class="dot" style="left:20.00%;top:20.00%"></span><span class="tag" style="left:20.00%;top:20.00%">3.92</span><span class="dot" style="left:100.00%;top:73.57%"></span><span class="tag tag--end" style="left:100.00%;top:73.57%">3.17</span>
+<span class="cross" hidden></span><span class="dot dot--hover" hidden></span><span class="tip" hidden></span>
+</div>
+</figure>
+<figure>
+<div class="viz__title">Running power by mile</div>
+<div class="viz__unit">Watts, average 233</div>
+<div class="pace" id="power-mi" role="img" aria-label="Line chart of running power for miles 1 to 26. It is highest at 262 watts in mile 8 and falls to 195 in mile 26. Mile 25 is missing because the watch was paused.">
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line class="grid" x1="0" x2="100" y1="84.62" y2="84.62"/><line class="grid" x1="0" x2="100" y1="53.85" y2="53.85"/><line class="grid" x1="0" x2="100" y1="23.08" y2="23.08"/><polyline class="line" points="0.00,39.23 4.00,53.08 8.00,60.77 12.00,53.08 16.00,42.31 20.00,21.54 24.00,30.00 28.00,21.54 32.00,36.92 36.00,36.92 40.00,44.62 44.00,30.00 48.00,26.15 52.00,25.38 56.00,32.31 60.00,28.46 64.00,44.62 68.00,44.62 72.00,50.77 76.00,51.54 80.00,58.46 84.00,49.23 88.00,53.08 92.00,62.31"/></svg>
+<span class="y" style="top:84.62%">180</span><span class="y" style="top:53.85%">220</span><span class="y" style="top:23.08%">260</span><span class="x" style="left:16.00%">5 mi</span><span class="x" style="left:36.00%">10</span><span class="x" style="left:56.00%">15</span><span class="x" style="left:76.00%">20</span><span class="x" style="left:96.00%">25</span>
+<span class="dot" style="left:28.00%;top:21.54%"></span><span class="tag" style="left:28.00%;top:21.54%">262</span><span class="dot" style="left:100.00%;top:73.08%"></span><span class="tag tag--end" style="left:100.00%;top:73.08%">195</span>
+<span class="cross" hidden></span><span class="dot dot--hover" hidden></span><span class="tip" hidden></span>
+</div>
+</figure>
+<figure>
+<div class="viz__title">Elevation</div>
+<div class="viz__unit">Feet above sea level, 578 ft of climbing</div>
+<div class="pace" id="elevation-mi" role="img" aria-label="Elevation profile. The course is nearly flat except for Diamond Head, which peaks at 124 feet near mile 9 and at 125 feet near mile 26. Mile 25 is missing because the watch was paused.">
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon class="hill" points="0.00,100 0.00,92.88 0.50,92.75 1.00,92.81 1.50,92.94 2.00,92.75 2.50,93.06 3.00,93.12 3.50,93.12 4.00,93.25 4.50,94.06 5.00,93.56 5.50,92.12 6.00,92.25 6.50,92.75 7.00,91.06 7.50,87.75 8.00,88.81 8.50,91.00 9.00,88.63 9.50,87.87 10.00,90.12 10.50,91.81 11.00,92.62 11.50,92.50 12.00,92.69 12.50,93.69 13.00,94.00 13.50,94.25 14.00,94.38 14.50,94.44 15.00,95.06 15.50,95.94 16.00,96.94 16.50,98.00 17.00,97.94 17.50,96.25 18.00,97.06 18.50,96.06 19.00,96.88 19.50,97.31 20.00,97.19 20.50,97.31 21.00,96.75 21.50,94.50 22.00,93.56 22.50,93.69 23.00,92.62 23.50,92.38 24.00,93.19 24.50,93.69 25.00,92.06 25.50,91.06 26.00,91.19 26.50,91.06 27.00,91.31 27.50,91.69 28.00,90.69 28.50,88.00 29.00,86.37 29.50,82.19 30.00,63.12 30.50,43.88 31.00,31.87 31.50,27.44 32.00,22.62 32.50,28.38 33.00,38.00 33.50,46.88 34.00,53.56 34.50,50.75 35.00,46.12 35.50,40.44 36.00,33.81 36.50,23.06 37.00,33.38 37.50,40.06 38.00,35.12 38.50,52.94 39.00,65.50 39.50,70.31 40.00,71.31 40.50,75.88 41.00,82.00 41.50,83.50 42.00,77.31 42.50,74.94 43.00,71.31 43.50,68.00 44.00,66.94 44.50,71.19 45.00,78.62 45.50,82.81 46.00,84.12 46.50,86.06 47.00,86.12 47.50,85.81 48.00,86.81 48.50,87.13 49.00,87.87 49.50,87.69 50.00,87.69 50.50,88.44 51.00,89.12 51.50,90.31 52.00,89.88 52.50,89.94 53.00,89.38 53.50,84.88 54.00,86.25 54.50,89.88 55.00,90.19 55.50,90.19 56.00,90.19 56.50,89.69 57.00,89.69 57.50,88.69 58.00,87.69 58.50,87.06 59.00,88.88 59.50,89.00 60.00,88.63 60.50,89.19 61.00,89.12 61.50,84.31 62.00,88.38 62.50,86.88 63.00,86.94 63.50,89.06 64.00,88.25 64.50,87.06 65.00,88.00 65.50,87.25 66.00,87.87 66.50,87.87 67.00,87.87 67.50,86.94 68.00,82.00 68.50,87.44 69.00,86.94 69.50,88.38 70.00,89.00 70.50,87.38 71.00,87.94 71.50,87.25 72.00,88.69 72.50,87.62 73.00,85.75 73.50,86.25 74.00,86.94 74.50,86.94 75.00,87.75 75.50,88.69 76.00,87.31 76.50,87.06 77.00,85.94 77.50,82.06 78.00,83.38 78.50,86.00 79.00,87.06 79.50,86.12 80.00,87.44 80.50,86.81 81.00,86.88 81.50,85.56 82.00,85.25 82.50,85.88 83.00,85.06 83.50,84.50 84.00,83.87 84.50,83.75 85.00,84.06 85.50,82.12 86.00,81.00 86.50,75.56 87.00,69.00 87.50,65.25 88.00,67.06 88.50,72.88 89.00,77.44 89.50,81.50 90.00,85.31 90.50,87.13 91.00,88.19 91.50,89.00 92.00,88.38 92.50,87.19 93.00,87.19 93.50,86.06 94.00,86.81 94.50,86.56 95.00,85.25 95.50,77.75 95.56,76.81 95.56,100"/><polygon class="hill" points="98.26,100 98.26,30.25 98.50,27.56 98.75,23.31 99.00,22.00 99.25,23.25 99.50,25.44 99.75,28.19 100.00,30.12 100.00,100"/><line class="grid" x1="0" x2="100" y1="100.00" y2="100.00"/><line class="grid" x1="0" x2="100" y1="68.75" y2="68.75"/><line class="grid" x1="0" x2="100" y1="37.50" y2="37.50"/><polyline class="line" points="0.00,92.88 0.50,92.75 1.00,92.81 1.50,92.94 2.00,92.75 2.50,93.06 3.00,93.12 3.50,93.12 4.00,93.25 4.50,94.06 5.00,93.56 5.50,92.12 6.00,92.25 6.50,92.75 7.00,91.06 7.50,87.75 8.00,88.81 8.50,91.00 9.00,88.63 9.50,87.87 10.00,90.12 10.50,91.81 11.00,92.62 11.50,92.50 12.00,92.69 12.50,93.69 13.00,94.00 13.50,94.25 14.00,94.38 14.50,94.44 15.00,95.06 15.50,95.94 16.00,96.94 16.50,98.00 17.00,97.94 17.50,96.25 18.00,97.06 18.50,96.06 19.00,96.88 19.50,97.31 20.00,97.19 20.50,97.31 21.00,96.75 21.50,94.50 22.00,93.56 22.50,93.69 23.00,92.62 23.50,92.38 24.00,93.19 24.50,93.69 25.00,92.06 25.50,91.06 26.00,91.19 26.50,91.06 27.00,91.31 27.50,91.69 28.00,90.69 28.50,88.00 29.00,86.37 29.50,82.19 30.00,63.12 30.50,43.88 31.00,31.87 31.50,27.44 32.00,22.62 32.50,28.38 33.00,38.00 33.50,46.88 34.00,53.56 34.50,50.75 35.00,46.12 35.50,40.44 36.00,33.81 36.50,23.06 37.00,33.38 37.50,40.06 38.00,35.12 38.50,52.94 39.00,65.50 39.50,70.31 40.00,71.31 40.50,75.88 41.00,82.00 41.50,83.50 42.00,77.31 42.50,74.94 43.00,71.31 43.50,68.00 44.00,66.94 44.50,71.19 45.00,78.62 45.50,82.81 46.00,84.12 46.50,86.06 47.00,86.12 47.50,85.81 48.00,86.81 48.50,87.13 49.00,87.87 49.50,87.69 50.00,87.69 50.50,88.44 51.00,89.12 51.50,90.31 52.00,89.88 52.50,89.94 53.00,89.38 53.50,84.88 54.00,86.25 54.50,89.88 55.00,90.19 55.50,90.19 56.00,90.19 56.50,89.69 57.00,89.69 57.50,88.69 58.00,87.69 58.50,87.06 59.00,88.88 59.50,89.00 60.00,88.63 60.50,89.19 61.00,89.12 61.50,84.31 62.00,88.38 62.50,86.88 63.00,86.94 63.50,89.06 64.00,88.25 64.50,87.06 65.00,88.00 65.50,87.25 66.00,87.87 66.50,87.87 67.00,87.87 67.50,86.94 68.00,82.00 68.50,87.44 69.00,86.94 69.50,88.38 70.00,89.00 70.50,87.38 71.00,87.94 71.50,87.25 72.00,88.69 72.50,87.62 73.00,85.75 73.50,86.25 74.00,86.94 74.50,86.94 75.00,87.75 75.50,88.69 76.00,87.31 76.50,87.06 77.00,85.94 77.50,82.06 78.00,83.38 78.50,86.00 79.00,87.06 79.50,86.12 80.00,87.44 80.50,86.81 81.00,86.88 81.50,85.56 82.00,85.25 82.50,85.88 83.00,85.06 83.50,84.50 84.00,83.87 84.50,83.75 85.00,84.06 85.50,82.12 86.00,81.00 86.50,75.56 87.00,69.00 87.50,65.25 88.00,67.06 88.50,72.88 89.00,77.44 89.50,81.50 90.00,85.31 90.50,87.13 91.00,88.19 91.50,89.00 92.00,88.38 92.50,87.19 93.00,87.19 93.50,86.06 94.00,86.81 94.50,86.56 95.00,85.25 95.50,77.75 95.56,76.81"/><polyline class="line" points="98.26,30.25 98.50,27.56 98.75,23.31 99.00,22.00 99.25,23.25 99.50,25.44 99.75,28.19 100.00,30.12"/></svg>
+<span class="y" style="top:100.00%">0</span><span class="y" style="top:68.75%">50</span><span class="y" style="top:37.50%">100</span><span class="x" style="left:16.00%">5 mi</span><span class="x" style="left:36.00%">10</span><span class="x" style="left:56.00%">15</span><span class="x" style="left:76.00%">20</span><span class="x" style="left:96.00%">25</span>
+<span class="dot" style="left:32.00%;top:22.62%"></span><span class="tag" style="left:32.00%;top:22.62%">Diamond Head, 124</span><span class="dot" style="left:99.00%;top:22.00%"></span><span class="tag tag--right" style="left:100.00%;top:22.00%">Diamond Head, 125</span>
+<span class="cross" hidden></span><span class="dot dot--hover" hidden></span><span class="tip" hidden></span>
+</div>
+</figure>
+</div>
+<div class="viz charts u-km">
 <figure>
 <div class="viz__title">Pace by kilometer</div>
-<div class="viz__unit">Minutes per mile, faster is higher</div>
-<div class="pace" id="pace" role="img" aria-label="Line chart of pace per mile for kilometers 1 to 42. It starts near 9:00, reaches its fastest at 8:01 in kilometer 10, stays mostly between 8:15 and 9:10 until kilometer 26, then slows to 10:16 in kilometer 39 and 10:26 in kilometer 41. Diamond Head is marked at kilometers 13 to 16 and again at 40 to 42. Kilometer 40 is missing because the watch was paused.">
-<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect class="hill" x="28.05" width="9.76" y="0" height="100"/><rect class="hill" x="94.63" width="5.37" y="0" height="100"/><line class="grid" x1="0" x2="100" y1="14.29" y2="14.29"/><line class="grid" x1="0" x2="100" y1="42.86" y2="42.86"/><line class="grid" x1="0" x2="100" y1="71.43" y2="71.43"/><polyline class="line" points="0.00,42.38 2.44,39.52 4.88,57.14 7.32,83.81 9.76,63.33 12.20,65.24 14.63,46.19 17.07,35.71 19.51,19.52 21.95,14.76 24.39,30.95 26.83,19.52 29.27,38.57 31.71,47.14 34.15,38.57 36.59,42.38 39.02,33.33 41.46,37.14 43.90,29.52 46.34,25.71 48.78,20.95 51.22,23.33 53.66,26.19 56.10,42.38 58.54,28.10 60.98,30.00 63.41,52.38 65.85,46.19 68.29,54.76 70.73,57.14 73.17,62.38 75.61,63.81 78.05,67.62 80.49,70.95 82.93,63.33 85.37,58.57 87.80,67.14 90.24,76.19 92.68,79.05"/><polyline class="line" points="97.56,83.81 100.00,66.19"/></svg>
-<span class="y" style="top:14.29%">8:00</span><span class="y" style="top:42.86%">9:00</span><span class="y" style="top:71.43%">10:00</span><span class="x" style="left:21.95%">10 km</span><span class="x" style="left:46.34%">20</span><span class="x" style="left:70.73%">30</span><span class="x" style="left:95.12%">40</span>
+<div class="viz__unit">Minutes per kilometer, faster is higher</div>
+<div class="pace" id="pace-km" role="img" aria-label="Line chart of pace for kilometers 1 to 42. It is fastest at 4:59 in kilometer 10 and slows to 6:23 in kilometer 39. Diamond Head is marked twice, at kilometers 13 to 16 and 40 to 42. Kilometer 40 is missing because the watch was paused.">
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect class="hill" x="28.05" width="9.76" y="0" height="100"/><rect class="hill" x="94.63" width="5.37" y="0" height="100"/><line class="grid" x1="0" x2="100" y1="15.38" y2="15.38"/><line class="grid" x1="0" x2="100" y1="38.46" y2="38.46"/><line class="grid" x1="0" x2="100" y1="61.54" y2="61.54"/><line class="grid" x1="0" x2="100" y1="84.62" y2="84.62"/><polyline class="line" points="0.00,42.31 2.44,39.23 4.88,56.92 7.32,83.85 9.76,63.08 12.20,65.38 14.63,46.15 17.07,35.38 19.51,19.23 21.95,14.62 24.39,30.77 26.83,19.23 29.27,38.46 31.71,46.92 34.15,38.46 36.59,42.31 39.02,33.08 41.46,36.92 43.90,29.23 46.34,25.38 48.78,20.77 51.22,23.08 53.66,26.15 56.10,42.31 58.54,27.69 60.98,30.00 63.41,52.31 65.85,46.15 68.29,54.62 70.73,56.92 73.17,62.31 75.61,63.85 78.05,67.69 80.49,70.77 82.93,63.08 85.37,58.46 87.80,66.92 90.24,76.15 92.68,79.23"/><polyline class="line" points="97.56,83.85 100.00,66.15"/></svg>
+<span class="y" style="top:15.38%">5:00</span><span class="y" style="top:38.46%">5:30</span><span class="y" style="top:61.54%">6:00</span><span class="y" style="top:84.62%">6:30</span><span class="x" style="left:21.95%">10 km</span><span class="x" style="left:46.34%">20</span><span class="x" style="left:70.73%">30</span><span class="x" style="left:95.12%">40</span>
 <span class="note-hill" style="left:32.93%">Diamond Head</span>
 <span class="note-hill note-hill--end" style="left:100.00%">Diamond Head</span>
-<span class="dot" style="left:21.95%;top:14.76%"></span><span class="tag" style="left:21.95%;top:14.76%">8:01</span><span class="dot" style="left:100.00%;top:66.19%"></span><span class="tag tag--right" style="left:100.00%;top:66.19%">9:49</span>
+<span class="dot" style="left:21.95%;top:14.62%"></span><span class="tag" style="left:21.95%;top:14.62%">4:59</span><span class="dot" style="left:100.00%;top:66.15%"></span><span class="tag tag--right" style="left:100.00%;top:66.15%">6:06</span>
 <span class="cross" hidden></span><span class="dot dot--hover" hidden></span><span class="tip" hidden></span>
 </div>
 </figure>
 <figure>
 <div class="viz__title">Heart rate by kilometer</div>
 <div class="viz__unit">Average beats per minute</div>
-<div class="pace" id="heart" role="img" aria-label="Line chart of heart rate for kilometers 1 to 42. It rises from 133 beats per minute in kilometer 1 to 158 in kilometer 8. Kilometers 9 to 21 have no usable readings. From kilometer 22 on it stays between 176 and 182. Kilometer 40 is missing because the watch was paused.">
-<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect class="hill" x="18.29" width="31.71" y="0" height="100"/><line class="grid" x1="0" x2="100" y1="73.33" y2="73.33"/><line class="grid" x1="0" x2="100" y1="46.67" y2="46.67"/><line class="grid" x1="0" x2="100" y1="20.00" y2="20.00"/><polyline class="line" points="0.00,82.67 2.44,69.33 4.88,74.67 7.32,64.00 9.76,65.33 12.20,57.33 14.63,54.67 17.07,49.33"/><polyline class="line" points="51.22,25.33 53.66,21.33 56.10,25.33 58.54,20.00 60.98,18.67 63.41,22.67 65.85,21.33 68.29,22.67 70.73,24.00 73.17,24.00 75.61,24.00 78.05,25.33 80.49,25.33 82.93,24.00 85.37,17.33 87.80,21.33 90.24,24.00 92.68,22.67"/><polyline class="line" points="97.56,20.00 100.00,25.33"/></svg>
+<div class="pace" id="heart-km" role="img" aria-label="Line chart of heart rate for kilometers 1 to 42. It rises from 133 beats per minute in kilometer 1 to 158 in kilometer 8. Kilometers 9 to 21 have no usable readings. From kilometer 22 on it stays between 176 and 182. Kilometer 40 is missing because the watch was paused.">
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect class="hill" x="18.78" width="32.44" y="0" height="100"/><line class="grid" x1="0" x2="100" y1="73.33" y2="73.33"/><line class="grid" x1="0" x2="100" y1="46.67" y2="46.67"/><line class="grid" x1="0" x2="100" y1="20.00" y2="20.00"/><polyline class="line" points="0.00,82.67 2.44,69.33 4.88,74.67 7.32,64.00 9.76,65.33 12.20,57.33 14.63,54.67 17.07,49.33"/><polyline class="line" points="51.22,25.33 53.66,21.33 56.10,25.33 58.54,20.00 60.98,18.67 63.41,22.67 65.85,21.33 68.29,22.67 70.73,24.00 73.17,24.00 75.61,24.00 78.05,25.33 80.49,25.33 82.93,24.00 85.37,17.33 87.80,21.33 90.24,24.00 92.68,22.67"/><polyline class="line" points="97.56,20.00 100.00,25.33"/></svg>
 <span class="y" style="top:73.33%">140</span><span class="y" style="top:46.67%">160</span><span class="y" style="top:20.00%">180</span><span class="x" style="left:21.95%">10 km</span><span class="x" style="left:46.34%">20</span><span class="x" style="left:70.73%">30</span><span class="x" style="left:95.12%">40</span>
-<span class="note-hill" style="left:34.15%">No usable readings</span>
+<span class="note-hill" style="left:34.88%">No usable readings</span>
 <span class="dot" style="left:0.00%;top:82.67%"></span><span class="tag tag--start" style="left:0.00%;top:82.67%">133</span><span class="dot" style="left:85.37%;top:17.33%"></span><span class="tag" style="left:85.37%;top:17.33%">182</span>
 <span class="cross" hidden></span><span class="dot dot--hover" hidden></span><span class="tip" hidden></span>
 </div>
@@ -130,8 +202,8 @@
 <figure>
 <div class="viz__title">Cadence by kilometer</div>
 <div class="viz__unit">Steps per minute, average 168</div>
-<div class="pace" id="cadence" role="img" aria-label="Line chart of cadence for kilometers 1 to 42. It stays between 163 and 172 steps per minute. Kilometers 40 and 41 are missing because the watch was paused.">
-<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line class="grid" x1="0" x2="100" y1="92.54" y2="92.54"/><line class="grid" x1="0" x2="100" y1="55.22" y2="55.22"/><line class="grid" x1="0" x2="100" y1="17.91" y2="17.91"/><polyline class="line" points="0.00,50.75 2.44,52.24 4.88,52.24 7.32,55.22 9.76,50.75 12.20,52.24 14.63,49.25 17.07,47.76 19.51,46.27 21.95,49.25 24.39,44.78 26.83,50.75 29.27,50.75 31.71,49.25 34.15,47.76 36.59,50.75 39.02,49.25 41.46,49.25 43.90,49.25 46.34,46.27 48.78,47.76 51.22,49.25 53.66,47.76 56.10,58.21 58.54,46.27 60.98,47.76 63.41,53.73 65.85,50.75 68.29,56.72 70.73,50.75 73.17,52.24 75.61,52.24 78.05,55.22 80.49,52.24 82.93,52.24 85.37,52.24 87.80,58.21 90.24,53.73 92.68,53.73"/><polyline class="line" points="100.00,58.21"/></svg>
+<div class="pace" id="cadence-km" role="img" aria-label="Line chart of cadence for kilometers 1 to 42. It stays between 163 and 172 steps per minute. Kilometers 40 and 41 are missing because the watch was paused.">
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line class="grid" x1="0" x2="100" y1="92.54" y2="92.54"/><line class="grid" x1="0" x2="100" y1="55.22" y2="55.22"/><line class="grid" x1="0" x2="100" y1="17.91" y2="17.91"/><polyline class="line" points="0.00,50.75 2.44,52.24 4.88,52.24 7.32,55.22 9.76,50.75 12.20,52.24 14.63,49.25 17.07,47.76 19.51,46.27 21.95,49.25 24.39,44.78 26.83,50.75 29.27,50.75 31.71,49.25 34.15,47.76 36.59,50.75 39.02,49.25 41.46,49.25 43.90,49.25 46.34,46.27 48.78,47.76 51.22,49.25 53.66,47.76 56.10,58.21 58.54,46.27 60.98,47.76 63.41,53.73 65.85,50.75 68.29,56.72 70.73,50.75 73.17,52.24 75.61,52.24 78.05,55.22 80.49,52.24 82.93,52.24 85.37,52.24 87.80,58.21 90.24,53.73 92.68,53.73"/></svg>
 <span class="y" style="top:92.54%">140</span><span class="y" style="top:55.22%">165</span><span class="y" style="top:17.91%">190</span><span class="x" style="left:21.95%">10 km</span><span class="x" style="left:46.34%">20</span><span class="x" style="left:70.73%">30</span><span class="x" style="left:95.12%">40</span>
 <span class="dot" style="left:100.00%;top:58.21%"></span><span class="tag tag--end" style="left:100.00%;top:58.21%">163</span>
 <span class="cross" hidden></span><span class="dot dot--hover" hidden></span><span class="tip" hidden></span>
@@ -139,18 +211,18 @@
 </figure>
 <figure>
 <div class="viz__title">Stride length by kilometer</div>
-<div class="viz__unit">Feet, average 3.5</div>
-<div class="pace" id="stride" role="img" aria-label="Line chart of stride length for kilometers 1 to 42. It peaks at 3.93 feet in kilometer 9, holds near 3.7 until kilometer 26, then shortens to 3.15 in kilometer 39 and 3.05 in kilometer 41. Kilometer 40 is missing because the watch was paused.">
-<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line class="grid" x1="0" x2="100" y1="85.71" y2="85.71"/><line class="grid" x1="0" x2="100" y1="50.00" y2="50.00"/><line class="grid" x1="0" x2="100" y1="14.29" y2="14.29"/><polyline class="line" points="0.00,51.43 2.44,43.57 4.88,65.00 7.32,78.57 9.76,70.71 12.20,65.71 14.63,55.71 17.07,47.86 19.51,19.29 21.95,22.86 24.39,39.29 26.83,25.00 29.27,41.43 31.71,58.57 34.15,46.43 36.59,49.29 39.02,34.29 41.46,40.00 43.90,34.29 46.34,32.86 48.78,27.14 51.22,27.86 53.66,31.43 56.10,36.43 58.54,35.00 60.98,36.43 63.41,55.71 65.85,50.71 68.29,52.14 70.73,58.57 73.17,63.57 75.61,64.29 78.05,65.71 80.49,70.00 82.93,66.43 85.37,58.57 87.80,60.00 90.24,75.71 92.68,75.00"/><polyline class="line" points="97.56,82.14 100.00,64.29"/></svg>
-<span class="y" style="top:85.71%">3.0</span><span class="y" style="top:50.00%">3.5</span><span class="y" style="top:14.29%">4.0</span><span class="x" style="left:21.95%">10 km</span><span class="x" style="left:46.34%">20</span><span class="x" style="left:70.73%">30</span><span class="x" style="left:95.12%">40</span>
-<span class="dot" style="left:19.51%;top:19.29%"></span><span class="tag" style="left:19.51%;top:19.29%">3.93</span><span class="dot" style="left:100.00%;top:64.29%"></span><span class="tag tag--right" style="left:100.00%;top:64.29%">3.30</span>
+<div class="viz__unit">Meters, average 1.06</div>
+<div class="pace" id="stride-km" role="img" aria-label="Line chart of stride length for kilometers 1 to 42. It is longest at 1.20 meters in kilometer 9 and shortens to 0.96 in kilometer 39. Kilometer 40 is missing because the watch was paused.">
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line class="grid" x1="0" x2="100" y1="88.99" y2="88.99"/><line class="grid" x1="0" x2="100" y1="65.57" y2="65.57"/><line class="grid" x1="0" x2="100" y1="42.15" y2="42.15"/><line class="grid" x1="0" x2="100" y1="18.74" y2="18.74"/><polyline class="line" points="0.00,51.52 2.44,44.50 4.88,65.57 7.32,77.28 9.76,70.26 12.20,65.57 14.63,56.21 17.07,49.18 19.51,18.74 21.95,23.42 24.39,39.81 26.83,25.76 29.27,42.15 31.71,58.55 34.15,46.84 36.59,49.18 39.02,35.13 41.46,39.81 43.90,35.13 46.34,32.79 48.78,28.10 51.22,28.10 53.66,32.79 56.10,35.13 58.54,35.13 60.98,37.47 63.41,56.21 65.85,51.52 68.29,51.52 70.73,58.55 73.17,63.23 75.61,63.23 78.05,65.57 80.49,70.26 82.93,65.57 85.37,58.55 87.80,60.89 90.24,74.94 92.68,74.94"/><polyline class="line" points="97.56,81.97 100.00,63.23"/></svg>
+<span class="y" style="top:88.99%">0.9</span><span class="y" style="top:65.57%">1.0</span><span class="y" style="top:42.15%">1.1</span><span class="y" style="top:18.74%">1.2</span><span class="x" style="left:21.95%">10 km</span><span class="x" style="left:46.34%">20</span><span class="x" style="left:70.73%">30</span><span class="x" style="left:95.12%">40</span>
+<span class="dot" style="left:19.51%;top:18.74%"></span><span class="tag" style="left:19.51%;top:18.74%">1.20</span><span class="dot" style="left:100.00%;top:63.23%"></span><span class="tag tag--right" style="left:100.00%;top:63.23%">1.01</span>
 <span class="cross" hidden></span><span class="dot dot--hover" hidden></span><span class="tip" hidden></span>
 </div>
 </figure>
 <figure>
 <div class="viz__title">Running power by kilometer</div>
 <div class="viz__unit">Watts, average 233</div>
-<div class="pace" id="power" role="img" aria-label="Line chart of running power for kilometers 1 to 42. It peaks at 266 watts in kilometer 13, on the first climb at Diamond Head, and falls to 181 in kilometer 42. Kilometer 40 is missing because the watch was paused.">
+<div class="pace" id="power-km" role="img" aria-label="Line chart of running power for kilometers 1 to 42. It is highest at 266 watts in kilometer 13 and falls to 181 in kilometer 42. Kilometer 40 is missing because the watch was paused.">
 <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line class="grid" x1="0" x2="100" y1="84.62" y2="84.62"/><line class="grid" x1="0" x2="100" y1="53.85" y2="53.85"/><line class="grid" x1="0" x2="100" y1="23.08" y2="23.08"/><polyline class="line" points="0.00,43.85 2.44,39.23 4.88,52.31 7.32,63.08 9.76,56.92 12.20,56.15 14.63,43.85 17.07,40.77 19.51,25.38 21.95,20.00 24.39,34.62 26.83,23.08 29.27,18.46 31.71,35.38 34.15,45.38 36.59,36.15 39.02,45.38 41.46,34.62 43.90,30.77 46.34,31.54 48.78,23.08 51.22,25.38 53.66,29.23 56.10,30.77 58.54,29.23 60.98,33.85 63.41,44.62 65.85,41.54 68.29,45.38 70.73,50.00 73.17,53.08 75.61,53.08 78.05,56.15 80.49,57.69 82.93,51.54 85.37,42.31 87.80,57.69 90.24,63.85 92.68,61.54"/><polyline class="line" points="97.56,63.85 100.00,83.85"/></svg>
 <span class="y" style="top:84.62%">180</span><span class="y" style="top:53.85%">220</span><span class="y" style="top:23.08%">260</span><span class="x" style="left:21.95%">10 km</span><span class="x" style="left:46.34%">20</span><span class="x" style="left:70.73%">30</span><span class="x" style="left:95.12%">40</span>
 <span class="dot" style="left:29.27%;top:18.46%"></span><span class="tag" style="left:29.27%;top:18.46%">266</span><span class="dot" style="left:100.00%;top:83.85%"></span><span class="tag tag--end" style="left:100.00%;top:83.85%">181</span>
@@ -159,54 +231,69 @@
 </figure>
 <figure>
 <div class="viz__title">Elevation</div>
-<div class="viz__unit">Feet above sea level, 578 ft of climbing</div>
-<div class="pace" id="elevation" role="img" aria-label="Elevation profile for kilometers 1 to 42. The course is nearly flat except for Diamond Head, which peaks at 124 feet near kilometer 14 and at 125 feet near kilometer 41, and two smaller rises near kilometers 19 and 37. Kilometer 40 is missing because the watch was paused.">
-<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon class="hill" points="0.00,100 0.00,92.44 0.49,92.62 0.98,92.94 1.46,92.56 1.95,93.00 2.44,92.94 2.93,92.75 3.41,93.25 3.90,93.06 4.39,93.19 4.88,93.69 5.37,93.88 5.85,93.19 6.34,91.81 6.83,92.50 7.32,92.31 7.80,90.19 8.29,87.06 8.78,90.19 9.27,90.31 9.76,87.94 10.24,88.63 10.73,90.69 11.22,92.25 11.71,92.44 12.20,92.75 12.68,92.75 13.17,93.88 13.66,94.12 14.15,94.38 14.63,94.25 15.12,94.56 15.61,95.25 16.10,96.25 16.59,97.25 17.07,98.06 17.56,97.38 18.05,96.69 18.54,96.81 19.02,96.19 19.51,97.06 20.00,97.19 20.49,97.25 20.98,97.44 21.46,96.19 21.95,94.19 22.44,93.56 22.93,93.50 23.41,92.38 23.90,92.56 24.39,93.44 24.88,93.62 25.37,91.56 25.85,91.06 26.34,91.25 26.83,91.00 27.32,91.50 27.80,91.56 28.29,90.50 28.78,87.56 29.27,86.56 29.76,79.88 30.24,60.88 30.73,41.75 31.22,31.31 31.71,26.88 32.20,22.50 32.68,29.38 33.17,38.88 33.66,47.44 34.15,53.75 34.63,50.37 35.12,45.81 35.61,40.12 36.10,33.31 36.59,22.69 37.07,34.31 37.56,39.94 38.05,35.25 38.54,53.44 39.02,65.62 39.51,70.38 40.00,71.31 40.49,75.88 40.98,82.00 41.46,83.56 41.95,77.38 42.44,75.00 42.93,71.44 43.41,68.06 43.90,66.81 44.39,70.94 44.88,78.25 45.37,82.69 45.85,84.06 46.34,86.00 46.83,86.19 47.32,85.75 47.80,86.75 48.29,87.13 48.78,87.75 49.27,87.87 49.76,87.56 50.24,88.44 50.73,89.00 51.22,90.25 51.71,89.81 52.20,90.00 52.68,89.56 53.17,85.75 53.66,85.31 54.15,89.56 54.63,90.19 55.12,90.19 55.61,90.25 56.10,89.62 56.59,90.00 57.07,88.25 57.56,88.50 58.05,86.69 58.54,88.94 59.02,88.88 59.51,88.50 60.00,89.44 60.49,89.06 60.98,85.00 61.46,87.94 61.95,87.19 62.44,86.94 62.93,88.06 63.41,88.63 63.90,87.38 64.39,88.12 64.88,87.25 65.37,87.56 65.85,87.94 66.34,88.19 66.83,88.12 67.32,81.31 67.80,86.81 68.29,87.38 68.78,87.50 69.27,88.94 69.76,88.25 70.24,87.44 70.73,87.50 71.22,88.06 71.71,88.63 72.20,86.25 72.68,85.38 73.17,87.38 73.66,86.69 74.15,87.50 74.63,88.12 75.12,88.19 75.61,86.81 76.10,86.62 76.59,84.38 77.07,81.31 77.56,85.44 78.05,86.88 78.54,86.12 79.02,87.13 79.51,87.13 80.00,86.50 80.49,87.06 80.98,84.56 81.46,86.00 81.95,85.25 82.44,84.94 82.93,84.19 83.41,83.69 83.90,84.12 84.39,83.19 84.88,81.62 85.37,79.38 85.85,71.94 86.34,67.62 86.83,64.62 87.32,69.44 87.80,74.81 88.29,79.25 88.78,83.25 89.27,86.19 89.76,87.69 90.24,88.75 90.73,88.75 91.22,87.87 91.71,87.13 92.20,86.69 92.68,86.44 93.17,86.50 93.66,86.62 94.15,83.12 94.51,76.81 94.51,100"/><polygon class="hill" points="97.17,100 97.17,30.25 97.32,28.69 97.56,24.44 97.80,22.00 98.05,22.75 98.29,24.63 98.54,26.94 98.78,29.62 99.02,32.19 99.27,39.00 99.51,48.31 99.76,57.44 100.00,66.62 100.00,100"/><line class="grid" x1="0" x2="100" y1="100.00" y2="100.00"/><line class="grid" x1="0" x2="100" y1="68.75" y2="68.75"/><line class="grid" x1="0" x2="100" y1="37.50" y2="37.50"/><polyline class="line" points="0.00,92.44 0.49,92.62 0.98,92.94 1.46,92.56 1.95,93.00 2.44,92.94 2.93,92.75 3.41,93.25 3.90,93.06 4.39,93.19 4.88,93.69 5.37,93.88 5.85,93.19 6.34,91.81 6.83,92.50 7.32,92.31 7.80,90.19 8.29,87.06 8.78,90.19 9.27,90.31 9.76,87.94 10.24,88.63 10.73,90.69 11.22,92.25 11.71,92.44 12.20,92.75 12.68,92.75 13.17,93.88 13.66,94.12 14.15,94.38 14.63,94.25 15.12,94.56 15.61,95.25 16.10,96.25 16.59,97.25 17.07,98.06 17.56,97.38 18.05,96.69 18.54,96.81 19.02,96.19 19.51,97.06 20.00,97.19 20.49,97.25 20.98,97.44 21.46,96.19 21.95,94.19 22.44,93.56 22.93,93.50 23.41,92.38 23.90,92.56 24.39,93.44 24.88,93.62 25.37,91.56 25.85,91.06 26.34,91.25 26.83,91.00 27.32,91.50 27.80,91.56 28.29,90.50 28.78,87.56 29.27,86.56 29.76,79.88 30.24,60.88 30.73,41.75 31.22,31.31 31.71,26.88 32.20,22.50 32.68,29.38 33.17,38.88 33.66,47.44 34.15,53.75 34.63,50.37 35.12,45.81 35.61,40.12 36.10,33.31 36.59,22.69 37.07,34.31 37.56,39.94 38.05,35.25 38.54,53.44 39.02,65.62 39.51,70.38 40.00,71.31 40.49,75.88 40.98,82.00 41.46,83.56 41.95,77.38 42.44,75.00 42.93,71.44 43.41,68.06 43.90,66.81 44.39,70.94 44.88,78.25 45.37,82.69 45.85,84.06 46.34,86.00 46.83,86.19 47.32,85.75 47.80,86.75 48.29,87.13 48.78,87.75 49.27,87.87 49.76,87.56 50.24,88.44 50.73,89.00 51.22,90.25 51.71,89.81 52.20,90.00 52.68,89.56 53.17,85.75 53.66,85.31 54.15,89.56 54.63,90.19 55.12,90.19 55.61,90.25 56.10,89.62 56.59,90.00 57.07,88.25 57.56,88.50 58.05,86.69 58.54,88.94 59.02,88.88 59.51,88.50 60.00,89.44 60.49,89.06 60.98,85.00 61.46,87.94 61.95,87.19 62.44,86.94 62.93,88.06 63.41,88.63 63.90,87.38 64.39,88.12 64.88,87.25 65.37,87.56 65.85,87.94 66.34,88.19 66.83,88.12 67.32,81.31 67.80,86.81 68.29,87.38 68.78,87.50 69.27,88.94 69.76,88.25 70.24,87.44 70.73,87.50 71.22,88.06 71.71,88.63 72.20,86.25 72.68,85.38 73.17,87.38 73.66,86.69 74.15,87.50 74.63,88.12 75.12,88.19 75.61,86.81 76.10,86.62 76.59,84.38 77.07,81.31 77.56,85.44 78.05,86.88 78.54,86.12 79.02,87.13 79.51,87.13 80.00,86.50 80.49,87.06 80.98,84.56 81.46,86.00 81.95,85.25 82.44,84.94 82.93,84.19 83.41,83.69 83.90,84.12 84.39,83.19 84.88,81.62 85.37,79.38 85.85,71.94 86.34,67.62 86.83,64.62 87.32,69.44 87.80,74.81 88.29,79.25 88.78,83.25 89.27,86.19 89.76,87.69 90.24,88.75 90.73,88.75 91.22,87.87 91.71,87.13 92.20,86.69 92.68,86.44 93.17,86.50 93.66,86.62 94.15,83.12 94.51,76.81"/><polyline class="line" points="97.17,30.25 97.32,28.69 97.56,24.44 97.80,22.00 98.05,22.75 98.29,24.63 98.54,26.94 98.78,29.62 99.02,32.19 99.27,39.00 99.51,48.31 99.76,57.44 100.00,66.62"/></svg>
-<span class="y" style="top:100.00%">0</span><span class="y" style="top:68.75%">50</span><span class="y" style="top:37.50%">100</span><span class="x" style="left:21.95%">10 km</span><span class="x" style="left:46.34%">20</span><span class="x" style="left:70.73%">30</span><span class="x" style="left:95.12%">40</span>
-<span class="dot" style="left:32.20%;top:22.50%"></span><span class="tag" style="left:32.20%;top:22.50%">Diamond Head, 124</span><span class="dot" style="left:97.80%;top:22.00%"></span><span class="tag tag--right" style="left:100.00%;top:22.00%">Diamond Head, 125</span>
+<div class="viz__unit">Meters above sea level, 176 m of climbing</div>
+<div class="pace" id="elevation-km" role="img" aria-label="Elevation profile. The course is nearly flat except for Diamond Head, which peaks at 38 meters near kilometer 14 and at 38 meters near kilometer 41. Kilometer 40 is missing because the watch was paused.">
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon class="hill" points="0.00,100 0.00,92.42 0.49,92.62 0.98,93.03 1.46,92.62 1.95,93.03 2.44,93.03 2.93,92.83 3.41,93.24 3.90,93.03 4.39,93.24 4.88,93.65 5.37,93.85 5.85,93.24 6.34,91.80 6.83,92.42 7.32,92.42 7.80,90.16 8.29,87.09 8.78,90.16 9.27,90.37 9.76,87.91 10.24,88.73 10.73,90.78 11.22,92.21 11.71,92.42 12.20,92.83 12.68,92.83 13.17,93.85 13.66,94.06 14.15,94.47 14.63,94.26 15.12,94.47 15.61,95.29 16.10,96.31 16.59,97.34 17.07,98.16 17.56,97.34 18.05,96.72 18.54,96.72 19.02,96.11 19.51,97.13 20.00,97.13 20.49,97.34 20.98,97.54 21.46,96.11 21.95,94.26 22.44,93.65 22.93,93.44 23.41,92.42 23.90,92.62 24.39,93.44 24.88,93.65 25.37,91.60 25.85,90.98 26.34,91.19 26.83,90.98 27.32,91.60 27.80,91.60 28.29,90.57 28.78,87.50 29.27,86.48 29.76,79.92 30.24,60.86 30.73,41.80 31.22,31.35 31.71,26.84 32.20,22.54 32.68,29.51 33.17,38.93 33.66,47.54 34.15,53.69 34.63,50.41 35.12,45.90 35.61,40.16 36.10,33.40 36.59,22.75 37.07,34.43 37.56,39.96 38.05,35.25 38.54,53.48 39.02,65.57 39.51,70.49 40.00,71.31 40.49,75.82 40.98,81.97 41.46,83.61 41.95,77.46 42.44,75.00 42.93,71.52 43.41,68.03 43.90,66.80 44.39,70.90 44.88,78.28 45.37,82.79 45.85,84.02 46.34,86.07 46.83,86.27 47.32,85.86 47.80,86.68 48.29,87.09 48.78,87.70 49.27,87.91 49.76,87.50 50.24,88.52 50.73,88.93 51.22,90.16 51.71,89.75 52.20,89.96 52.68,89.55 53.17,85.86 53.66,85.25 54.15,89.55 54.63,90.16 55.12,90.16 55.61,90.16 56.10,89.55 56.59,89.96 57.07,88.32 57.56,88.52 58.05,86.68 58.54,88.93 59.02,88.93 59.51,88.52 60.00,89.34 60.49,89.14 60.98,85.04 61.46,87.91 61.95,87.30 62.44,86.89 62.93,88.11 63.41,88.73 63.90,87.30 64.39,88.11 64.88,87.30 65.37,87.50 65.85,87.91 66.34,88.11 66.83,88.11 67.32,81.35 67.80,86.89 68.29,87.30 68.78,87.50 69.27,88.93 69.76,88.32 70.24,87.50 70.73,87.50 71.22,88.11 71.71,88.73 72.20,86.27 72.68,85.45 73.17,87.30 73.66,86.68 74.15,87.50 74.63,88.11 75.12,88.11 75.61,86.89 76.10,86.68 76.59,84.43 77.07,81.35 77.56,85.45 78.05,86.89 78.54,86.07 79.02,87.09 79.51,87.09 80.00,86.48 80.49,87.09 80.98,84.63 81.46,86.07 81.95,85.25 82.44,85.04 82.93,84.22 83.41,83.61 83.90,84.22 84.39,83.20 84.88,81.56 85.37,79.30 85.85,71.93 86.34,67.62 86.83,64.55 87.32,69.47 87.80,74.80 88.29,79.30 88.78,83.20 89.27,86.27 89.76,87.70 90.24,88.73 90.73,88.73 91.22,87.91 91.71,87.09 92.20,86.68 92.68,86.48 93.17,86.48 93.66,86.68 94.15,83.20 94.51,76.84 94.51,100"/><polygon class="hill" points="97.17,100 97.17,30.33 97.32,28.69 97.56,24.39 97.80,22.13 98.05,22.75 98.29,24.59 98.54,27.05 98.78,29.71 99.02,32.17 99.27,39.14 99.51,48.36 99.76,57.38 100.00,66.60 100.00,100"/><line class="grid" x1="0" x2="100" y1="100.00" y2="100.00"/><line class="grid" x1="0" x2="100" y1="59.02" y2="59.02"/><line class="grid" x1="0" x2="100" y1="18.03" y2="18.03"/><polyline class="line" points="0.00,92.42 0.49,92.62 0.98,93.03 1.46,92.62 1.95,93.03 2.44,93.03 2.93,92.83 3.41,93.24 3.90,93.03 4.39,93.24 4.88,93.65 5.37,93.85 5.85,93.24 6.34,91.80 6.83,92.42 7.32,92.42 7.80,90.16 8.29,87.09 8.78,90.16 9.27,90.37 9.76,87.91 10.24,88.73 10.73,90.78 11.22,92.21 11.71,92.42 12.20,92.83 12.68,92.83 13.17,93.85 13.66,94.06 14.15,94.47 14.63,94.26 15.12,94.47 15.61,95.29 16.10,96.31 16.59,97.34 17.07,98.16 17.56,97.34 18.05,96.72 18.54,96.72 19.02,96.11 19.51,97.13 20.00,97.13 20.49,97.34 20.98,97.54 21.46,96.11 21.95,94.26 22.44,93.65 22.93,93.44 23.41,92.42 23.90,92.62 24.39,93.44 24.88,93.65 25.37,91.60 25.85,90.98 26.34,91.19 26.83,90.98 27.32,91.60 27.80,91.60 28.29,90.57 28.78,87.50 29.27,86.48 29.76,79.92 30.24,60.86 30.73,41.80 31.22,31.35 31.71,26.84 32.20,22.54 32.68,29.51 33.17,38.93 33.66,47.54 34.15,53.69 34.63,50.41 35.12,45.90 35.61,40.16 36.10,33.40 36.59,22.75 37.07,34.43 37.56,39.96 38.05,35.25 38.54,53.48 39.02,65.57 39.51,70.49 40.00,71.31 40.49,75.82 40.98,81.97 41.46,83.61 41.95,77.46 42.44,75.00 42.93,71.52 43.41,68.03 43.90,66.80 44.39,70.90 44.88,78.28 45.37,82.79 45.85,84.02 46.34,86.07 46.83,86.27 47.32,85.86 47.80,86.68 48.29,87.09 48.78,87.70 49.27,87.91 49.76,87.50 50.24,88.52 50.73,88.93 51.22,90.16 51.71,89.75 52.20,89.96 52.68,89.55 53.17,85.86 53.66,85.25 54.15,89.55 54.63,90.16 55.12,90.16 55.61,90.16 56.10,89.55 56.59,89.96 57.07,88.32 57.56,88.52 58.05,86.68 58.54,88.93 59.02,88.93 59.51,88.52 60.00,89.34 60.49,89.14 60.98,85.04 61.46,87.91 61.95,87.30 62.44,86.89 62.93,88.11 63.41,88.73 63.90,87.30 64.39,88.11 64.88,87.30 65.37,87.50 65.85,87.91 66.34,88.11 66.83,88.11 67.32,81.35 67.80,86.89 68.29,87.30 68.78,87.50 69.27,88.93 69.76,88.32 70.24,87.50 70.73,87.50 71.22,88.11 71.71,88.73 72.20,86.27 72.68,85.45 73.17,87.30 73.66,86.68 74.15,87.50 74.63,88.11 75.12,88.11 75.61,86.89 76.10,86.68 76.59,84.43 77.07,81.35 77.56,85.45 78.05,86.89 78.54,86.07 79.02,87.09 79.51,87.09 80.00,86.48 80.49,87.09 80.98,84.63 81.46,86.07 81.95,85.25 82.44,85.04 82.93,84.22 83.41,83.61 83.90,84.22 84.39,83.20 84.88,81.56 85.37,79.30 85.85,71.93 86.34,67.62 86.83,64.55 87.32,69.47 87.80,74.80 88.29,79.30 88.78,83.20 89.27,86.27 89.76,87.70 90.24,88.73 90.73,88.73 91.22,87.91 91.71,87.09 92.20,86.68 92.68,86.48 93.17,86.48 93.66,86.68 94.15,83.20 94.51,76.84"/><polyline class="line" points="97.17,30.33 97.32,28.69 97.56,24.39 97.80,22.13 98.05,22.75 98.29,24.59 98.54,27.05 98.78,29.71 99.02,32.17 99.27,39.14 99.51,48.36 99.76,57.38 100.00,66.60"/></svg>
+<span class="y" style="top:100.00%">0</span><span class="y" style="top:59.02%">20</span><span class="y" style="top:18.03%">40</span><span class="x" style="left:21.95%">10 km</span><span class="x" style="left:46.34%">20</span><span class="x" style="left:70.73%">30</span><span class="x" style="left:95.12%">40</span>
+<span class="dot" style="left:32.20%;top:22.54%"></span><span class="tag" style="left:32.20%;top:22.54%">Diamond Head, 38</span><span class="dot" style="left:97.80%;top:22.13%"></span><span class="tag tag--right" style="left:100.00%;top:22.13%">Diamond Head, 38</span>
 <span class="cross" hidden></span><span class="dot dot--hover" hidden></span><span class="tip" hidden></span>
 </div>
 </figure>
 </div>
-<p class="viz-note">The break at kilometer 40 is where the watch was paused, on the second climb at Diamond Head.</p>
-<p>My heart rate averaged 142 beats per minute over the first 5 km and 178 from kilometer 22 on. It stayed there while my pace fell. The readings are from my Apple Watch, worn on my bicep. From kilometer 9 to 21 it recorded few values, most of them near 90, half of the rate right after, so I left them out.</p>
-<p>My legs kept turning over at the same rate. From the 20 to 25 km block to kilometers 36 to 39, my cadence dropped by 2% and my stride shortened by 14%.</p>
-<div class="splits">
+<p class="viz-note">The break at <span class="u-mi">mile 25</span><span class="u-km">kilometer 40</span> is where the watch was paused, on the second climb at Diamond Head.</p>
+<p>My heart rate averaged 142 beats per minute over the first <span class="u-mi">3 miles</span><span class="u-km">5 km</span> and 178 from <span class="u-mi">mile 14</span><span class="u-km">kilometer 22</span> on. It stayed there while I slowed down. The readings are from my Apple Watch, which I wore on my bicep. From <span class="u-mi">mile 6 to 13</span><span class="u-km">kilometer 9 to 21</span> it recorded only a few values, most of them near 90. That is half of the rate right after, so I left them out.</p>
+<p>When I slowed down, my stride got shorter and my cadence stayed almost the same. Between <span class="u-mi">miles 13 to 15 and miles 22 to 24</span><span class="u-km">kilometers 21 to 25 and kilometers 36 to 39</span>, my stride shortened by <span class="u-mi">13%</span><span class="u-km">14%</span> and my cadence dropped by 2%.</p>
+<div class="splits u-mi">
 <table>
-  <thead><tr><th scope="col">Split</th><th scope="col" class="num">Time</th><th scope="col" class="num">Last 5 km</th><th scope="col" class="num">Pace per mile</th><th scope="col" class="num">Heart rate</th></tr></thead>
+  <thead><tr><th scope="col">Split</th><th scope="col" class="num">Time</th><th scope="col" class="num">Last 3 mi</th><th scope="col" class="num">Pace per mile</th><th scope="col" class="num">Heart rate</th></tr></thead>
   <tbody>
-    <tr><td>5 km</td><td class="num">29:32</td><td class="num">29:32</td><td class="num">9:30</td><td class="num">142</td></tr>
-    <tr><td>10 km</td><td class="num">56:48</td><td class="num">27:16</td><td class="num">8:47</td><td class="num">155</td></tr>
-    <tr><td>15 km</td><td class="num">1:23:54</td><td class="num">27:06</td><td class="num">8:43</td><td class="num">–</td></tr>
-    <tr><td>20 km</td><td class="num">1:50:51</td><td class="num">26:57</td><td class="num">8:40</td><td class="num">–</td></tr>
-    <tr><td>25 km</td><td class="num">2:17:14</td><td class="num">26:23</td><td class="num">8:30</td><td class="num">178</td></tr>
-    <tr><td>30 km</td><td class="num">2:45:45</td><td class="num">28:31</td><td class="num">9:11</td><td class="num">178</td></tr>
-    <tr><td>35 km</td><td class="num">3:16:10</td><td class="num">30:25</td><td class="num">9:47</td><td class="num">176</td></tr>
+    <tr><td>3 mi</td><td class="num">28:27</td><td class="num">28:27</td><td class="num">9:29</td><td class="num">142</td></tr>
+    <tr><td>6 mi</td><td class="num">55:02</td><td class="num">26:35</td><td class="num">8:52</td><td class="num">154</td></tr>
+    <tr><td>9 mi</td><td class="num">1:20:54</td><td class="num">25:52</td><td class="num">8:37</td><td class="num">–</td></tr>
+    <tr><td>12 mi</td><td class="num">1:47:14</td><td class="num">26:20</td><td class="num">8:47</td><td class="num">–</td></tr>
+    <tr><td>15 mi</td><td class="num">2:12:40</td><td class="num">25:26</td><td class="num">8:29</td><td class="num">177</td></tr>
+    <tr><td>18 mi</td><td class="num">2:39:39</td><td class="num">26:59</td><td class="num">9:00</td><td class="num">179</td></tr>
+    <tr><td>21 mi</td><td class="num">3:08:50</td><td class="num">29:11</td><td class="num">9:44</td><td class="num">177</td></tr>
+    <tr><td>24 mi</td><td class="num">3:38:27</td><td class="num">29:37</td><td class="num">9:52</td><td class="num">178</td></tr>
   </tbody>
 </table>
 </div>
-<p>Heart rate in the 10 km row covers kilometers 6 to 8, and in the 25 km row kilometers 22 to 25.</p>
+<div class="splits u-km">
+<table>
+  <thead><tr><th scope="col">Split</th><th scope="col" class="num">Time</th><th scope="col" class="num">Last 5 km</th><th scope="col" class="num">Pace per kilometer</th><th scope="col" class="num">Heart rate</th></tr></thead>
+  <tbody>
+    <tr><td>5 km</td><td class="num">29:32</td><td class="num">29:32</td><td class="num">5:54</td><td class="num">142</td></tr>
+    <tr><td>10 km</td><td class="num">56:48</td><td class="num">27:16</td><td class="num">5:27</td><td class="num">155</td></tr>
+    <tr><td>15 km</td><td class="num">1:23:54</td><td class="num">27:06</td><td class="num">5:25</td><td class="num">–</td></tr>
+    <tr><td>20 km</td><td class="num">1:50:51</td><td class="num">26:57</td><td class="num">5:23</td><td class="num">–</td></tr>
+    <tr><td>25 km</td><td class="num">2:17:14</td><td class="num">26:23</td><td class="num">5:17</td><td class="num">178</td></tr>
+    <tr><td>30 km</td><td class="num">2:45:45</td><td class="num">28:31</td><td class="num">5:42</td><td class="num">178</td></tr>
+    <tr><td>35 km</td><td class="num">3:16:10</td><td class="num">30:25</td><td class="num">6:05</td><td class="num">176</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Heart rate in the <span class="u-mi">6 mi</span><span class="u-km">10 km</span> row covers <span class="u-mi">miles 4 and 5</span><span class="u-km">kilometers 6 to 8</span>, and in the <span class="u-mi">15 mi</span><span class="u-km">25 km</span> row <span class="u-mi">miles 14 and 15</span><span class="u-km">kilometers 22 to 25</span>.</p>
 
 <h2>What worked</h2>
 <ol>
-<li><b>The long runs.</b> The longest was 22 miles, so only the last 4 miles of the race were new to me.</li>
-<li><b>A slow start.</b> It was the crowd and not a plan, but the first 5 km was my slowest block until after 30 km.</li>
-<li><b>An even middle.</b> From 5 to 25 km, the four blocks were within 17 seconds per mile of each other.</li>
+<li>I did four long runs. The longest was <span class="u-mi">22 miles</span><span class="u-km">35 km</span>, so only the last <span class="u-mi">4 miles</span><span class="u-km">7 km</span> of the race were new to me.</li>
+<li>The crowd kept me slow at the start. The first <span class="u-mi">3 miles were</span><span class="u-km">5 km were</span> my slowest block until after <span class="u-mi">18 miles</span><span class="u-km">30 km</span>.</li>
+<li>I kept an even pace from <span class="u-mi">3 to 15 miles</span><span class="u-km">5 to 25 km</span>. The four blocks were within <span class="u-mi">23 seconds per mile</span><span class="u-km">11 seconds per kilometer</span> of each other.</li>
 </ol>
 
 <h2>What I would change</h2>
 <ol>
-<li><b>Hold back before 25 km.</b> My fastest block, 8:30 per mile, came right before I slowed down.</li>
-<li><b>Start earlier and spread the miles.</b> I went from 46 miles in one week to 1.4 the next.</li>
-<li><b>Run more at race pace.</b> Three of the four long runs were about a minute per mile or more slower than the race.</li>
-<li><b>Lock the watch.</b> It was paused for 7.5 minutes after 39 km and stopped about 10 minutes before the finish, so the last kilometers are only partly recorded.</li>
+<li>Run slower before <span class="u-mi">15 miles</span><span class="u-km">25 km</span>. I ran my fastest block, <span class="u-mi">8:29 per mile</span><span class="u-km">5:17 per kilometer</span>, right before I slowed down.</li>
+<li>Start training earlier and spread the distance more evenly. I went from <span class="u-mi">46 miles</span><span class="u-km">74 km</span> in one week to <span class="u-mi">1.4</span><span class="u-km">2.2</span> the next.</li>
+<li>Run more of the training at race pace. Three of the four long runs were slower than the race by <span class="u-mi">about a minute per mile</span><span class="u-km">35 seconds per kilometer</span> or more.</li>
+<li>Lock the watch. It was paused for 7.5 minutes after <span class="u-mi">mile 24</span><span class="u-km">39 km</span> and stopped about 10 minutes before the finish, so the last <span class="u-mi">miles</span><span class="u-km">kilometers</span> are only partly recorded.</li>
 </ol>
 
 <h2>Next</h2>
 <p>I have entered the 2027 <a rel="noopener" target="_blank" href="https://www.ironman.com/races/im703-hawaii">IRONMAN 70.3 Hawaiʻi</a> and the 2027 <a rel="noopener" target="_blank" href="https://www.honolulumarathon.org/our-events/jal-honolulu-marathon/">JAL Honolulu Marathon</a>.</p>
 
 <h2>In short</h2>
-<p>My first marathon, seven minutes under the fast end of my goal. The training period was short, but I was already running periodically. I ran 101 miles to prepare, and 73 of them were four long runs. After 25 km my pace slowed from 8:30 to 9:47 per mile.</p>
+<p>This was my first marathon, and I finished 7 minutes faster than the fast end of my goal. The training period was short, but I was already running periodically. I ran <span class="u-mi">101 miles</span><span class="u-km">162 km</span> to prepare, <span class="u-mi">73</span><span class="u-km">118</span> of them in four long runs. After <span class="u-mi">15 miles</span><span class="u-km">25 km</span> my pace slowed from <span class="u-mi">8:29 to 9:52 per mile</span><span class="u-km">5:17 to 6:05 per kilometer</span>.</p>
     </div>
   </div>
 </section>
@@ -218,34 +305,52 @@
 </section>
 
 <script>
-/* Race charts: one crosshair across all of them, with the values for the nearest kilometer. hi is the value at the top edge, lo at the bottom. */
+/* Units: the Imperial / Metric switch in the masthead. Text, charts and tables exist in both units; CSS shows one set. */
 (function () {
-  var charts = [
-    { id: "pace", hi: 450, lo: 660, v: [539, 533, 570, 626, 583, 587, 547, 525, 491, 481, 515, 491, 531, 549, 531, 539, 520, 528, 512, 504, 494, 499, 505, 539, 509, 513, 560, 547, 565, 570, 581, 584, 592, 599, 583, 573, 591, 610, 616, null, 626, 589], text: function (s) { return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") + " per mile"; } },
-    { id: "heart", hi: 195, lo: 120, v: [133, 143, 139, 147, 146, 152, 154, 158, null, null, null, null, null, null, null, null, null, null, null, null, null, 176, 179, 176, 180, 181, 178, 179, 178, 177, 177, 177, 176, 176, 177, 182, 179, 177, 178, null, 180, 176], text: function (b) { return b + " bpm"; } },
-    { id: "cadence", hi: 202, lo: 135, v: [168, 167, 167, 165, 168, 167, 169, 170, 171, 169, 172, 168, 168, 169, 170, 168, 169, 169, 169, 171, 170, 169, 170, 163, 171, 170, 166, 168, 164, 168, 167, 167, 165, 167, 167, 167, 163, 166, 166, null, null, 163], text: function (c) { return c + " steps/min"; } },
-    { id: "stride", hi: 4.2, lo: 2.8, v: [3.48, 3.59, 3.29, 3.1, 3.21, 3.28, 3.42, 3.53, 3.93, 3.88, 3.65, 3.85, 3.62, 3.38, 3.55, 3.51, 3.72, 3.64, 3.72, 3.74, 3.82, 3.81, 3.76, 3.69, 3.71, 3.69, 3.42, 3.49, 3.47, 3.38, 3.31, 3.3, 3.28, 3.22, 3.27, 3.38, 3.36, 3.14, 3.15, null, 3.05, 3.3], text: function (f) { return f.toFixed(2) + " ft"; } },
-    { id: "power", hi: 290, lo: 160, v: [233, 239, 222, 208, 216, 217, 233, 237, 257, 264, 245, 260, 266, 244, 231, 243, 231, 245, 250, 249, 260, 257, 252, 250, 252, 246, 232, 236, 231, 225, 221, 221, 217, 215, 223, 235, 215, 207, 210, null, 207, 181], text: function (w) { return w + " W"; } },
-    { id: "elevation", hi: 160, lo: 0, v: [12.1, 11.3, 10.1, 12.3, 19.3, 11.6, 9.2, 3.1, 4.7, 9.3, 10.5, 14.4, 21.5, 117.0, 74.0, 123.7, 55.0, 26.3, 53.1, 22.4, 19.6, 15.6, 23.5, 16.6, 17.7, 24.0, 18.2, 19.3, 20.2, 20.0, 20.2, 21.1, 21.0, 20.7, 25.3, 33.0, 40.3, 18.0, 21.7, null, 120.9, 53.4], text: function (f) { return Math.round(f) + " ft"; } }
-  ];
-  charts.forEach(function (c) {
-    c.el = document.getElementById(c.id);
-    c.cross = c.el.querySelector(".cross"); c.dot = c.el.querySelector(".dot--hover"); c.tip = c.el.querySelector(".tip");
-  });
-  function hide() { charts.forEach(function (c) { c.cross.hidden = c.dot.hidden = c.tip.hidden = true; }); }
-  function move(e) {
-    var r = e.currentTarget.getBoundingClientRect(), i = Math.max(0, Math.min(41, Math.round((e.clientX - r.left) / r.width * 41))), x = i / 41 * 100;
-    charts.forEach(function (c) {
-      var v = c.v[i], m;
-      c.cross.hidden = c.tip.hidden = false; c.dot.hidden = v === null;
-      c.cross.style.left = c.dot.style.left = x + "%";
-      if (v !== null) c.dot.style.top = (c.hi - v) / (c.hi - c.lo) * 100 + "%";
-      c.tip.textContent = "Kilometer " + (i + 1) + ": " + (v !== null ? c.text(v) : i === 39 ? "watch paused" : "no usable readings");
-      m = c.tip.offsetWidth / 2 / c.el.offsetWidth * 100;
-      c.tip.style.left = Math.max(m, Math.min(100 - m, x)) + "%";
-    });
+  var root = document.documentElement, buttons = document.querySelectorAll(".units button");
+  function show(u) {
+    if (u === "metric") root.setAttribute("data-units", u); else root.removeAttribute("data-units");
+    buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.units === u)); });
   }
-  charts.forEach(function (c) { c.el.addEventListener("pointermove", move); c.el.addEventListener("pointerdown", move); c.el.addEventListener("pointerleave", hide); });
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () { show(b.dataset.units); try { localStorage.setItem("units", b.dataset.units); } catch (e) {} });
+  });
+  show(root.getAttribute("data-units") || "imperial");
+})();
+/* Race charts: one crosshair across all of them, with the values for the nearest mile or kilometer. hi is the value at the top edge, lo at the bottom. */
+(function () {
+  var text = {
+    pace: function (s, u) { return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") + " per " + u; },
+    heart: function (b) { return b + " bpm"; },
+    cadence: function (c) { return c + " steps/min"; },
+    stride: function (f, u) { return f.toFixed(2) + (u === "mile" ? " ft" : " m"); },
+    power: function (w) { return w + " W"; },
+    elevation: function (f, u) { return Math.round(f) + (u === "mile" ? " ft" : " m"); }
+  };
+  function wire(suffix, unit, paused, data) {
+    var charts = Object.keys(data).map(function (k) {
+      var c = data[k];
+      c.text = text[k]; c.el = document.getElementById(k + "-" + suffix);
+      c.cross = c.el.querySelector(".cross"); c.dot = c.el.querySelector(".dot--hover"); c.tip = c.el.querySelector(".tip");
+      return c;
+    }), last = charts[0].v.length - 1;
+    function hide() { charts.forEach(function (c) { c.cross.hidden = c.dot.hidden = c.tip.hidden = true; }); }
+    function move(e) {
+      var r = e.currentTarget.getBoundingClientRect(), i = Math.max(0, Math.min(last, Math.round((e.clientX - r.left) / r.width * last))), x = i / last * 100;
+      charts.forEach(function (c) {
+        var v = c.v[i], m;
+        c.cross.hidden = c.tip.hidden = false; c.dot.hidden = v === null;
+        c.cross.style.left = c.dot.style.left = x + "%";
+        if (v !== null) c.dot.style.top = (c.hi - v) / (c.hi - c.lo) * 100 + "%";
+        c.tip.textContent = (unit === "mile" ? "Mile " : "Kilometer ") + (i + 1) + " · " + (v !== null ? c.text(v, unit) : i + 1 === paused ? "watch paused" : "no usable readings");
+        m = c.tip.offsetWidth / 2 / c.el.offsetWidth * 100;
+        c.tip.style.left = Math.max(m, Math.min(100 - m, x)) + "%";
+      });
+    }
+    charts.forEach(function (c) { c.el.addEventListener("pointermove", move); c.el.addEventListener("pointerdown", move); c.el.addEventListener("pointerleave", hide); });
+  }
+  wire("mi", "mile", 25, { pace: { hi: 450, lo: 660, v: [526, 578, 603, 575, 540, 480, 504, 511, 537, 542, 524, 514, 499, 501, 526, 507, 554, 558, 572, 581, 598, 575, 591, 611, null, 610] }, heart: { hi: 195, lo: 120, v: [137, 140, 147, 152, 157, null, null, null, null, null, null, null, null, 177, 177, 181, 178, 178, 177, 177, 176, 178, 180, 178, null, 178] }, cadence: { hi: 202, lo: 135, v: [168, 167, 166, 168, 170, 170, 171, 168, 169, 169, 169, 169, 170, 169, 166, 170, 167, 166, 168, 167, 166, 167, 164, 166, null, null] }, stride: { hi: 4.2, lo: 2.8, v: [3.56, 3.31, 3.14, 3.31, 3.5, 3.92, 3.72, 3.76, 3.46, 3.5, 3.7, 3.72, 3.77, 3.78, 3.71, 3.74, 3.45, 3.47, 3.35, 3.32, 3.24, 3.32, 3.33, 3.15, null, 3.17] }, power: { hi: 290, lo: 160, v: [239, 221, 211, 221, 235, 262, 251, 262, 242, 242, 232, 251, 256, 257, 248, 253, 232, 232, 224, 223, 214, 226, 221, 209, null, 195] }, elevation: { hi: 160, lo: 0, v: [11.4, 10.8, 17.9, 11.7, 4.9, 4.5, 10.9, 14.9, 123.8, 105.9, 45.9, 52.9, 21.1, 16.2, 15.7, 18.2, 18.8, 28.8, 18.1, 20.3, 20.1, 25.8, 52.7, 18.6, null, 111.8] } });
+  wire("km", "kilometer", 40, { pace: { hi: 280, lo: 410, v: [335, 331, 354, 389, 362, 365, 340, 326, 305, 299, 320, 305, 330, 341, 330, 335, 323, 328, 318, 313, 307, 310, 314, 335, 316, 319, 348, 340, 351, 354, 361, 363, 368, 372, 362, 356, 367, 379, 383, null, 389, 366] }, heart: { hi: 195, lo: 120, v: [133, 143, 139, 147, 146, 152, 154, 158, null, null, null, null, null, null, null, null, null, null, null, null, null, 176, 179, 176, 180, 181, 178, 179, 178, 177, 177, 177, 176, 176, 177, 182, 179, 177, 178, null, 180, 176] }, cadence: { hi: 202, lo: 135, v: [168, 167, 167, 165, 168, 167, 169, 170, 171, 169, 172, 168, 168, 169, 170, 168, 169, 169, 169, 171, 170, 169, 170, 163, 171, 170, 166, 168, 164, 168, 167, 167, 165, 167, 167, 167, 163, 166, 166, null, null, 163] }, stride: { hi: 1.28, lo: 0.853, v: [1.06, 1.09, 1.0, 0.95, 0.98, 1.0, 1.04, 1.07, 1.2, 1.18, 1.11, 1.17, 1.1, 1.03, 1.08, 1.07, 1.13, 1.11, 1.13, 1.14, 1.16, 1.16, 1.14, 1.13, 1.13, 1.12, 1.04, 1.06, 1.06, 1.03, 1.01, 1.01, 1.0, 0.98, 1.0, 1.03, 1.02, 0.96, 0.96, null, 0.93, 1.01] }, power: { hi: 290, lo: 160, v: [233, 239, 222, 208, 216, 217, 233, 237, 257, 264, 245, 260, 266, 244, 231, 243, 231, 245, 250, 249, 260, 257, 252, 250, 252, 246, 232, 236, 231, 225, 221, 221, 217, 215, 223, 235, 215, 207, 210, null, 207, 181] }, elevation: { hi: 48.8, lo: 0, v: [3.7, 3.4, 3.1, 3.7, 5.9, 3.5, 2.8, 0.9, 1.4, 2.8, 3.2, 4.4, 6.6, 35.7, 22.6, 37.7, 16.8, 8.0, 16.2, 6.8, 6.0, 4.8, 7.2, 5.1, 5.4, 7.3, 5.5, 5.9, 6.2, 6.1, 6.2, 6.4, 6.4, 6.3, 7.7, 10.1, 12.3, 5.5, 6.6, null, 36.9, 16.3] } });
 })();
 </script>
 
