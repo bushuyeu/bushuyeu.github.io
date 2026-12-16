@@ -5,12 +5,11 @@ Pages from the root of `main`.
 
 - `index.html` — home: the intro, research statement, News and Awards. News lives here and in `feed.xml` only; the [profile README](https://github.com/bushuyeu/bushuyeu) no longer has a News list.
 - `research.html` (the Research tab), `teaching.html`, `services.html`, `product-management.html` — the other tabs.
-- `publications.html` and `professional-services.html` are redirect stubs to `/research` and `/services`, so old links keep working.
+- `publications.html`, `professional-services.html` and `other.html` are redirect stubs to `/research`, `/services` and `/sports`, so old links keep working.
 - `projects.html`, `paper-review.html` and `review-*.html` are hidden from the tab row
   but stay in `sitemap.xml`, so search engines still index them. To bring one back,
   add its tab to every page.
-- `other.html` is linked from nowhere, not even the footer, and is reachable only by
-  its URL or through `sitemap.xml`. To bring it back, add its footer link to every page.
+- `sports.html` (sports results) is hidden from the tab row and linked from the footer of every page.
 - `style.css` — shared styles; colours and type are the variables at the top.
 - `theme.js` — the theme toggle (a moon in light mode, a sun in dark mode) at the right end of the tab row on every page. By default the site follows the
   visitor's OS setting (`prefers-color-scheme`) and the toggle shows it. Flipping it away from the OS setting keeps the
