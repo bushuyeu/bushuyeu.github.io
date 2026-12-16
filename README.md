@@ -9,7 +9,8 @@ Pages from the root of `main`.
 - `projects.html`, `paper-review.html` and `review-*.html` are hidden from the tab row
   but stay in `sitemap.xml`, so search engines still index them. To bring one back,
   add its tab to every page.
-- `sports.html` (sports results) is hidden from the tab row and linked from the footer of every page.
+- `sports.html` (sports results) is hidden from the tab row and linked from the footer of every page. `sports-*.html` are race
+  write-ups in the shape of the paper reviews, each linked from its row there.
 - `style.css` — shared styles; colours and type are the variables at the top.
 - `theme.js` — the theme toggle (a moon in light mode, a sun in dark mode) at the right end of the tab row on every page. By default the site follows the
   visitor's OS setting (`prefers-color-scheme`) and the toggle shows it. Flipping it away from the OS setting keeps the

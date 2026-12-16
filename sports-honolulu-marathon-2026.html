@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>/* Theme: apply a stored Light/Dark pick before the first paint (theme.js) */(function(){var r=document.documentElement;try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){r.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t}}catch(e){}r.classList.add("theme-js")})()</script>
+<title>Honolulu Marathon 2026: 4:08 on six weeks of training — Pavel Bushuyeu</title>
+<meta name="description" content="My first marathon, finished in 4:08 on six weeks of training: the long runs, the pace kilometer by kilometer, what worked and what I would change.">
+<link rel="canonical" href="https://bushuyeu.com/sports-honolulu-marathon-2026">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Honolulu Marathon 2026: 4:08 on six weeks of training — Pavel Bushuyeu">
+<meta property="og:description" content="My first marathon, finished in 4:08 on six weeks of training: the long runs, the pace kilometer by kilometer, what worked and what I would change.">
+<meta property="og:url" content="https://bushuyeu.com/sports-honolulu-marathon-2026">
+<meta property="og:image" content="https://bushuyeu.com/media/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pavel Bushuyeu, AI researcher, University of Hawaiʻi at Mānoa">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bushuyeu.com/media/og-card.jpg">
+<link rel="icon" href="favicon-32.png?v=3" type="image/png" sizes="32x32">
+<link rel="icon" href="icon-512.png?v=3" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="alternate" type="application/rss+xml" title="Pavel Bushuyeu — News" href="https://bushuyeu.com/feed.xml">
+<link rel="stylesheet" href="style.css?v=34">
+<style>
+/* Page-only styles, built on the tokens in style.css. One series per chart, so one colour: the link blue. */
+.prose .viz { margin: 1.9em 0; }
+.viz__title { font-size: 0.93rem; font-weight: 600; }
+.viz__unit { font-size: 0.86rem; color: var(--ink-2); }
+.bars { display: grid; grid-template-columns: repeat(6, 1fr); height: 190px; margin-top: 14px; border-bottom: 1px solid var(--hair); }
+.bars div { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.bars b { font-size: 0.86rem; font-weight: 500; font-variant-numeric: tabular-nums; margin-bottom: 4px; }
+.bars i { display: block; width: min(24px, 60%); background: var(--link); border-radius: 4px 4px 0 0; }
+.bars-x { display: grid; grid-template-columns: repeat(6, 1fr); text-align: center; font-size: 0.8rem; color: var(--ink-2); margin-top: 6px; }
+.pace { position: relative; height: 230px; margin: 14px 0 3rem 2.6rem; touch-action: pan-y; }
+.pace svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.pace .grid { stroke: var(--hair-soft); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.pace .line { fill: none; stroke: var(--link); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.pace .hill { fill: var(--tint); }
+.pace span { position: absolute; font-size: 0.8rem; line-height: 1; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pace .y { right: calc(100% + 10px); transform: translateY(-50%); }
+.pace .x { top: calc(100% + 8px); transform: translateX(-50%); }
+.pace .note-hill { bottom: 8px; transform: translateX(-50%); }
+.pace .tag { color: var(--ink); font-weight: 500; transform: translate(-50%, calc(-100% - 10px)); }
+.pace .tag--end { transform: translate(-100%, 12px); }
+.pace .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--link); box-shadow: 0 0 0 2px var(--bg); transform: translate(-50%, -50%); }
+.pace .cross { top: 0; bottom: 0; width: 1px; background: var(--hair); }
+.pace .tip { top: -6px; padding: 7px 10px; border-radius: 8px; background: var(--ink); color: var(--bg); transform: translate(-50%, -100%); pointer-events: none; }
+.pace [hidden] { display: none; }
+.splits { max-width: 30rem; }
+.prose .race-photo { max-width: 17rem; margin-top: 1.2em; }
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebPage", "author": {"@type": "Person", "@id": "https://bushuyeu.com/#person", "name": "Pavel Bushuyeu", "url": "https://bushuyeu.com/"}}
+</script>
+<script src="faro.js" async></script>
+<script src="theme.js?v=2" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="topbar">
+      <nav class="eyebrow eyebrow-nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/research">Research</a>
+        <a href="/teaching">Teaching</a>
+        <a href="/product-management">Product management</a>
+        <a href="/services">Services</a>
+      </nav>
+      <button type="button" class="theme-switch" role="switch" aria-checked="false" aria-label="Dark mode" title="Dark mode">
+        <svg class="theme-switch__moon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M13.6 9.9A5.7 5.7 0 0 1 6.1 2.4a5.8 5.8 0 1 0 7.5 7.5z"/></svg>
+        <svg class="theme-switch__sun" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1.3v1.5M8 13.2v1.5M1.3 8h1.5M13.2 8h1.5M3.3 3.3l1 1M11.7 11.7l1 1M3.3 12.7l1-1M11.7 4.3l1-1"/></svg>
+      </button>
+    </div>
+    <h1>Honolulu Marathon 2026: 4:08 on six weeks of training</h1>
+    <p class="sub">My first marathon, seven minutes under the fast end of my goal. I ran 101 miles to prepare, and 73 of them were four long runs. The cost of so little training shows after 25 km, where my pace slowed from 8:30 to 9:47 per mile.</p>
+    <div class="meta">
+      <span>Race: <a rel="noopener" target="_blank" href="https://www.pseresults.com/2026-events/honolulu-marathon-2026">JAL Honolulu Marathon</a>, 13 December 2026</span>
+      <span>Place: 2,153 of 25,169</span>
+      <span>Age group: 208 of 1,486</span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="prose">
+<h2>Summary</h2>
+<p>I entered on November 2, 41 days before the start, with a goal of 4:15 to 4:30. I finished in 4:08, about 9:30 per mile, in the top 9% of the field.</p>
+<figure class="race-photo"><img src="media/honolulu-marathon-2026.jpg" alt="Pavel Bushuyeu holding race bib 7405 in front of the JAL Honolulu Marathon backdrop at the race expo" width="1200" height="1600"><figcaption>At the race expo, the day before the start.</figcaption></figure>
+
+<h2>Training</h2>
+<p>In the seven weeks before I entered, I averaged 6 miles a week, and my longest run was 10 miles. In the six weeks after, I ran 101 miles. Four long runs made up most of that: 15 miles on November 9, 20 on November 16, 22 on November 21 and 16 on November 30.</p>
+<figure class="viz">
+<div class="viz__title">Training miles per week</div>
+<div class="viz__unit">Week starting on the date shown, race not included</div>
+<div class="bars" role="img" aria-label="Bar chart of training miles per week: week of November 2, 10.1 miles; November 9, 23.1; November 16, 46.2; November 23, 1.4; November 30, 16.0; December 7, 3.9."><div><b>10.1</b><i style="height:18.4%"></i></div><div><b>23.1</b><i style="height:42.0%"></i></div><div><b>46.2</b><i style="height:84.0%"></i></div><div><b>1.4</b><i style="height:2.5%"></i></div><div><b>16.0</b><i style="height:29.1%"></i></div><div><b>3.9</b><i style="height:7.1%"></i></div></div>
+<div class="bars-x" aria-hidden="true"><span>Nov 2</span><span>Nov 9</span><span>Nov 16</span><span>Nov 23</span><span>Nov 30</span><span>Dec 7</span></div>
+</figure>
+<p>The last long run was the fastest, at 9:42 per mile. The three before it were between 10:24 and 11:14.</p>
+
+<h2>The race</h2>
+<p>I ran the first 5 km at 9:30 per mile, then the next 20 km at 8:30 to 8:47. The first climb past Diamond Head cost little: kilometers 13 to 16 averaged 8:58. After 25 km I slowed in every block, to 9:11, then 9:47, and kilometer 39 took 10:16 per mile.</p>
+<figure class="viz">
+<div class="viz__title">Pace by kilometer</div>
+<div class="viz__unit">Minutes per mile, faster is higher</div>
+<div class="pace" id="pace" role="img" aria-label="Line chart of pace per mile for kilometers 1 to 39. It starts near 9:00, reaches its fastest at 8:01 in kilometer 10, stays mostly between 8:15 and 9:10 until kilometer 26, then slows to 10:16 by kilometer 39.">
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect class="hill" x="30.26" width="10.53" y="0" height="100"/><line class="grid" x1="0" x2="100" y1="15.38" y2="15.38"/><line class="grid" x1="0" x2="100" y1="46.15" y2="46.15"/><line class="grid" x1="0" x2="100" y1="76.92" y2="76.92"/><polyline class="line" points="0.00,45.64 2.63,42.56 5.26,61.54 7.89,90.26 10.53,68.21 13.16,70.26 15.79,49.74 18.42,38.46 21.05,21.03 23.68,15.90 26.32,33.33 28.95,21.03 31.58,41.54 34.21,50.77 36.84,41.54 39.47,45.64 42.11,35.90 44.74,40.00 47.37,31.79 50.00,27.69 52.63,22.56 55.26,25.13 57.89,28.21 60.53,45.64 63.16,30.26 65.79,32.31 68.42,56.41 71.05,49.74 73.68,58.97 76.32,61.54 78.95,67.18 81.58,68.72 84.21,72.82 86.84,76.41 89.47,68.21 92.11,63.08 94.74,72.31 97.37,82.05 100.00,85.13"/></svg>
+<span class="y" style="top:15.38%">8:00</span><span class="y" style="top:46.15%">9:00</span><span class="y" style="top:76.92%">10:00</span><span class="x" style="left:10.53%">5 km</span><span class="x" style="left:23.68%">10</span><span class="x" style="left:36.84%">15</span><span class="x" style="left:50.00%">20</span><span class="x" style="left:63.16%">25</span><span class="x" style="left:76.32%">30</span><span class="x" style="left:89.47%">35</span>
+<span class="note-hill" style="left:35.53%">Diamond Head</span>
+<span class="dot" style="left:23.68%;top:15.90%"></span><span class="tag" style="left:23.68%;top:15.90%">8:01</span>
+<span class="dot" style="left:100%;top:85.13%"></span><span class="tag tag--end" style="left:100%;top:85.13%">10:16</span>
+<span class="cross" hidden></span><span class="dot dot--hover" hidden></span><span class="tip" hidden></span>
+</div>
+</figure>
+<p>My legs kept turning over at the same rate. From the 20 to 25 km block to the last kilometers recorded, my cadence dropped by 2% and my stride shortened by 14%.</p>
+<div class="splits">
+<table>
+  <thead><tr><th scope="col">Split</th><th scope="col" class="num">Time</th><th scope="col" class="num">Last 5 km</th><th scope="col" class="num">Pace per mile</th></tr></thead>
+  <tbody>
+    <tr><td>5 km</td><td class="num">29:32</td><td class="num">29:32</td><td class="num">9:30</td></tr>
+    <tr><td>10 km</td><td class="num">56:48</td><td class="num">27:16</td><td class="num">8:47</td></tr>
+    <tr><td>15 km</td><td class="num">1:23:54</td><td class="num">27:06</td><td class="num">8:43</td></tr>
+    <tr><td>20 km</td><td class="num">1:50:51</td><td class="num">26:57</td><td class="num">8:40</td></tr>
+    <tr><td>25 km</td><td class="num">2:17:14</td><td class="num">26:23</td><td class="num">8:30</td></tr>
+    <tr><td>30 km</td><td class="num">2:45:45</td><td class="num">28:31</td><td class="num">9:11</td></tr>
+    <tr><td>35 km</td><td class="num">3:16:10</td><td class="num">30:25</td><td class="num">9:47</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Averages for the race: cadence 168 steps per minute, stride 3.5 ft, running power 233 W, elevation gain 578 ft.</p>
+
+<h2>What worked</h2>
+<ol>
+<li><b>The long runs.</b> The longest was 22 miles, so only the last 4 miles of the race were new to me.</li>
+<li><b>A slow start.</b> The first 5 km was my slowest block until after 30 km.</li>
+<li><b>An even middle.</b> From 5 to 25 km, the four blocks were within 17 seconds per mile of each other.</li>
+</ol>
+
+<h2>What I would change</h2>
+<ol>
+<li><b>Hold back before 25 km.</b> My fastest block, 8:30 per mile, came right before I slowed down.</li>
+<li><b>Start earlier and spread the miles.</b> I went from 46 miles in one week to 1.4 the next.</li>
+<li><b>Run more at race pace.</b> Three of the four long runs were about a minute per mile or more slower than the race.</li>
+<li><b>Lock the watch.</b> It was paused for 7.5 minutes after 39 km and stopped about 10 minutes before the finish, so the last 3 km have no usable data.</li>
+</ol>
+
+<h2>Next</h2>
+<p>I have entered the 2027 Honolulu Marathon, and the lottery for the Berlin Marathon.</p>
+<p class="note"><b>Method.</b> The time and places are my race results. Splits, pace, cadence, stride, power and elevation come from my Apple Watch. It measured about 2% long against its own GPS track, so the official splits will be a little slower. An AI assistant pulled the numbers from Apple Health and drafted this post.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="backlink"><a href="/sports">← All sports</a></p>
+  </div>
+</section>
+
+<script>
+/* Pace chart: crosshair and value for the nearest kilometer. */
+(function () {
+  var P = [539, 533, 570, 626, 583, 587, 547, 525, 491, 481, 515, 491, 531, 549, 531, 539, 520, 528, 512, 504, 494, 499, 505, 539, 509, 513, 560, 547, 565, 570, 581, 584, 592, 599, 583, 573, 591, 610, 616], el = document.getElementById("pace"), q = function (s) { return el.querySelector(s); };
+  var cross = q(".cross"), dot = q(".dot--hover"), tip = q(".tip");
+  function hide() { cross.hidden = dot.hidden = tip.hidden = true; }
+  function move(e) {
+    var r = el.getBoundingClientRect(), i = Math.round((e.clientX - r.left) / r.width * 38);
+    i = Math.max(0, Math.min(38, i));
+    var s = P[i], x = i / 38 * 100;
+    cross.hidden = dot.hidden = tip.hidden = false;
+    cross.style.left = dot.style.left = x + "%";
+    dot.style.top = (s - 450) / 195 * 100 + "%";
+    tip.textContent = "Kilometer " + (i + 1) + ": " + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") + " per mile";
+    tip.style.left = Math.max(80 / r.width * 100, Math.min(100 - 80 / r.width * 100, x)) + "%";
+  }
+  el.addEventListener("pointermove", move); el.addEventListener("pointerdown", move); el.addEventListener("pointerleave", hide);
+})();
+</script>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-cols">
+      <img class="footer-portrait" src="media/portrait.jpg" alt="Portrait of Pavel Bushuyeu" width="640" height="640" loading="lazy">
+      <nav aria-label="Site">
+        <h2 class="footer-h">Site</h2>
+        <ul>
+          <li><a href="/research">Research</a></li>
+          <li><a href="/teaching">Teaching</a></li>
+          <li><a href="/product-management">Product management</a></li>
+          <li><a href="/services">Services</a></li>
+          <li><a href="/projects">Projects</a></li>
+          <li><a href="/paper-review">Paper review</a></li>
+          <li><a href="/sports">Sports</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Profiles">
+        <h2 class="footer-h">Elsewhere</h2>
+        <ul>
+          <li><a rel="noopener" target="_blank" href="https://linkedin.com/in/bushuyeu/">LinkedIn</a></li>
+          <li><a rel="noopener" target="_blank" href="https://github.com/bushuyeu">GitHub</a></li>
+          <li><a rel="noopener" target="_blank" href="https://huggingface.co/bushuyeu">Hugging Face</a></li>
+          <li><a rel="noopener" target="_blank" href="https://scholar.google.com/citations?user=ub3osgUAAAAJ">Google Scholar</a></li>
+          <li><a rel="noopener" target="_blank" href="https://orcid.org/0009-0009-7183-6714">ORCID</a></li>
+          <li><a rel="noopener" target="_blank" href="https://openreview.net/profile?id=~Pavel_Bushuyeu1">OpenReview</a></li>
+          <li><a rel="noopener" target="_blank" href="https://www.semanticscholar.org/author/2405429742">Semantic Scholar</a></li>
+          <li><a rel="noopener" target="_blank" href="https://www.researchgate.net/profile/Pavel-Bushuyeu">ResearchGate</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-h">Contact</h2>
+        <ul>
+          <li><a href="mailto:pavelbushuyeu@gmail.com">pavelbushuyeu@gmail.com</a></li>
+          <li><a rel="noopener" target="_blank" href="https://calendar.app.google/aTs1mDgEEfqNLnNf6">Schedule a call</a></li>
+          <li><a href="https://follow.it/pavel-bushuyeu-news" rel="noopener" target="_blank">Subscribe to updates</a></li>
+          <li><a href="/feed.xml">RSS feed</a></li>
+          <li><a href="Pavel-Bushuyeu-CV.pdf" download>Download Resume</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-base">© 2026 Pavel Bushuyeu</p>
+  </div>
+</footer>
+
+</body>
+</html>
