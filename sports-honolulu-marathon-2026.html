@@ -6,11 +6,11 @@
 <meta name="color-scheme" content="light dark">
 <script>/* Theme: apply a stored Light/Dark pick before the first paint (theme.js) */(function(){var r=document.documentElement;try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){r.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t}}catch(e){}r.classList.add("theme-js")})()</script>
 <title>Honolulu Marathon 2026: 4:08 on six weeks of training — Pavel Bushuyeu</title>
-<meta name="description" content="My first marathon, finished in 4:08 on six weeks of training: the long runs, the pace kilometer by kilometer, what worked and what I would change.">
+<meta name="description" content="My first marathon, finished in 4:08 on six weeks of training: the route, the pace kilometer by kilometer, what worked and what I would change.">
 <link rel="canonical" href="https://bushuyeu.com/sports-honolulu-marathon-2026">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Honolulu Marathon 2026: 4:08 on six weeks of training — Pavel Bushuyeu">
-<meta property="og:description" content="My first marathon, finished in 4:08 on six weeks of training: the long runs, the pace kilometer by kilometer, what worked and what I would change.">
+<meta property="og:description" content="My first marathon, finished in 4:08 on six weeks of training: the route, the pace kilometer by kilometer, what worked and what I would change.">
 <meta property="og:url" content="https://bushuyeu.com/sports-honolulu-marathon-2026">
 <meta property="og:image" content="https://bushuyeu.com/media/og-card.jpg">
 <meta property="og:image:width" content="1200">
@@ -27,15 +27,10 @@
 <link rel="alternate" type="application/rss+xml" title="Pavel Bushuyeu — News" href="https://bushuyeu.com/feed.xml">
 <link rel="stylesheet" href="style.css?v=34">
 <style>
-/* Page-only styles, built on the tokens in style.css. One series per chart, so one colour: the link blue. */
+/* Page-only styles, built on the tokens in style.css. One series in the chart, so one colour: the link blue. */
 .prose .viz { margin: 1.9em 0; }
 .viz__title { font-size: 0.93rem; font-weight: 600; }
 .viz__unit { font-size: 0.86rem; color: var(--ink-2); }
-.bars { display: grid; grid-template-columns: repeat(6, 1fr); height: 190px; margin-top: 14px; border-bottom: 1px solid var(--hair); }
-.bars div { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
-.bars b { font-size: 0.86rem; font-weight: 500; font-variant-numeric: tabular-nums; margin-bottom: 4px; }
-.bars i { display: block; width: min(24px, 60%); background: var(--link); border-radius: 4px 4px 0 0; }
-.bars-x { display: grid; grid-template-columns: repeat(6, 1fr); text-align: center; font-size: 0.8rem; color: var(--ink-2); margin-top: 6px; }
 .pace { position: relative; height: 230px; margin: 14px 0 3rem 2.6rem; touch-action: pan-y; }
 .pace svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .pace .grid { stroke: var(--hair-soft); stroke-width: 1; vector-effect: non-scaling-stroke; }
@@ -94,17 +89,8 @@
 <p>I entered on November 2, 41 days before the start, with a goal of 4:15 to 4:30. I finished in 4:08, about 9:30 per mile, in the top 9% of the field.</p>
 <figure class="race-photo"><img src="media/honolulu-marathon-2026.jpg" alt="Pavel Bushuyeu holding race bib 7405 in front of the JAL Honolulu Marathon backdrop at the race expo" width="1200" height="1600"><figcaption>At the race expo, the day before the start.</figcaption></figure>
 
-<h2>Training</h2>
-<p>In the seven weeks before I entered, I averaged 6 miles a week, and my longest run was 10 miles. In the six weeks after, I ran 101 miles. Four long runs made up most of that: 15 miles on November 9, 20 on November 16, 22 on November 21 and 16 on November 30.</p>
-<figure class="viz">
-<div class="viz__title">Training miles per week</div>
-<div class="viz__unit">Week starting on the date shown, race not included</div>
-<div class="bars" role="img" aria-label="Bar chart of training miles per week: week of November 2, 10.1 miles; November 9, 23.1; November 16, 46.2; November 23, 1.4; November 30, 16.0; December 7, 3.9."><div><b>10.1</b><i style="height:18.4%"></i></div><div><b>23.1</b><i style="height:42.0%"></i></div><div><b>46.2</b><i style="height:84.0%"></i></div><div><b>1.4</b><i style="height:2.5%"></i></div><div><b>16.0</b><i style="height:29.1%"></i></div><div><b>3.9</b><i style="height:7.1%"></i></div></div>
-<div class="bars-x" aria-hidden="true"><span>Nov 2</span><span>Nov 9</span><span>Nov 16</span><span>Nov 23</span><span>Nov 30</span><span>Dec 7</span></div>
-</figure>
-<p>The last long run was the fastest, at 9:42 per mile. The three before it were between 10:24 and 11:14.</p>
-
 <h2>The race</h2>
+<figure class="viz"><img src="media/honolulu-marathon-2026-map.png" alt="Map of the marathon route in Honolulu, from Ala Moana through downtown and Waikīkī, around Diamond Head, along the coast to Hawaiʻi Kai and back to Kapiʻolani Park" loading="lazy" width="1200" height="630"><figcaption>The route from my watch. It missed 2.6 km near the end, drawn here along the official course.</figcaption></figure>
 <p>I ran the first 5 km at 9:30 per mile, then the next 20 km at 8:30 to 8:47. The first climb past Diamond Head cost little: kilometers 13 to 16 averaged 8:58. After 25 km I slowed in every block, to 9:11, then 9:47, and kilometer 39 took 10:16 per mile.</p>
 <figure class="viz">
 <div class="viz__title">Pace by kilometer</div>
