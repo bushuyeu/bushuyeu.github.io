@@ -6,11 +6,11 @@
 <meta name="color-scheme" content="light dark">
 <script>/* Theme: apply a stored Light/Dark pick before the first paint (theme.js) */(function(){var r=document.documentElement;try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){r.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t}}catch(e){}r.classList.add("theme-js")})()</script>
 <title>Reading — Pavel Bushuyeu</title>
-<meta name="description" content="Pages Pavel Bushuyeu reads each day, with the Great Books list of UChicago’s Basic Program, novels and poetry.">
+<meta name="description" content="Pages Pavel Bushuyeu reads each day, and the books he reads now.">
 <link rel="canonical" href="https://bushuyeu.com/reading">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Reading — Pavel Bushuyeu">
-<meta property="og:description" content="Pages Pavel Bushuyeu reads each day, with the Great Books list of UChicago’s Basic Program, novels and poetry.">
+<meta property="og:description" content="Pages Pavel Bushuyeu reads each day, and the books he reads now.">
 <meta property="og:url" content="https://bushuyeu.com/reading">
 <meta property="og:image" content="https://bushuyeu.com/media/og-card.jpg">
 <meta property="og:image:width" content="1200">
@@ -48,14 +48,8 @@
 .cal__foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; margin-top: 10px; font-size: 0.8rem; color: var(--ink-3); }
 .cal__key { display: flex; align-items: center; gap: var(--g); }
 .cal__key span { margin: 0 4px; } .cal__key span:first-child { margin-left: 0; }
-#great-books .shead + p { margin: 0 0 24px; max-width: 44rem; }
 .cal__tip { position: absolute; z-index: 2; pointer-events: none; transform: translate(-50%, -100%); background: var(--ink); color: var(--bg); font-size: 0.78rem; line-height: 1.4; padding: 5px 9px; border-radius: 6px; white-space: nowrap; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.q { margin: 0 0 12px; } .q:last-child { margin-bottom: 0; }
-.q h3 { font-size: 0.85rem; font-weight: 500; letter-spacing: 0; color: var(--ink-3); margin-bottom: 3px; }
-.q ul { list-style: none; margin: 0; padding: 0; } .q li { line-height: 1.55; }
-.q li[data-state="done"]::before { content: "✓ "; color: var(--link); font-weight: 600; }
-.q small { font-size: 0.85em; color: var(--ink-3); margin-left: 6px; }
 @media (max-width: 960px) { .cal { --c: 11px; padding: 12px; } }
 </style>
 <script src="faro.js" async></script>
@@ -100,150 +94,6 @@
   <div class="wrap">
     <div class="shead"><h2>Reading now</h2></div>
     <ol class="rows" id="now-rows"></ol>
-  </div>
-</section>
-
-<section id="great-books">
-  <div class="wrap">
-    <div class="shead"><h2>Great Books</h2></div>
-    <p>The four-year reading list of the <a rel="noopener" target="_blank" href="https://graham.uchicago.edu/program/basic-program-of-liberal-education/">Basic Program of Liberal Education</a> at the University of Chicago. I follow it on my own and am not enrolled.</p>
-    <ol class="rows">
-
-      <li class="row">
-        <div class="row__when">Year 1</div>
-        <div class="row__main">
-          <div class="q">
-            <h3>Autumn</h3>
-            <ul>
-              <li data-id="antigone">Sophocles, <cite>Antigone</cite></li>
-              <li data-id="apology">Plato, <cite>Apology</cite></li>
-              <li data-id="crito">Plato, <cite>Crito</cite></li>
-              <li data-id="crime-and-punishment">Dostoevsky, <cite>Crime and Punishment</cite></li>
-              <li data-id="meno">Plato, <cite>Meno</cite></li>
-            </ul>
-          </div>
-          <div class="q">
-            <h3>Winter</h3>
-            <ul>
-              <li data-id="histories">Herodotus, <cite>Histories</cite> (selections)</li>
-              <li data-id="oresteia">Aeschylus, <cite>Oresteia</cite></li>
-              <li data-id="nicomachean-ethics">Aristotle, <cite>Nicomachean Ethics</cite></li>
-            </ul>
-          </div>
-          <div class="q">
-            <h3>Spring</h3>
-            <ul>
-              <li data-id="prince">Machiavelli, <cite>The Prince</cite> (selections)</li>
-              <li data-id="leviathan">Hobbes, <cite>Leviathan</cite> (selections)</li>
-              <li data-id="second-discourse">Rousseau, <cite>Second Discourse</cite></li>
-              <li data-id="tempest">Shakespeare, <cite>The Tempest</cite></li>
-              <li data-id="macbeth">Shakespeare, <cite>Macbeth</cite></li>
-            </ul>
-          </div>
-        </div>
-      </li>
-      <li class="row">
-        <div class="row__when">Year 2</div>
-        <div class="row__main">
-          <div class="q">
-            <h3>Autumn</h3>
-            <ul>
-              <li data-id="oedipus-the-king">Sophocles, <cite>Oedipus the King</cite></li>
-              <li data-id="poetics">Aristotle, <cite>Poetics</cite></li>
-              <li data-id="bacchae">Euripides, <cite>The Bacchae</cite></li>
-              <li data-id="antony-and-cleopatra">Shakespeare, <cite>Antony and Cleopatra</cite></li>
-              <li data-id="iliad">Homer, <cite>Iliad</cite></li>
-            </ul>
-          </div>
-          <div class="q">
-            <h3>Winter</h3>
-            <ul>
-              <li data-id="odyssey">Homer, <cite>Odyssey</cite></li>
-              <li data-id="portrait-of-the-artist">Joyce, <cite>A Portrait of the Artist as a Young Man</cite></li>
-              <li data-id="room-of-ones-own">Woolf, <cite>A Room of One’s Own</cite></li>
-              <li data-id="republic">Plato, <cite>Republic</cite></li>
-            </ul>
-          </div>
-          <div class="q">
-            <h3>Spring</h3>
-            <ul>
-              <li data-id="essays">Montaigne, <cite>Essays</cite> (selections)</li>
-              <li data-id="pensees">Pascal, <cite>Pensées</cite> (selections)</li>
-              <li data-id="genealogy-of-morals">Nietzsche, <cite>On the Genealogy of Morals</cite></li>
-              <li data-id="introductory-lectures">Freud, <cite>Introductory Lectures</cite> (selections)</li>
-              <li data-id="bible"><cite>Bible</cite> (Genesis, Job, Matthew)</li>
-            </ul>
-          </div>
-        </div>
-      </li>
-      <li class="row">
-        <div class="row__when">Year 3</div>
-        <div class="row__main">
-          <div class="q">
-            <h3>Autumn</h3>
-            <ul>
-              <li data-id="elements">Euclid, <cite>Elements</cite> (Book I)</li>
-              <li data-id="meditations">Descartes, <cite>Meditations</cite></li>
-              <li data-id="middlemarch">George Eliot, <cite>Middlemarch</cite></li>
-            </ul>
-          </div>
-          <div class="q">
-            <h3>Winter</h3>
-            <ul>
-              <li data-id="physics">Aristotle, <cite>Physics</cite> (Book I, chapter 1, and Book II)</li>
-              <li data-id="nature-of-things">Lucretius, <cite>The Nature of Things</cite></li>
-              <li data-id="principia">Newton, <cite>Principia</cite> (selections)</li>
-              <li data-id="origin-of-species">Darwin, <cite>On the Origin of Species</cite> (selections)</li>
-              <li data-id="aeneid">Virgil, <cite>Aeneid</cite></li>
-              <li data-id="confessions">Augustine, <cite>Confessions</cite></li>
-            </ul>
-          </div>
-          <div class="q">
-            <h3>Spring</h3>
-            <ul>
-              <li data-id="treatise-on-law">Aquinas, <cite>Treatise on Law</cite> (selections)</li>
-              <li data-id="second-treatise">Locke, <cite>Second Treatise on Government</cite></li>
-              <li data-id="grounding">Kant, <cite>Grounding for the Metaphysics of Morals</cite></li>
-              <li data-id="inferno">Dante, <cite>Inferno</cite></li>
-            </ul>
-          </div>
-        </div>
-      </li>
-      <li class="row">
-        <div class="row__when">Year 4</div>
-        <div class="row__main">
-          <div class="q">
-            <h3>Autumn</h3>
-            <ul>
-              <li data-id="lives">Plutarch, <cite>Lives of the Noble Greeks and Romans</cite> (selections)</li>
-              <li data-id="symposium">Plato, <cite>Symposium</cite></li>
-              <li data-id="pride-and-prejudice">Austen, <cite>Pride and Prejudice</cite></li>
-              <li data-id="peloponnesian-war">Thucydides, <cite>The Peloponnesian War</cite></li>
-            </ul>
-          </div>
-          <div class="q">
-            <h3>Winter</h3>
-            <ul>
-              <li data-id="politics">Aristotle, <cite>Politics</cite> (Books I and III)</li>
-              <li data-id="wealth-of-nations">Smith, <cite>Wealth of Nations</cite> (selections)</li>
-              <li data-id="marx">Marx, <cite>1844 Manuscripts, The Communist Manifesto, Capital</cite> (selections)</li>
-              <li data-id="lyric-poetry"><cite>Lyric poetry</cite></li>
-            </ul>
-          </div>
-          <div class="q">
-            <h3>Spring</h3>
-            <ul>
-              <li data-id="american-founding"><cite>Declaration of Independence, Constitution, Federalist 10 and 51</cite></li>
-              <li data-id="democracy-in-america">Tocqueville, <cite>Democracy in America</cite> (selections)</li>
-              <li data-id="lincoln">Lincoln, <cite>Gettysburg Address, Second Inaugural</cite></li>
-              <li data-id="beloved">Toni Morrison, <cite>Beloved</cite></li>
-              <li data-id="phaedo">Plato, <cite>Phaedo</cite></li>
-            </ul>
-          </div>
-        </div>
-      </li>
-
-    </ol>
   </div>
 </section>
 
@@ -300,7 +150,7 @@
 </footer>
 
 <script>
-/* Draws the calendar and marks the books from data.json of the repo bushuyeu/reading-log, which a daily script updates. */
+/* Draws the calendar and the books from data.json of the repo bushuyeu/reading-log, which a daily script updates. */
 (function () {
   var DAY = 864e5, $ = function (id) { return document.getElementById(id); };
   var iso = function (t) { return new Date(t).toISOString().slice(0, 10); };
@@ -344,7 +194,7 @@
       }
     }
     $("total").textContent = pages(total) + " in the last year";
-    $("cal-note").textContent = "One square is one day. The goal is 30 pages a day.";
+    $("cal-note").textContent = "";
     var box = grid.parentNode; box.scrollLeft = box.scrollWidth;
   }
 
@@ -380,15 +230,8 @@
     draw(data.days); tips();
     data.now.forEach(function (b) {
       $("now-rows").appendChild(row(b.track, b.author, b.title));
-      var li = document.querySelector('[data-id="' + b.id + '"]');
-      if (li) li.appendChild(el("small", "", "reading now"));
     });
     $("now").hidden = !data.now.length;
-    Object.keys(data.finished).forEach(function (id) {
-      var li = document.querySelector('[data-id="' + id + '"]'); if (!li) return;
-      li.setAttribute("data-state", "done");
-      li.appendChild(el("small", "", "finished " + fmt(utc(data.finished[id]), { month: "short", day: "numeric", year: "numeric" })));
-    });
     data.shelf.forEach(function (b) { $("shelf-rows").appendChild(row(fmt(utc(b.finished), { month: "short", year: "numeric" }), b.author, b.title)); });
     $("shelf").hidden = !data.shelf.length;
   }).catch(function () { $("cal-note").textContent = "The page counts did not load. Reload the page to try again."; });
