@@ -11,7 +11,7 @@ Pages from the root of `main`.
   add its tab to every page.
 - `sports.html` (sports results) is hidden from the tab row and linked from the footer of every page. `sports-*.html` are race
   write-ups in the shape of the paper reviews, each linked from its row there.
-- `reading.html` (pages read per day, current books) is hidden from the tab row and linked from the footer of every page.
+- `reading.html` (pages read per day, current books) is not linked from the tab row or the footer.
   Its calendar and "Reading now" come from `data.json` in the public repo
   [reading-log](https://github.com/bushuyeu/reading-log), which GitHub Pages serves at `/reading-log/data.json` and a daily
   script updates. So a new day or a finished book needs no change here.
