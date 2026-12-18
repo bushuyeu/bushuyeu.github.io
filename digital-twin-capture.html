@@ -356,7 +356,7 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
       <details class="how"><summary>How it works</summary>
       <p><b>Cameras.</b> A first model of the whole room aligns the phone’s cameras. gsplat trains about half a million 3D Gaussians for 30,000 steps on 530 whole frames, with 0.2 × an L1 loss against the LiDAR depth. Then each frame’s camera moves until that frame matches the model. Before this step, the training frames scored 2 dB below the held-out ones: their cameras disagreed by a few millimeters, and the model blurred to fit them all.</p>
       <p><b>The pot alone.</b> A second model learns only the pot. SAM 2.1’s masks (step 5) hide the room. The pipeline crops each frame close around the pot from the full 1920 × 1440 video and scales the crop to 1024 × 1024. The background is a new random color at each step, so a Gaussian that only looked right against one background must fade. The training leaves out the motion-blurred frames. It keeps the 159 sharpest of the 530 training frames, by their sharpness relative to their neighbors. The loss is 0.8 · L1 + 0.2 · D-SSIM on color. 30,000 steps, about 8 minutes on one GPU. Nothing carries over to the next object.</p>
-      <p><b>Score.</b> On 76 held-out frames the pot scores 21.2 dB inside its mask (LPIPS 0.29). The previous pot on this page scored 15.9 dB. The page keeps every Gaussian with its view-dependent color (spherical harmonics of degree 3). The highlights on the metal move as you turn it. Fine print, such as the logo, is still blurred.</p>
+      <p><b>Score.</b> On 76 held-out frames the pot scores 21.1 dB inside its mask (LPIPS 0.29), the mean of 3 trainings. The previous pot on this page scored 15.9 dB. The page keeps every Gaussian with its view-dependent color (spherical harmonics of degree 3). The highlights on the metal move as you turn it. Fine print, such as the logo, is still blurred.</p>
       <figure>
         <img src="media/capture-moka-pot-take4-training.png?v=1" alt="Two plots of the training against the training step, 0 to 30,000. Top, the loss of one training frame falls from 0.19 at the start to about 0.03, with jumps to 0.06 and 0.07 at steps 4,000 and 12,000. Bottom, the number of Gaussians grows from 200,000 to 702,888 by step 16,000 and then stays the same. A separate point at step 30,000 shows the 556,735 Gaussians saved. A dashed line at step 15,000 marks where densification stops." width="682" height="990" loading="lazy">
         <figcaption>The room model’s training log, every 2,000th step. Each loss is for one frame, so it is noisy. At the end, the pipeline drops the almost transparent Gaussians.</figcaption>
@@ -423,7 +423,7 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
 </ol>
 
 <h2 id="improved">2 What improved the object</h2>
-<p>Each change was tested against the step before it, on two videos of the pot or on the public benchmarks (section 3). The pipeline now does all of them. The last four came on December 10; their numbers are the paper’s. The paper then tested which of them the result needs (<a href="#controls">below</a>).</p>
+<p>Each change was tested against the step before it, on two videos of the pot or on the public benchmarks (section 3). The pipeline now does all of them. The last four came on December 10. The paper then tested which of them the result needs (<a href="#controls">below</a>).</p>
 <div class="scroll"><table>
   <thead><tr><th>Change</th><th>Before → after</th><th>Tested on</th></tr></thead>
   <tbody>
@@ -441,7 +441,7 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
     <tr><td><b>Align the cameras to a room model, then train the pot alone on close-up crops</b></td><td>15.9 → 19.8 dB inside the pot</td><td>The pot, 76 held-out frames</td></tr>
     <tr><td><b>Train on the sharpest 30 % of the frames, without the motion-blurred ones</b></td><td>19.8 → 21.0 dB. The whole recipe: 15.9 → 21.1 dB, and 16.3 → 21.9 dB on the second video (means of 3 trainings)</td><td>The pot, 76 held-out frames; second video, 58</td></tr>
     <tr><td><b>A texture on the mesh, baked from the sharpest frames</b></td><td>The lettering and the logo show. LPIPS 0.30 → 0.25 at held-out frames</td><td>The pot, 76 held-out frames</td></tr>
-    <tr><td><b>Carve the mesh from the splats’ outlines</b></td><td>Outline IoU 0.94 → 0.98, outline error 5.9 → 1.9 px. The base and the handle keep their shape</td><td>The pot, 76 held-out frames; second video 0.94 → 0.98</td></tr>
+    <tr><td><b>Carve the mesh from the splats’ outlines</b></td><td>Outline IoU 0.94 → 0.98, outline error 5.9 → 1.9 px. The base and the handle keep their shape</td><td>The pot, 76 held-out frames; second video 0.94 → 0.98 and 5.9 → 1.7 px</td></tr>
   </tbody>
 </table></div>
 <figure>
@@ -454,7 +454,7 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
 </figure>
 
 <h3 id="controls">What the result needs</h3>
-<p>After the recipe was fixed, the <a href="media/digital-twin-capture-paper.pdf">paper</a> changed one part at a time and trained the pot’s model again (its section 4.2). The PSNR is inside the object’s mask at held-out frames; two trainings of one recipe differ by 0.1 dB or less.</p>
+<p>After the recipe was fixed, the <a href="media/digital-twin-capture-paper.pdf">paper</a> changed one part at a time and trained the pot’s model again (its section 4.2). The PSNR is inside the object’s mask at held-out frames. Over 3 trainings of one recipe its standard deviation is 0.09 and 0.04 dB on the two videos, so a single training, as in these controls, resolves a few tenths of a dB at best.</p>
 <div class="scroll"><table>
   <thead><tr><th>Control</th><th>Result</th><th>Verdict</th></tr></thead>
   <tbody>
