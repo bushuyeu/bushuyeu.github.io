@@ -29,31 +29,11 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "WebPage", "author": {"@type": "Person", "@id": "https://bushuyeu.com/#person", "name": "Pavel Bushuyeu", "url": "https://bushuyeu.com/"}}
 </script>
+<link rel="stylesheet" href="/media/calendar.css?v=1">
 <style>
-/* The calendar of pages. Greens from GitHub's contribution graph; the empty square and all text use the site tokens. */
-.cal { --c: 12.5px; --g: 3px; --l0: #ebedf0; --l1: #9be9a8; --l2: #40c463; --l3: #30a14e; --l4: #216e39; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cal { --l0: var(--tint); --l1: #0e4429; --l2: #006d32; --l3: #26a641; --l4: #39d353; } }
-:root[data-theme="dark"] .cal { --l0: var(--tint); --l1: #0e4429; --l2: #006d32; --l3: #26a641; --l4: #39d353; }
-.cal { position: relative; border: 1px solid var(--hair); border-radius: 10px; padding: 14px 16px 12px; margin-top: 16px; }
 .streaks { display: flex; flex-wrap: wrap; gap: 8px 48px; margin: 0; }
 .streaks dt { font-size: 0.85rem; color: var(--ink-3); }
 .streaks dd { margin: 2px 0 0; font-size: clamp(1.28rem, 2.2vw, 1.55rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
-.cal__scroll { overflow-x: auto; }
-.cal table { border-collapse: separate; border-spacing: var(--g); margin: 0 auto; font-size: 0.75rem; line-height: 1; color: var(--ink-2); }
-.cal th { font-weight: 400; text-align: left; padding: 0; white-space: nowrap; }
-.cal thead th { height: 16px; }
-.cal tbody th { width: 28px; min-width: 28px; position: sticky; left: 0; background: var(--bg); }
-.cal td { width: var(--c); min-width: var(--c); height: var(--c); padding: 0; }
-.cal i { display: block; width: var(--c); height: var(--c); border-radius: 2.5px; background: var(--l0); }
-.cal [data-l="1"] { background: var(--l1); } .cal [data-l="2"] { background: var(--l2); }
-.cal [data-l="3"] { background: var(--l3); } .cal [data-l="4"] { background: var(--l4); }
-.cal td:hover i, .cal td.on i { outline: 1.5px solid var(--ink-2); }
-.cal__foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; margin-top: 10px; font-size: 0.8rem; color: var(--ink-3); }
-.cal__key { display: flex; align-items: center; gap: var(--g); }
-.cal__key span { margin: 0 4px; } .cal__key span:first-child { margin-left: 0; }
-.cal__tip { position: absolute; z-index: 2; pointer-events: none; transform: translate(-50%, -100%); background: var(--ink); color: var(--bg); font-size: 0.78rem; line-height: 1.4; padding: 5px 9px; border-radius: 6px; white-space: nowrap; }
-.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-@media (max-width: 960px) { .cal { --c: 11px; padding: 12px; } }
 </style>
 <script src="faro.js" async></script>
 <script src="theme.js?v=2" defer></script>
@@ -154,67 +134,16 @@
   </div>
 </footer>
 
+<script src="/media/calendar.js?v=1"></script>
 <script>
-/* Draws the calendar and the books from data.json of the repo bushuyeu/reading-log, which a daily script updates. */
+/* Draws the calendar (media/calendar.js) and the books from data.json of the repo bushuyeu/reading-log, which a daily script updates. */
 (function () {
-  var DAY = 864e5, $ = function (id) { return document.getElementById(id); };
-  var iso = function (t) { return new Date(t).toISOString().slice(0, 10); };
+  var $ = function (id) { return document.getElementById(id); };
   var utc = function (s) { return Date.parse(s + "T00:00:00Z"); };
   var fmt = function (t, o) { o.timeZone = "UTC"; return new Intl.DateTimeFormat("en-US", o).format(t); };
   var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
   var pages = function (n) { return n === 1 ? "1 page" : n.toLocaleString("en-US") + " pages"; };
   var level = function (n) { return n <= 0 ? 0 : n < 10 ? 1 : n < 20 ? 2 : n < 30 ? 3 : 4; };
-
-  function draw(days) {
-    var here = new Intl.DateTimeFormat("en-CA", { timeZone: "Pacific/Honolulu" }).format(new Date());
-    var end = utc([here].concat(Object.keys(days)).sort().pop());
-    var first = end - 364 * DAY, start = first - new Date(first).getUTCDay() * DAY;
-    var weeks = Math.ceil((end - start + DAY) / (7 * DAY)), grid = $("grid"), w, d;
-
-    var thead = grid.appendChild(el("thead")), hr = thead.appendChild(el("tr")), span = 0, name = "";
-    hr.appendChild(el("th")).appendChild(el("span", "vh", "Day"));
-    var month = function () {
-      if (!span) return;
-      var th = el("th", "", span > 1 ? name : ""); th.colSpan = span; th.scope = "colgroup"; hr.appendChild(th);
-    };
-    for (w = 0; w < weeks; w++) {
-      var m = fmt(start + w * 7 * DAY, { month: "short" });
-      if (m !== name) { month(); name = m; span = 0; }
-      span++;
-    }
-    month();
-
-    var tbody = grid.appendChild(el("tbody"));
-    for (d = 0; d < 7; d++) {
-      var tr = tbody.appendChild(el("tr")), th = el("th"), dn = fmt(start + d * DAY, { weekday: "short" });
-      th.scope = "row"; th.appendChild(el("span", d % 2 ? "" : "vh", dn)); tr.appendChild(th);
-      for (w = 0; w < weeks; w++) {
-        var t = start + (w * 7 + d) * DAY, td = tr.appendChild(el("td"));
-        if (t < first || t > end) continue;
-        var v = days[iso(t)], n = v ? v[0] + v[1] : 0, sq = td.appendChild(el("i"));
-        if (n) sq.setAttribute("data-l", level(n));
-        td.setAttribute("data-tip", (n ? pages(n) + (v[0] && v[1] ? ", " + v[0] + " of Great Books" : v[0] ? " of Great Books" : "") : "No pages") + " on " + fmt(t, { month: "long", day: "numeric", year: "numeric" }));
-        td.appendChild(el("span", "vh", td.getAttribute("data-tip")));
-      }
-    }
-    $("cal-note").textContent = "";
-    var box = grid.parentNode; box.scrollLeft = box.scrollWidth;
-  }
-
-  function tips() {
-    var tip = $("tip"), cal = $("cal"), on = null;
-    var show = function (ev) {
-      var td = ev.target.closest && ev.target.closest("td[data-tip]");
-      if (on) on.classList.remove("on");
-      on = td; tip.hidden = !td; if (!td) return;
-      td.classList.add("on"); tip.textContent = td.getAttribute("data-tip");
-      var a = td.getBoundingClientRect(), b = cal.getBoundingClientRect(), half = tip.offsetWidth / 2;
-      tip.style.left = Math.max(half + 4, Math.min(b.width - half - 4, a.left - b.left + a.width / 2)) + "px";
-      tip.style.top = (a.top - b.top - 6) + "px";
-    };
-    cal.addEventListener("mouseover", show); cal.addEventListener("click", show);
-    cal.addEventListener("mouseleave", function () { show({ target: cal }); });
-  }
 
   function row(when, author, title) {
     var li = el("li", "row"), main = el("div", "row__main");
@@ -230,7 +159,13 @@
     if (!r.ok) throw new Error(r.status);
     return r.json();
   }).then(function (data) {
-    draw(data.days); tips();
+    Calendar.draw($("cal"), {
+      days: data.days,
+      count: function (v) { return v[0] + v[1]; },
+      level: function (v, n) { return level(n); },
+      label: function (v, n) { return n ? pages(n) + (v[0] && v[1] ? ", " + v[0] + " of Great Books" : v[0] ? " of Great Books" : "") : "No pages"; }
+    });
+    $("cal-note").textContent = "";
     var count = function (n) { return n === 1 ? "1 day" : n.toLocaleString("en-US") + " days"; };
     $("streak-max").textContent = count(data.streak.longest);
     $("streak-now").textContent = count(data.streak.current);

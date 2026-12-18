@@ -1,0 +1,21 @@
+/* The day calendar of /reading and /projects (media/calendar.js draws it). Greens from GitHub's contribution graph; the empty square and all text use the site tokens. */
+.cal { --c: 12.5px; --g: 3px; --l0: #ebedf0; --l1: #9be9a8; --l2: #40c463; --l3: #30a14e; --l4: #216e39; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cal { --l0: var(--tint); --l1: #0e4429; --l2: #006d32; --l3: #26a641; --l4: #39d353; } }
+:root[data-theme="dark"] .cal { --l0: var(--tint); --l1: #0e4429; --l2: #006d32; --l3: #26a641; --l4: #39d353; }
+.cal { position: relative; border: 1px solid var(--hair); border-radius: 10px; padding: 14px 16px 12px; margin-top: 16px; }
+.cal__scroll { overflow-x: auto; }
+.cal table { border-collapse: separate; border-spacing: var(--g); margin: 0 auto; font-size: 0.75rem; line-height: 1; color: var(--ink-2); }
+.cal th { font-weight: 400; text-align: left; padding: 0; white-space: nowrap; }
+.cal thead th { height: 16px; }
+.cal tbody th { width: 28px; min-width: 28px; position: sticky; left: 0; background: var(--bg); }
+.cal td { width: var(--c); min-width: var(--c); height: var(--c); padding: 0; }
+.cal i { display: block; width: var(--c); height: var(--c); border-radius: 2.5px; background: var(--l0); }
+.cal [data-l="1"] { background: var(--l1); } .cal [data-l="2"] { background: var(--l2); }
+.cal [data-l="3"] { background: var(--l3); } .cal [data-l="4"] { background: var(--l4); }
+.cal td:hover i, .cal td.on i { outline: 1.5px solid var(--ink-2); }
+.cal__foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; margin-top: 10px; font-size: 0.8rem; color: var(--ink-3); }
+.cal__key { display: flex; align-items: center; gap: var(--g); }
+.cal__key span { margin: 0 4px; } .cal__key span:first-child { margin-left: 0; }
+.cal__tip { position: absolute; z-index: 2; pointer-events: none; transform: translate(-50%, -100%); background: var(--ink); color: var(--bg); font-size: 0.78rem; line-height: 1.4; padding: 5px 9px; border-radius: 6px; white-space: nowrap; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 960px) { .cal { --c: 11px; padding: 12px; } }
