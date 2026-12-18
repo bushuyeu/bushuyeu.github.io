@@ -29,6 +29,12 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "WebPage", "author": {"@type": "Person", "@id": "https://bushuyeu.com/#person", "name": "Pavel Bushuyeu", "url": "https://bushuyeu.com/"}}
 </script>
+<link rel="stylesheet" href="/media/calendar.css?v=1">
+<style>
+.gh { margin-bottom: 36px; }
+.gh__total { margin: 0; font-size: 0.95rem; color: var(--ink-2); }
+.gh__total a { color: inherit; }
+</style>
 <script src="faro.js" async></script>
 <script src="theme.js?v=2" defer></script>
 </head>
@@ -55,6 +61,18 @@
 
 <section id="projects">
   <div class="wrap">
+    <div class="gh" id="gh" hidden>
+      <h2 class="vh" id="gh-h">GitHub contributions per day</h2>
+      <p class="gh__total"><a rel="noopener" target="_blank" href="https://github.com/bushuyeu" id="gh-total">Contributions on GitHub in the last year</a></p>
+      <div class="cal" id="gh-cal">
+        <div class="cal__scroll" tabindex="0" role="region" aria-labelledby="gh-h"><table></table></div>
+        <div class="cal__foot">
+          <div>Private work counts as a number only.</div>
+          <div class="cal__key"><span>Less</span><i title="No contributions"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i><span>More</span></div>
+        </div>
+        <div class="cal__tip" hidden></div>
+      </div>
+    </div>
     <ol class="rows">
       <li class="row">
         <div class="row__when">Pipeline</div>
@@ -141,5 +159,26 @@
   </div>
 </footer>
 
+<script src="/media/calendar.js?v=1"></script>
+<script>
+/* GitHub contributions per day, from data.json of the repo bushuyeu/github-graph, which a GitHub Action updates once a day. */
+(function () {
+  var plural = function (n) { return n === 1 ? "1 contribution" : n.toLocaleString("en-US") + " contributions"; };
+  fetch("/github-graph/data.json", { cache: "no-cache" }).then(function (r) {
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }).then(function (data) {
+    var box = document.getElementById("gh");
+    box.hidden = false;
+    document.getElementById("gh-total").textContent = plural(data.total) + " in the last year";
+    Calendar.draw(document.getElementById("gh-cal"), {
+      days: data.days, start: data.start, end: data.end,
+      count: function (v) { return v[0]; },
+      level: function (v) { return v[1] || 1; },
+      label: function (v, n) { return n ? plural(n) : "No contributions"; }
+    });
+  }).catch(function () {});
+})();
+</script>
 </body>
 </html>
