@@ -5,12 +5,14 @@ Pages from the root of `main`.
 
 - `index.html` — home: the intro, research statement, News and Awards. News lives here and in `feed.xml` only; the [profile README](https://github.com/bushuyeu/bushuyeu) no longer has a News list.
 - `research.html` (the Research tab), `teaching.html`, `services.html`, `product-management.html` — the other tabs.
-- `publications.html`, `professional-services.html` and `other.html` are redirect stubs to `/research`, `/services` and `/sports`, so old links keep working.
+- `publications.html`, `professional-services.html` and `other.html` are redirect stubs to `/research`, `/services` and `/sports/`, so old links keep working. `sports-honolulu-marathon-2026.html` is a stub to `/sports/2026-honolulu-marathon`.
 - `projects.html`, `paper-review.html` and `review-*.html` are hidden from the tab row
   but stay in `sitemap.xml`, so search engines still index them. To bring one back,
   add its tab to every page.
-- `sports.html` (sports results) is not linked from the tab row or the footer. `sports-*.html` are race
-  write-ups in the shape of the paper reviews, each linked from its row there.
+- `sports/index.html` (sports results, at `/sports/`) is not linked from the tab row or the footer. `sports/<year>-<race>.html`
+  are race write-ups in the shape of the paper reviews, each linked from its row there. Pages in `sports/` use
+  root-absolute URLs (`/style.css`, `/media/...`), because relative ones would point into the folder. Do not add a
+  `sports.html` next to the folder: GitHub Pages answers `/sports` with a redirect to `/sports/` when the folder exists.
 - `reading.html` (pages read per day, current books) is not linked from the tab row or the footer.
   Its streaks, calendar and "Reading now" come from `data.json` in the public repo
   [reading-log](https://github.com/bushuyeu/reading-log), which GitHub Pages serves at `/reading-log/data.json` and a daily
