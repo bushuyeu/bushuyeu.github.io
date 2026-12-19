@@ -458,7 +458,7 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
 <div class="scroll"><table>
   <thead><tr><th>Control</th><th>Result</th><th>Verdict</th></tr></thead>
   <tbody>
-    <tr><td><b>All frames instead of 30 %</b></td><td>The pot: 1.2–1.4 dB lower. The LEGO models, with 36–77 photos each: 1.4 dB higher and a closer hull (9.2 → 7.7 mm), but a worse LPIPS (0.22 → 0.24)</td><td>A subset helps a dense video, not a sparse set of photos</td></tr>
+    <tr><td><b>All frames instead of 30 %</b></td><td>The pot: 1.2–1.4 dB lower. The LEGO models, with 36–77 training photos each: 1.4 dB higher and a closer hull (9.2 → 7.7 mm), but a worse LPIPS (0.22 → 0.24)</td><td>A subset helps a dense video, not a sparse set of photos</td></tr>
     <tr><td><b>30 % evenly spaced, not the sharpest</b></td><td>Within 0.1 dB</td><td>The ranking by sharpness is not needed</td></tr>
     <tr><td><b>The phone’s own cameras, not the ones fitted to the room model</b></td><td>+0.22 and +0.02 dB on the two videos. The hull’s outline IoU on the second video: 0.980 → 0.975</td><td>The camera fit is not needed for the look</td></tr>
     <tr><td><b>No room model at all</b></td><td>The pot: −0.01 to +0.21 dB. The LEGO models, with all frames: −0.04 dB (95 % interval −0.22 to +0.14), and the hull is no worse (7.7 → 6.7 mm). The hull’s outline IoU on the second video: 0.980 → 0.969–0.972</td><td>Not needed for the look. It took 19 of the 23 minutes of training</td></tr>
@@ -477,7 +477,7 @@ window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
   </tbody>
 </table></div>
 <h3 id="bench-recipe">The current recipe on MobileBrick</h3>
-<p>The recipe was tuned on the pot’s first video and then run unchanged on the 7 LEGO models (the paper’s Tables 3 and 4). The PSNR is inside the ground-truth mask at held-out frames; the Chamfer distance follows MobileBrick’s protocol.</p>
+<p>The recipe was tuned on the pot’s first video (two settings of the hull with both videos) and then run unchanged on the 7 LEGO models (the paper’s Tables 3 and 4). The PSNR is inside the ground-truth mask at held-out frames; the Chamfer distance follows MobileBrick’s protocol.</p>
 <div class="scroll"><table>
   <thead><tr><th>What</th><th>Score</th><th>Compared with</th></tr></thead>
   <tbody>
