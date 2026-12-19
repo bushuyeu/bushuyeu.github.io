@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>/* Theme: apply a stored Light/Dark pick before the first paint (theme.js) */(function(){var r=document.documentElement;try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){r.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t}}catch(e){}r.classList.add("theme-js")})()</script>
+<title>Real objects to simulation — Pavel Bushuyeu</title>
+<meta name="description" content="Real-to-sim from a phone. A 30-second iPhone recording becomes a moka pot in meters, Gaussian splats and a physics asset whose lid opens in Isaac Sim. Six steps, fifteen ablations, the findings and the next steps.">
+<link rel="canonical" href="https://bushuyeu.com/projects/real2sim">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Real objects to simulation — Pavel Bushuyeu">
+<meta property="og:description" content="Real-to-sim from a phone. A 30-second iPhone recording becomes a moka pot in meters, Gaussian splats and a physics asset whose lid opens in Isaac Sim. Six steps, fifteen ablations, the findings and the next steps.">
+<meta property="og:url" content="https://bushuyeu.com/projects/real2sim">
+<meta property="og:image" content="https://bushuyeu.com/media/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pavel Bushuyeu, AI researcher, University of Hawaiʻi at Mānoa">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bushuyeu.com/media/og-card.jpg">
+<link rel="icon" href="/favicon-32.png?v=3" type="image/png" sizes="32x32">
+<link rel="icon" href="/icon-512.png?v=3" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="alternate" type="application/rss+xml" title="Pavel Bushuyeu — News" href="https://bushuyeu.com/feed.xml">
+<link rel="stylesheet" href="/style.css?v=34">
+<style>
+  /* The pipeline graph under the title, top-down: three wide columns on desktops, three narrow ones on phones (tools/digital_twin_pipeline_graph.py). */
+  .pg-figure { margin: 6px 0 0; }
+  .pg { display: block; width: 100%; height: auto; }
+  .pg--desk { max-width: 760px; margin: 0 auto; }
+  .pg--tall { display: none; max-width: 440px; margin: 0 auto; }
+  @media (max-width: 699px) { .pg--desk { display: none; } .pg--tall { display: block; } }
+  .pg text { font-family: var(--font-sans); }
+  .pg-title { font-weight: 600; fill: var(--ink); }
+  .pg-detail { fill: var(--ink-2); }
+  .pg-link { fill: var(--link); }
+  .pg a:hover .pg-link { text-decoration: underline; }
+  .pg-node rect { fill: var(--bg); stroke: var(--ink-3); stroke-width: 1.2; }
+  .pg-node--sub rect, .pg-node--claude rect { fill: var(--tint); stroke: var(--hair); stroke-width: 1; }
+  .pg-node--out rect { fill: none; stroke: var(--hair); stroke-width: 1.2; stroke-dasharray: 4 3; }
+  .pg-badge { fill: var(--ink); }
+  .pg-badge-n { fill: var(--bg); font-size: 11px; font-weight: 600; }
+  .pg-edge { fill: none; stroke: var(--ink-3); stroke-width: 1.3; }
+  .pg-arrowhead { fill: var(--ink-3); }
+  .pg-lane { fill: var(--ink-3); }
+  .pg-tag { fill: var(--ink-3); }
+  .pg-a:hover rect, .pg-a:focus-visible rect { stroke: var(--link); stroke-width: 1.8; }
+  .pg-a:focus { outline: none; }
+  .pg-figure figcaption { font-size: 0.84rem; color: var(--ink-3); margin-top: 0.6em; }
+  /* The 3D viewers. The box stays light in both themes: the splats were trained against white, like a photo. */
+  .viewer { position: relative; aspect-ratio: 4 / 3; background: #f5f5f7; border-radius: 10px; overflow: hidden; }
+  .viewer canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  .viewer canvas:active { cursor: grabbing; }
+  .viewer__status { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 1em;
+                    font-size: 0.84rem; color: #6e6e73; text-align: center; pointer-events: none; }
+  .viewer--ready .viewer__status { display: none; }
+  .viewer--failed canvas { display: none; }
+  .lid-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 0.6em;
+                  font-size: 0.84rem; color: var(--ink-2); }
+  .lid-controls input[type="range"] { flex: 1 1 9rem; accent-color: var(--link); }
+  .lid-controls output { font-variant-numeric: tabular-nums; min-width: 3ch; }
+  .lid-play { font: inherit; font-size: 0.84rem; padding: 3px 12px; border-radius: 980px; border: 1px solid var(--hair);
+              background: var(--bg); color: var(--ink); cursor: pointer; }
+  .lid-play:disabled { opacity: 0.4; cursor: default; }
+  /* The chain of steps: picture left, text right; one column on phones. */
+  .prose .chain { list-style: none; padding: 0; margin-top: 1.2em; }
+  .prose .chain .step { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px 28px;
+                        align-items: start; padding: 22px 0; border-top: 1px solid var(--hair-soft); }
+  .prose .chain .step + .step { margin-top: 0; }
+  .step__text h3 { margin-top: 0; display: flex; align-items: baseline; gap: 10px; }
+  .step__n { display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: 50%;
+             background: var(--ink); color: var(--bg); font-size: 0.8em; font-weight: 600; flex: none; }
+  .step__text > * + * { margin-top: 0.8em; }
+  .step__visual > .viewer + figure { margin-top: 1.2em; }
+  .prose .chain .step__wide { grid-column: 1 / -1; }   /* tables under the picture, across the whole step */
+  .step__wide > * + * { margin-top: 0.8em; }
+  .clip { display: block; width: 100%; height: auto; border-radius: 10px; background: #f5f5f7; }
+  .clip--portrait { max-width: 22rem; margin: 0 auto; }
+  .dl { font-size: 0.84rem; margin-top: 0.4em; text-align: center; }
+  .aside { font-size: 0.9rem; color: var(--ink-2); }
+  @media (max-width: 720px) { .prose .chain .step { grid-template-columns: minmax(0, 1fr); } }
+  /* Tests: what changed, how it looks, how it scores. */
+  .prose .test { border-left: 3px solid var(--hair); padding-left: 16px; margin-top: 1.6em; }
+  .prose .test h3 { margin-top: 0; }
+  .prose .test .verdict { font-weight: 500; }
+  .prose .test figure img { border-radius: 8px; max-width: min(100%, 34rem); margin: 0 auto; }
+  /* Drop zone (site#121). */
+  .prose .drop { border: 2px dashed var(--hair); border-radius: 12px; padding: 22px 16px; text-align: center;
+                 cursor: pointer; background: var(--tint); }
+  .prose .drop p { margin: 0.2em 0; }
+  .prose .drop--over, .prose .drop:focus-visible { border-color: var(--link); outline: none; }
+  .prose .form-row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 0.8em; }
+  .prose .form-row input[type="text"], .prose .form-row input[type="number"], .prose .form-row select {
+    font: inherit; padding: 5px 8px; border: 1px solid var(--hair); border-radius: 8px; background: var(--bg); color: var(--ink); }
+  .prose .form-row button { font: inherit; padding: 6px 16px; border-radius: 980px; border: 1px solid var(--ink);
+                            background: var(--ink); color: var(--bg); cursor: pointer; }
+  .prose .form-row button:disabled { opacity: 0.4; cursor: default; }
+  .prose .job { border-left: 3px solid var(--link); padding-left: 16px; margin-top: 1.4em; }
+  .prose .job pre { font-size: 0.78rem; max-height: 12em; overflow: auto; white-space: pre-wrap; }
+  .prose .job img { max-width: 100%; border-radius: 8px; }
+  .prose details summary { cursor: pointer; font-weight: 500; }
+  /* the VR scene at the top (WebXR; media/digital-twin-capture-vr.js) */
+  .vr-embed { margin: 1.2em 0 1.6em; }
+  .vr-box { position: relative; aspect-ratio: 16 / 9; background: #e9eaee; border-radius: 10px; overflow: hidden; }
+  .vr-root { position: absolute; inset: 0; }
+  .vr-root canvas { display: block; width: 100%; height: 100%; }
+  .vr-status { position: absolute; left: 0; right: 0; bottom: 10px; margin: 0; text-align: center; font-size: 0.85rem;
+               color: #6e6e73; pointer-events: none; }
+  .vr-panel { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 0.6em; font-size: 0.9rem; }
+  .vr-panel:not(:has(:not([hidden]))) { display: none; }
+  .vr-panel [hidden] { display: none !important; }
+  .vr-button-slot > * { position: static !important; transform: none !important; }
+  .vr-embed--hero { margin: 1.4em 0 0.4em; }
+  @media (max-width: 720px) { .vr-box { aspect-ratio: 4 / 3; } }
+  /* demo-first layout (site#174) */
+  .sub { margin-top: 0.4em; }
+  .jump { margin-top: 1em; font-size: 0.9rem; color: var(--muted, #6e6e73); }
+  .prose details.how { margin-top: 0.2em; }
+  .prose details.how > summary { font-size: 0.9rem; color: var(--link); font-weight: 500; }
+  .prose details.how[open] > summary { margin-bottom: 0.8em; }
+  .prose details.how > * + * { margin-top: 0.8em; }
+  .prose details.how--graph { margin: 0.6em 0 1em; }
+  .prose .chain .step--out .step__text { grid-column: 1 / -1; }
+  .prose .mask-fig img { display: block; width: 100%; max-width: 260px; height: auto; border-radius: 10px; }
+  .step__visual > .mask-fig + .viewer { margin-top: 1.2em; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
+    "@sparkjsdev/spark": "https://cdn.jsdelivr.net/npm/@sparkjsdev/spark@2.4.0/dist/spark.module.js"
+  }
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebPage", "author": {"@type": "Person", "@id": "https://bushuyeu.com/#person", "name": "Pavel Bushuyeu", "url": "https://bushuyeu.com/"}}
+</script>
+<script>window.DT_BASE = "/media/capture-moka-pot-take4-v7";  /* the 3D views show the pot */</script>
+<script type="module" src="/media/digital-twin-capture.js?v=6"></script>
+<script type="module" src="/media/digital-twin-capture-drop.js?v=5"></script>
+<script src="/media/capture-api.js?v=1" data-fallback="https://oasis-well-discovery-portland.trycloudflare.com"></script>
+<script>
+/* The VR scene's objects: the moka pot, plus the gallery of the processing server when it is online (site#121).
+   The server's address: window.CAPTURE_API (media/capture-api.js, haw-ai-i/heco#24). */
+window.CAPTURES_PROMISE = new Promise((r) => document.readyState === "loading"
+  ? document.addEventListener("DOMContentLoaded", r) : r()).then(async () => {
+  const list = [{ name: "moka-pot", label: "moka pot", base: "/media/capture-moka-pot-take4-v7", splat: true, ply: true, version: 7 }];
+  const API = (await window.CAPTURE_API) || document.getElementById("try")?.dataset.api;
+  try {
+    const ctl = new AbortController(); setTimeout(() => ctl.abort(), 6000);
+    const items = (await (await fetch(API + "/api/gallery", { signal: ctl.signal })).json()).items || [];
+    for (const it of items) {
+      if (it.files && it.files["web.glb"]) {
+        list.push({ name: it.id, label: it.label || it.id, base: API + "/files/" + it.id + "/web",
+                    splat: !!it.files["web.splat"], ply: !!it.files["web.ply"], version: 1 });
+      }
+    }
+  } catch (e) { /* offline: the moka pot only */ }
+  return list;
+});
+</script>
+<script type="module" src="/media/digital-twin-capture-vr.js?v=8"></script>
+<script src="/faro.js" async></script>
+<script src="/theme.js?v=2" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="topbar">
+      <nav class="eyebrow eyebrow-nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/research">Research</a>
+        <a href="/teaching">Teaching</a>
+        <a href="/product-management">Product management</a>
+        <a href="/services">Services</a>
+      </nav>
+      <button type="button" class="theme-switch" role="switch" aria-checked="false" aria-label="Dark mode" title="Dark mode">
+        <svg class="theme-switch__moon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M13.6 9.9A5.7 5.7 0 0 1 6.1 2.4a5.8 5.8 0 1 0 7.5 7.5z"/></svg>
+        <svg class="theme-switch__sun" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1.3v1.5M8 13.2v1.5M1.3 8h1.5M13.2 8h1.5M3.3 3.3l1 1M11.7 11.7l1 1M3.3 12.7l1-1M11.7 4.3l1-1"/></svg>
+      </button>
+    </div>
+    <h1>Real objects to simulation</h1>
+    <p class="sub">A 30-second iPhone video of a moka pot becomes an object for a robot simulator: its look, a closed mesh with the lid on a hinge and a mass, checked in Isaac Sim.</p>
+    <div class="meta">
+      <span>December 2026</span>
+      <a class="pill-link" href="/media/digital-twin-capture-paper.pdf" rel="noopener" target="_blank" style="gap:7px" aria-label="The paper (PDF, opens in a new tab)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6.5 8.5h4M6.5 11h4"/></svg>Paper</a>
+      <a class="pill-link" href="https://github.com/haw-ai-i/heco/tree/main/digital-twins/capture-app" rel="noopener" target="_blank" style="gap:7px" aria-label="The pipeline’s code on GitHub (opens in a new tab)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5"/></svg>GitHub</a>
+      <a class="pill-link" href="https://apps.apple.com/us/app/stray-scanner/id1557051662" rel="noopener" target="_blank" style="gap:7px" aria-label="Stray Scanner, the camera app, on the App Store (opens in a new tab)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="4.5" width="13" height="9" rx="2"/><path d="M5.5 4.5 6.5 2.5h3l1 2"/><circle cx="8" cy="9" r="2.3"/></svg>Camera app</a>
+    </div>
+    <nav class="jump" aria-label="On this page"><a href="#short">In short</a> · <a href="#pipeline">Demo</a> · <a href="#improved">What improved</a> · <a href="#benchmarks">Benchmarks</a> · <a href="#try-it">Try your object</a> · <a href="#limits">Limitations</a> · <a href="#glossary">Glossary</a></nav>
+    <div class="vr-embed vr-embed--hero">
+      <div class="vr-box"><div class="vr-root"></div><p class="vr-status" role="status">Loading the moka pot…</p></div>
+      <div class="vr-panel"><span class="vr-button-slot"></span><select class="vr-pick" aria-label="Object" hidden></select></div>
+    </div>
+  </div>
+</header>
+
+
+<section>
+  <div class="wrap">
+    <div class="prose">
+
+
+<h2 id="short">In short</h2>
+<ul>
+  <li><b>Goal.</b> One 30-second iPhone video of an object becomes an asset a robot simulator can load: its look (Gaussian splats), a closed textured mesh in meters, a moving part on a joint, a mass. Isaac Sim tests it.</li>
+  <li><b>How.</b> One model is trained per video, of the object alone. Pretrained models give the depth (VGGT), the masks (SAM 2.1), the hinge and the mass (Claude). Classical geometry connects them.</li>
+  <li><b>Result.</b> On a second video of the pot, held-out views go from 16.3 dB (the previous recipe) to 22.1 dB. On 7 LEGO models with known shapes, the object model is above the previous recipe’s viewing copy on all 7 (+1.2 dB on average, 95 % interval −0.04 to +2.37), and meshes fused from depth stay more accurate than ours.</li>
+  <li><b>New on December 19.</b> The full rerun with one model instead of two is as good or better on almost every measure (<a href="#rerun">the table</a>). The texture was the one part that needed the second model’s cameras, and a small alignment step replaces that.</li>
+  <li><b>Limits.</b> One real object and one benchmark. The pot’s size, mass and hinge are not measured. The mesh has no cavity.</li>
+</ul>
+
+<h2 id="pipeline">1 Demo: one video to a simulator object</h2>
+<p>One video of a moka pot goes in. Each stage shows what the upload pipeline made from it, step by step. The last stage is the object itself, which you can turn, open and pick up in VR. “How it works” under each stage has the details.</p>
+<details class="how how--graph"><summary>The whole pipeline</summary>
+    <figure class="pg-figure">
+<svg class="pg pg--desk" viewBox="0 0 760 810" width="760" height="810" aria-labelledby="pg-title-desk">
+<title id="pg-title-desk">The pipeline: the recording's LiDAR depth gives the object's frame; VGGT gives depth and cameras fitted to ARKit; together they give the object's points in meters. SAM 2.1 masks the object, and one Gaussian-splat model is trained on the object alone, on close-up crops of 30 % of the frames; the model's outlines carve the mesh, which gets a texture from the photos. Claude marks the lid's hinge. The mesh, joint and mass make the physics asset that Isaac Sim tests.</title>
+<defs><marker id="pg-arrow-desk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="pg-arrowhead" d="M0,1 L9,5 L0,9 z"/></marker></defs>
+<path class="pg-edge" d="M395.0,58.0 L395.0,90.5" marker-end="url(#pg-arrow-desk)"/>
+<path class="pg-edge" d="M340.5,180.0 C340.5,206.7 139.0,201.8 139.0,228.5" marker-end="url(#pg-arrow-desk)"/>
+<path class="pg-edge" d="M449.5,180.0 C449.5,197.9 651.0,194.6 651.0,212.5" marker-end="url(#pg-arrow-desk)"/>
+<path class="pg-edge" d="M139.0,302.0 C139.0,328.7 340.5,323.8 340.5,350.5" marker-end="url(#pg-arrow-desk)"/>
+<path class="pg-edge" d="M651.0,318.0 C651.0,335.9 449.5,332.6 449.5,350.5" marker-end="url(#pg-arrow-desk)"/>
+<path class="pg-edge" d="M395.0,424.0 L395.0,456.5" marker-end="url(#pg-arrow-desk)"/>
+<path class="pg-edge" d="M504.0,406.0 L514.0,406.0 Q523.0,406.0 523.0,415.0 L523.0,639.0 Q523.0,648.0 514.0,648.0 L505.5,648.0" marker-end="url(#pg-arrow-desk)"/>
+<path class="pg-edge" d="M185.0,30.0 L26.0,30.0 Q17.0,30.0 17.0,39.0 L17.0,480.2 Q17.0,489.2 26.0,489.2 L284.5,489.2" marker-end="url(#pg-arrow-desk)"/>
+<path class="pg-edge" d="M395.0,562.0 L395.0,594.5" marker-end="url(#pg-arrow-desk)"/>
+<path class="pg-edge" d="M395.0,700.0 L395.0,732.5" marker-end="url(#pg-arrow-desk)"/>
+<text class="pg-lane" style="font-size:11px" text-anchor="middle" transform="translate(12.5,270.0) rotate(-90)">video frames and ARKit cameras</text>
+<a href="#step-1" class="pg-a" aria-label="Step 1: Recording"><g class="pg-node pg-node--step"><rect x="185.0" y="2.0" width="420.0" height="56.0" rx="9"/><circle class="pg-badge" cx="206.5" cy="20.0" r="9.5"/><text class="pg-badge-n" x="206.5" y="24.0" text-anchor="middle">1</text><text class="pg-title" style="font-size:14px" x="223.0" y="25.0">Recording</text><text class="pg-detail" style="font-size:13px" x="197.0" y="44.0">An iPhone video with LiDAR depth and ARKit camera poses</text></g></a>
+<a href="#step-2" class="pg-a" aria-label="Step 2: Recording check"><g class="pg-node pg-node--step"><rect x="286.0" y="92.0" width="218.0" height="88.0" rx="9"/><circle class="pg-badge" cx="307.5" cy="110.0" r="9.5"/><text class="pg-badge-n" x="307.5" y="114.0" text-anchor="middle">2</text><text class="pg-title" style="font-size:14px" x="324.0" y="115.0">Recording check</text><text class="pg-detail" style="font-size:13px" x="298.0" y="134.0">9 rules on the camera path, the</text><text class="pg-detail" style="font-size:13px" x="298.0" y="150.0">depth and the sharpness; they</text><text class="pg-detail" style="font-size:13px" x="298.0" y="166.0">warn with advice</text></g></a>
+<a href="#step-3" class="pg-a" aria-label="LiDAR fusion, explained in step 3"><g class="pg-node pg-node--sub"><rect x="30.0" y="230.0" width="218.0" height="72.0" rx="9"/><text class="pg-title" style="font-size:14px" x="42.0" y="253.0">LiDAR fusion</text><text class="pg-tag" style="font-size:13px" x="236.0" y="253.0" text-anchor="end">step 3</text><text class="pg-detail" style="font-size:13px" x="42.0" y="272.0">The table plane and the object’s</text><text class="pg-detail" style="font-size:13px" x="42.0" y="288.0">frame, in meters</text></g></a>
+<a href="#step-3" class="pg-a" aria-label="VGGT-1B, explained in step 3"><g class="pg-node pg-node--sub"><rect x="542.0" y="214.0" width="218.0" height="104.0" rx="9"/><text class="pg-title" style="font-size:14px" x="554.0" y="237.0">VGGT-1B</text><text class="pg-tag" style="font-size:13px" x="748.0" y="237.0" text-anchor="end">step 3</text><text class="pg-detail" style="font-size:13px" x="554.0" y="256.0">Depth and cameras for 24</text><text class="pg-detail" style="font-size:13px" x="554.0" y="272.0">frames, fitted to the ARKit</text><text class="pg-detail" style="font-size:13px" x="554.0" y="288.0">cameras; the object’s points in a</text><text class="pg-detail" style="font-size:13px" x="554.0" y="304.0">box sized from the LiDAR</text></g></a>
+<a href="#step-3" class="pg-a" aria-label="Step 3: Shape and scale"><g class="pg-node pg-node--step"><rect x="286.0" y="352.0" width="218.0" height="72.0" rx="9"/><circle class="pg-badge" cx="307.5" cy="370.0" r="9.5"/><text class="pg-badge-n" x="307.5" y="374.0" text-anchor="middle">3</text><text class="pg-title" style="font-size:14px" x="324.0" y="375.0">Shape and scale</text><text class="pg-detail" style="font-size:13px" x="298.0" y="394.0">The object’s points in meters:</text><text class="pg-detail" style="font-size:13px" x="298.0" y="410.0">height and footprint</text></g></a>
+<a href="#step-4" class="pg-a" aria-label="Step 4: Gaussian splats"><g class="pg-node pg-node--step"><rect x="286.0" y="458.0" width="218.0" height="104.0" rx="9"/><circle class="pg-badge" cx="307.5" cy="476.0" r="9.5"/><text class="pg-badge-n" x="307.5" y="480.0" text-anchor="middle">4</text><text class="pg-title" style="font-size:14px" x="324.0" y="481.0">Gaussian splats</text><text class="pg-detail" style="font-size:13px" x="298.0" y="500.0">One model of the object alone:</text><text class="pg-detail" style="font-size:13px" x="298.0" y="516.0">gsplat on close-up crops inside</text><text class="pg-detail" style="font-size:13px" x="298.0" y="532.0">SAM 2.1 masks, on 30 % of the</text><text class="pg-detail" style="font-size:13px" x="298.0" y="548.0">frames</text></g></a>
+<a href="#step-5" class="pg-a" aria-label="Step 5: Mesh and lid joint"><g class="pg-node pg-node--step"><rect x="286.0" y="596.0" width="218.0" height="104.0" rx="9"/><circle class="pg-badge" cx="307.5" cy="614.0" r="9.5"/><text class="pg-badge-n" x="307.5" y="618.0" text-anchor="middle">5</text><text class="pg-title" style="font-size:14px" x="324.0" y="619.0">Mesh and lid joint</text><text class="pg-detail" style="font-size:13px" x="298.0" y="638.0">A hull carved from the splats’</text><text class="pg-detail" style="font-size:13px" x="298.0" y="654.0">outlines, textured from photos;</text><text class="pg-detail" style="font-size:13px" x="298.0" y="670.0">Claude marks the hinge and the</text><text class="pg-detail" style="font-size:13px" x="298.0" y="686.0">lid on 4 views</text></g></a>
+<a href="#step-6" class="pg-a" aria-label="Step 6: Physics check"><g class="pg-node pg-node--step"><rect x="286.0" y="734.0" width="218.0" height="72.0" rx="9"/><circle class="pg-badge" cx="307.5" cy="752.0" r="9.5"/><text class="pg-badge-n" x="307.5" y="756.0" text-anchor="middle">6</text><text class="pg-title" style="font-size:14px" x="324.0" y="757.0">Physics check</text><text class="pg-detail" style="font-size:13px" x="298.0" y="776.0">Mesh, joint and mass as a USD</text><text class="pg-detail" style="font-size:13px" x="298.0" y="792.0">asset; Isaac Sim tests it</text></g></a>
+</svg>
+<svg class="pg pg--tall" viewBox="0 0 368 1094" width="368" height="1094" aria-labelledby="pg-title-tall">
+<title id="pg-title-tall">The pipeline: the recording's LiDAR depth gives the object's frame; VGGT gives depth and cameras fitted to ARKit; together they give the object's points in meters. SAM 2.1 masks the object, and one Gaussian-splat model is trained on the object alone, on close-up crops of 30 % of the frames; the model's outlines carve the mesh, which gets a texture from the photos. Claude marks the lid's hinge. The mesh, joint and mass make the physics asset that Isaac Sim tests.</title>
+<defs><marker id="pg-arrow-tall" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="pg-arrowhead" d="M0,1 L9,5 L0,9 z"/></marker></defs>
+<path class="pg-edge" d="M197.5,79.0 L197.5,111.5" marker-end="url(#pg-arrow-tall)"/>
+<path class="pg-edge" d="M171.5,239.0 C171.5,276.1 79.0,269.4 79.0,306.5" marker-end="url(#pg-arrow-tall)"/>
+<path class="pg-edge" d="M223.5,239.0 C223.5,256.9 316.0,253.6 316.0,271.5" marker-end="url(#pg-arrow-tall)"/>
+<path class="pg-edge" d="M79.0,402.0 C79.0,439.1 171.5,432.4 171.5,469.5" marker-end="url(#pg-arrow-tall)"/>
+<path class="pg-edge" d="M316.0,437.0 C316.0,454.9 223.5,451.6 223.5,469.5" marker-end="url(#pg-arrow-tall)"/>
+<path class="pg-edge" d="M197.5,583.0 L197.5,615.5" marker-end="url(#pg-arrow-tall)"/>
+<path class="pg-edge" d="M249.5,555.0 L251.5,555.0 Q256.8,555.0 256.8,560.2 L256.8,876.8 Q256.8,882.0 251.5,882.0 L251.0,882.0" marker-end="url(#pg-arrow-tall)"/>
+<path class="pg-edge" d="M82.5,44.5 L24.0,44.5 Q15.0,44.5 15.0,53.5 L15.0,654.2 Q15.0,663.2 24.0,663.2 L144.0,663.2" marker-end="url(#pg-arrow-tall)"/>
+<path class="pg-edge" d="M197.5,771.0 L197.5,803.5" marker-end="url(#pg-arrow-tall)"/>
+<path class="pg-edge" d="M197.5,959.0 L197.5,991.5" marker-end="url(#pg-arrow-tall)"/>
+<text class="pg-lane" style="font-size:9.5px" text-anchor="middle" transform="translate(10.5,369.2) rotate(-90)">video frames and ARKit cameras</text>
+<a href="#step-1" class="pg-a" aria-label="Step 1: Recording"><g class="pg-node pg-node--step"><rect x="82.5" y="10.0" width="230.0" height="69.0" rx="9"/><circle class="pg-badge" cx="83.5" cy="11.0" r="8"/><text class="pg-badge-n" x="83.5" y="14.8" text-anchor="middle">1</text><text class="pg-title" style="font-size:12px" x="90.5" y="34.0">Recording</text><text class="pg-detail" style="font-size:11px" x="90.5" y="51.0">An iPhone video with LiDAR depth and</text><text class="pg-detail" style="font-size:11px" x="90.5" y="65.0">ARKit camera poses</text></g></a>
+<a href="#step-2" class="pg-a" aria-label="Step 2: Recording check"><g class="pg-node pg-node--step"><rect x="145.5" y="113.0" width="104.0" height="126.0" rx="9"/><circle class="pg-badge" cx="146.5" cy="114.0" r="8"/><text class="pg-badge-n" x="146.5" y="117.8" text-anchor="middle">2</text><text class="pg-title" style="font-size:12px" x="153.5" y="137.0">Recording</text><text class="pg-title" style="font-size:12px" x="153.5" y="152.0">check</text><text class="pg-detail" style="font-size:11px" x="153.5" y="169.0">9 rules on the</text><text class="pg-detail" style="font-size:11px" x="153.5" y="183.0">camera path, the</text><text class="pg-detail" style="font-size:11px" x="153.5" y="197.0">depth and the</text><text class="pg-detail" style="font-size:11px" x="153.5" y="211.0">sharpness; they</text><text class="pg-detail" style="font-size:11px" x="153.5" y="225.0">warn with advice</text></g></a>
+<a href="#step-3" class="pg-a" aria-label="LiDAR fusion, explained in step 3"><g class="pg-node pg-node--sub"><rect x="27.0" y="308.0" width="104.0" height="94.0" rx="9"/><text class="pg-title" style="font-size:12px" x="35.0" y="329.0">LiDAR fusion</text><text class="pg-detail" style="font-size:11px" x="35.0" y="346.0">The table plane</text><text class="pg-detail" style="font-size:11px" x="35.0" y="360.0">and the object’s</text><text class="pg-detail" style="font-size:11px" x="35.0" y="374.0">frame, in meters</text><text class="pg-tag" style="font-size:11px" x="35.0" y="388.0">step 3</text></g></a>
+<a href="#step-3" class="pg-a" aria-label="VGGT-1B, explained in step 3"><g class="pg-node pg-node--sub"><rect x="264.0" y="273.0" width="104.0" height="164.0" rx="9"/><text class="pg-title" style="font-size:12px" x="272.0" y="294.0">VGGT-1B</text><text class="pg-detail" style="font-size:11px" x="272.0" y="311.0">Depth and</text><text class="pg-detail" style="font-size:11px" x="272.0" y="325.0">cameras for 24</text><text class="pg-detail" style="font-size:11px" x="272.0" y="339.0">frames, fitted to</text><text class="pg-detail" style="font-size:11px" x="272.0" y="353.0">the ARKit</text><text class="pg-detail" style="font-size:11px" x="272.0" y="367.0">cameras; the</text><text class="pg-detail" style="font-size:11px" x="272.0" y="381.0">object’s points in</text><text class="pg-detail" style="font-size:11px" x="272.0" y="395.0">a box sized from</text><text class="pg-detail" style="font-size:11px" x="272.0" y="409.0">the LiDAR</text><text class="pg-tag" style="font-size:11px" x="272.0" y="423.0">step 3</text></g></a>
+<a href="#step-3" class="pg-a" aria-label="Step 3: Shape and scale"><g class="pg-node pg-node--step"><rect x="145.5" y="471.0" width="104.0" height="112.0" rx="9"/><circle class="pg-badge" cx="146.5" cy="472.0" r="8"/><text class="pg-badge-n" x="146.5" y="475.8" text-anchor="middle">3</text><text class="pg-title" style="font-size:12px" x="153.5" y="495.0">Shape and</text><text class="pg-title" style="font-size:12px" x="153.5" y="510.0">scale</text><text class="pg-detail" style="font-size:11px" x="153.5" y="527.0">The object’s</text><text class="pg-detail" style="font-size:11px" x="153.5" y="541.0">points in meters:</text><text class="pg-detail" style="font-size:11px" x="153.5" y="555.0">height and</text><text class="pg-detail" style="font-size:11px" x="153.5" y="569.0">footprint</text></g></a>
+<a href="#step-4" class="pg-a" aria-label="Step 4: Gaussian splats"><g class="pg-node pg-node--step"><rect x="145.5" y="617.0" width="104.0" height="154.0" rx="9"/><circle class="pg-badge" cx="146.5" cy="618.0" r="8"/><text class="pg-badge-n" x="146.5" y="621.8" text-anchor="middle">4</text><text class="pg-title" style="font-size:12px" x="153.5" y="641.0">Gaussian</text><text class="pg-title" style="font-size:12px" x="153.5" y="656.0">splats</text><text class="pg-detail" style="font-size:11px" x="153.5" y="673.0">One model of the</text><text class="pg-detail" style="font-size:11px" x="153.5" y="687.0">object alone:</text><text class="pg-detail" style="font-size:11px" x="153.5" y="701.0">gsplat on crops</text><text class="pg-detail" style="font-size:11px" x="153.5" y="715.0">inside SAM 2.1</text><text class="pg-detail" style="font-size:11px" x="153.5" y="729.0">masks, on 30 %</text><text class="pg-detail" style="font-size:11px" x="153.5" y="743.0">of the frames</text><text class="pg-detail" style="font-size:11px" x="153.5" y="757.0"></text></g></a>
+<a href="#step-5" class="pg-a" aria-label="Step 5: Mesh and lid joint"><g class="pg-node pg-node--step"><rect x="145.5" y="805.0" width="104.0" height="154.0" rx="9"/><circle class="pg-badge" cx="146.5" cy="806.0" r="8"/><text class="pg-badge-n" x="146.5" y="809.8" text-anchor="middle">5</text><text class="pg-title" style="font-size:12px" x="153.5" y="829.0">Mesh and lid</text><text class="pg-title" style="font-size:12px" x="153.5" y="844.0">joint</text><text class="pg-detail" style="font-size:11px" x="153.5" y="861.0">A hull carved</text><text class="pg-detail" style="font-size:11px" x="153.5" y="875.0">from the splats’</text><text class="pg-detail" style="font-size:11px" x="153.5" y="889.0">outlines, with a</text><text class="pg-detail" style="font-size:11px" x="153.5" y="903.0">photo texture;</text><text class="pg-detail" style="font-size:11px" x="153.5" y="917.0">Claude marks</text><text class="pg-detail" style="font-size:11px" x="153.5" y="931.0">the hinge and</text><text class="pg-detail" style="font-size:11px" x="153.5" y="945.0">the lid on 4 views</text></g></a>
+<a href="#step-6" class="pg-a" aria-label="Step 6: Physics check"><g class="pg-node pg-node--step"><rect x="145.5" y="993.0" width="104.0" height="97.0" rx="9"/><circle class="pg-badge" cx="146.5" cy="994.0" r="8"/><text class="pg-badge-n" x="146.5" y="997.8" text-anchor="middle">6</text><text class="pg-title" style="font-size:12px" x="153.5" y="1017.0">Physics check</text><text class="pg-detail" style="font-size:11px" x="153.5" y="1034.0">Mesh, joint and</text><text class="pg-detail" style="font-size:11px" x="153.5" y="1048.0">mass as a USD</text><text class="pg-detail" style="font-size:11px" x="153.5" y="1062.0">asset; Isaac Sim</text><text class="pg-detail" style="font-size:11px" x="153.5" y="1076.0">tests it</text></g></a>
+</svg>
+      <figcaption>The pipeline as the paper describes it: one trained model per video, the splats of the object alone, which give its look and, through their outlines, its mesh. The upload pipeline runs these stages by itself, with one more model of the room before step 4, which the rerun shows it does not need (<a href="#rerun">section 2</a>). The uploader can enter the mass with the upload. If not, Claude Fable estimates it from 4 views and the object’s size (step 6). The uploader can also correct the joint.</figcaption>
+    </figure>
+</details>
+<ol class="chain">
+  <li class="step" id="step-1">
+    <div class="step__visual">
+      <video class="clip clip--portrait" controls muted playsinline loop preload="metadata" poster="/media/capture-moka-pot-take4-original-poster.jpg" width="720" height="960">
+        <source src="/media/capture-moka-pot-take4-original.mp4" type="video/mp4">
+      </video>
+      <p class="dl"><a href="/media/capture-moka-pot-take4-original.mp4">Original recording (MP4, 3.1 MB)</a></p>
+    </div>
+    <div class="step__text">
+      <h3><span class="step__n">1</span> Input: one video</h3>
+      <p>A 30-second iPhone video, with the phone’s LiDAR depth and its camera position for every frame. <a href="https://apps.apple.com/us/app/stray-scanner/id1557051662" rel="noopener" target="_blank">Stray Scanner</a> records it in one slow circle around the pot.</p>
+    </div>
+    <div class="step__wide">
+      <details class="how"><summary>How it works</summary>
+      <p><a href="https://apps.apple.com/us/app/stray-scanner/id1557051662" rel="noopener" target="_blank">Stray Scanner</a> on an iPhone 14 Pro, held by hand, one circle around the pot.</p>
+      <div class="scroll"><table>
+        <tbody>
+          <tr><td>Length</td><td>30.3 s</td></tr>
+          <tr><td>Video</td><td>1,818 frames, 60 per second, 1920 × 1440</td></tr>
+          <tr><td>LiDAR depth</td><td>256 × 192 per frame. The pipeline uses only the pixels ARKit rates high confidence</td></tr>
+          <tr><td>Camera poses</td><td>ARKit, one per frame</td></tr>
+        </tbody>
+      </table></div>
+      <figure>
+        <img src="/media/capture-moka-pot-take4-input-frame.png?v=1" alt="One frame of the input recording in three panels. Left, the color image of the moka pot on a white table. Middle, the LiDAR depth map: the pot at about 0.3 m, the table nearer at the bottom, the wall far at 1 m. Right, ARKit's confidence: high almost everywhere, medium and low on the pot's shiny metal and edges." width="1260" height="588" loading="lazy">
+        <figcaption>One input frame: the color image, the LiDAR depth and ARKit’s confidence.</figcaption>
+      </figure>
+      <p><b>Rules.</b> Step 2 checks them.</p>
+      <ol>
+        <li><b>25–30 cm away for a pot</b> (2–3 times its size), never under 20 cm.</li>
+        <li><b>Look down at 30–45°</b>, not from table level.</li>
+        <li><b>One slow circle in 30–40 seconds</b>, a little past the start, with the object in the middle.</li>
+        <li><b>A patterned surface under the object</b>, such as a newspaper, not a plain white table.</li>
+        <li><b>Even light</b>, no window behind the object, and nothing else moving in view.</li>
+        <li><b>Moving parts closed.</b></li>
+      </ol>
+      </details>
+    </div>
+  </li>
+  <li class="step" id="step-2">
+    <div class="step__visual">
+      <figure>
+        <img src="/media/capture-moka-pot-take4-camera-path.png?v=2" alt="The camera path of the input recording, as dots that darken from start to end. Seen from above, it circles the pot once at about 22 to 26 cm, outside a dashed 20 cm circle. Seen from the side, it stays about 11 cm above the table, on a dashed line at 25 degrees from the pot's base; a second dashed line marks 70 degrees." width="682" height="1265" loading="lazy">
+        <figcaption>The video’s camera path from above and from the side. Dashed lines mark two check limits.</figcaption>
+      </figure>
+    </div>
+    <div class="step__text">
+      <h3><span class="step__n">2</span> Recording check</h3>
+      <p>Nine checks look at the camera path, the depth and the sharpness, and give advice when one fails. This video passes all nine. Above: its camera path.</p>
+    </div>
+    <div class="step__wide">
+      <details class="how"><summary>How it works</summary>
+      <p>Nine checks test the camera path, the depth and the sharpness. A failed check warns, with advice on how to record again, but does not stop the processing.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Check</th><th>What it measures</th><th>Limit</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Orbit around the object</td><td>360° minus the largest gap in camera directions</td><td>≥&nbsp;300°</td><td>The hull and the splats need every side.</td></tr>
+          <tr><td>Not too close</td><td>Median distance from the camera to the object</td><td>≥&nbsp;20&nbsp;cm</td><td>Closer, the phone may not focus, and the LiDAR gives no depth.</td></tr>
+          <tr><td>Large enough in the frame</td><td>Median distance divided by the object’s size (from the LiDAR)</td><td>≤&nbsp;3&nbsp;×</td><td>Farther, the object gets few pixels.</td></tr>
+          <tr><td>Camera angle</td><td>Median camera elevation, seen from the object</td><td>25–70°</td><td>Too low hides the top. Too high hides the sides.</td></tr>
+          <tr><td>Speed</td><td>Seconds per full circle</td><td>≥&nbsp;20&nbsp;s</td><td>Fast motion blurs the frames.</td></tr>
+          <tr><td>High-confidence depth</td><td>Share of LiDAR pixels rated high confidence</td><td>≥&nbsp;50&nbsp;%</td><td>Only high-confidence depth is used. Shiny or dark surfaces lower it.</td></tr>
+          <tr><td>Length</td><td>Frames in the recording</td><td>≥&nbsp;300</td><td>Enough frames to train and to score.</td></tr>
+          <tr><td>Blurred frames</td><td>Share of frames whose sharpness (variance of the Laplacian) is below half the recording’s median</td><td>≤&nbsp;20&nbsp;%</td><td>Blurred frames blur the splats and the masks.</td></tr>
+          <tr><td>VGGT cameras match ARKit (after step 3)</td><td>RMS distance between VGGT’s fitted cameras and ARKit’s, as a share of the camera distance</td><td>≤&nbsp;5&nbsp;%</td><td>If they disagree, shape and size may be off.</td></tr>
+        </tbody>
+      </table></div>
+      </details>
+    </div>
+  </li>
+  <li class="step" id="step-3">
+    <div class="step__visual">
+      <div class="viewer" id="points-view"><p class="viewer__status" role="status">Loading the points (1.0 MB)…<noscript> The 3D view needs JavaScript.</noscript></p></div>
+    </div>
+    <div class="step__text">
+      <h3><span class="step__n">3</span> Shape and scale</h3>
+      <p>The LiDAR and VGGT, a pretrained model, turn the video into the pot’s points in meters, standing on the table: 62,623 points. Drag to turn them.</p>
+    </div>
+    <div class="step__wide">
+      <details class="how"><summary>How it works</summary>
+      <p><b>LiDAR fusion</b> merges the depth maps along the phone’s ARKit poses. It gives the table plane, the object frame (meters, Z up) and the object’s size.</p>
+      <p><b>VGGT-1B</b>, a pretrained model, estimates the depth of every pixel and the camera of 24 sharp frames: where the phone stood, which way it pointed and how wide it saw. A fit to the ARKit cameras gives the meters (7.8 mm apart). The object’s pixels then give 62,623 points, in a box sized from the LiDAR object.</p>
+      </details>
+    </div>
+  </li>
+  <li class="step" id="step-4">
+    <div class="step__visual">
+      <div class="viewer" id="splat-view"><p class="viewer__status" role="status">Loading the splats (17 MB)…<noscript> The 3D view needs JavaScript.</noscript></p></div>
+    </div>
+    <div class="step__text">
+      <h3><span class="step__n">4</span> Gaussian splats</h3>
+      <p>About 69,000 small 3D Gaussians are trained on the pot alone, from close-up crops of the sharpest frames of this one video. This is what it looks like from any side.</p>
+    </div>
+    <div class="step__wide">
+      <details class="how"><summary>How it works</summary>
+      <p><b>Cameras.</b> A first model of the whole room aligns the phone’s cameras. gsplat trains about half a million 3D Gaussians for 30,000 steps on 530 whole frames, with 0.2 × an L1 loss against the LiDAR depth. Then each frame’s camera moves until that frame matches the model. Before this step, the training frames scored 2 dB below the held-out ones: their cameras disagreed by a few millimeters, and the model blurred to fit them all.</p>
+      <p><b>The pot alone.</b> A second model learns only the pot. SAM 2.1’s masks (step 5) hide the room. The pipeline crops each frame close around the pot from the full 1920 × 1440 video and scales the crop to 1024 × 1024. The background is a new random color at each step, so a Gaussian that only looked right against one background must fade. The training leaves out the motion-blurred frames. It keeps the 159 sharpest of the 530 training frames, by their sharpness relative to their neighbors. The loss is 0.8 · L1 + 0.2 · D-SSIM on color. 30,000 steps, about 8 minutes on one GPU. Nothing carries over to the next object.</p>
+      <p><b>Score.</b> On 76 held-out frames the pot scores 21.1 dB inside its mask (LPIPS 0.29), the mean of 3 trainings. The previous pot on this page scored 15.9 dB. The page keeps every Gaussian with its view-dependent color (spherical harmonics of degree 3). The highlights on the metal move as you turn it. Fine print, such as the logo, is still blurred.</p>
+      <figure>
+        <img src="/media/capture-moka-pot-take4-training.png?v=1" alt="Two plots of the training against the training step, 0 to 30,000. Top, the loss of one training frame falls from 0.19 at the start to about 0.03, with jumps to 0.06 and 0.07 at steps 4,000 and 12,000. Bottom, the number of Gaussians grows from 200,000 to 702,888 by step 16,000 and then stays the same. A separate point at step 30,000 shows the 556,735 Gaussians saved. A dashed line at step 15,000 marks where densification stops." width="682" height="990" loading="lazy">
+        <figcaption>The room model’s training log, every 2,000th step. Each loss is for one frame, so it is noisy. At the end, the pipeline drops the almost transparent Gaussians.</figcaption>
+      </figure>
+      </details>
+    </div>
+  </li>
+  <li class="step" id="step-5">
+    <div class="step__visual">
+      <figure class="mask-fig">
+        <img src="/media/capture-moka-pot-sam-mask.jpg?v=1" alt="The first frame of the video, darkened, with the moka pot covered by a blue mask and a white outline: SAM 2.1 keeps the body, the handle and the knob, and leaves out the table and the wall." width="720" height="960" loading="lazy">
+        <figcaption>SAM 2.1’s mask of the pot in the first frame.</figcaption>
+      </figure>
+      <div class="viewer" id="mesh-view"><p class="viewer__status" role="status">Loading the mesh (5.1 MB)…<noscript> The 3D view needs JavaScript.</noscript></p></div>
+      <div class="lid-controls">
+        <label for="lid-angle">Lid angle</label>
+        <input type="range" id="lid-angle" min="0" max="95" step="1" value="0" disabled>
+        <output id="lid-angle-out" for="lid-angle">0°</output>
+        <label><input type="checkbox" id="lid-tint" disabled> Show the lid</label>
+        <button type="button" id="lid-play" class="lid-play" disabled>Open and close</button>
+      </div>
+    </div>
+    <div class="step__text">
+      <h3><span class="step__n">5</span> Masks, mesh and lid joint</h3>
+      <p>SAM 2.1 finds the pot in every frame (blue). The pot’s splats, seen from about 290 directions, carve a closed mesh. Claude marks the hinge, and the lid becomes a separate part on a joint. Use the slider to open it.</p>
+    </div>
+    <div class="step__wide">
+      <details class="how"><summary>How it works</summary>
+      <p><b>Mesh.</b> SAM 2.1 tracks the object through the frames and gives its masks, which train the pot’s splats (step 4). The splats’ outline (alpha above 0.3), rendered from about 290 directions around the pot, carves a 1 mm grid. A cell stays if it is inside the outline in at least 98 % of the directions (a visual hull), and nothing goes below the table. These outlines come from one 3D model, so they agree. The phone’s cameras disagree by a few millimeters, so carving with the masks at those cameras thinned the handle and cut off the base. The directions stay within 25° of the heights the phone filmed from. From far above, the splats of the shiny rim render half transparent and carved notches into it. The mesh carries a 2048 px texture, baked from the 20 sharpest training frames, so the lettering on the pot shows, on this page and in the simulator asset. The flat faces of the lid cut, which no photo saw, take one color. The mesh is closed, 133 mm tall, with a flat base 55 mm wide. On held-out frames its outline matches the SAM 2.1 mask with an IoU of 0.98 (the previous mesh: 0.94, each scored at its own cameras).</p>
+      <p><b>Joint.</b> Claude marks the hinge pin’s ends and the lid’s seam on four views, and VGGT’s depth lifts the marks to 3D. Boolean operations cut a solid lid from the mesh above the seam. If the lid would swing into the body, the hinge moves until it clears. The joint is revolute, 0–95°, a typical range: the recording shows the lid closed only.</p>
+      </details>
+    </div>
+  </li>
+  <li class="step" id="step-6">
+    <div class="step__visual">
+      <video class="clip" controls muted playsinline loop preload="metadata" poster="/media/capture-moka-pot-take4-v7-isaac-tex-poster.jpg" width="960" height="720">
+        <source src="/media/capture-moka-pot-take4-v7-isaac-tex.mp4" type="video/mp4">
+      </video>
+      <p class="dl"><a href="/media/capture-moka-pot-take4-v7-isaac-tex.mp4">Isaac Sim clip (MP4, 0.2 MB)</a></p>
+    </div>
+    <div class="step__text">
+      <h3><span class="step__n">6</span> Mass and physics check</h3>
+      <p>Claude estimates the mass from four photos and the size: 240 g. Isaac Sim drops the object, opens and closes the lid and weighs it. All four tests pass.</p>
+    </div>
+    <div class="step__wide">
+      <details class="how"><summary>How it works</summary>
+      <p><b>Mass.</b> The uploader can enter a weighed mass. Otherwise Claude estimates it from four views and the object’s size: 240 g for the pot, not weighed.</p>
+      <p><b>Check.</b> Isaac Sim 5.1 drops the asset on a floor, opens the lid to 90 % of its range and closes it, and pushes the asset to read the mass back. All four tests pass. This shows that the asset works in the simulator, not that it behaves like the real pot.</p>
+      </details>
+    </div>
+  </li>
+  <li class="step step--out" id="step-7">
+    <div class="step__text">
+      <h3><span class="step__n">7</span> Output: the object in VR</h3>
+      <p>The result at real size: the splats for the look and the mesh with its lid for the physics. Drag to look around, or open this page in a headset’s browser (Pico, Meta Quest, Apple Vision Pro) and press Enter VR. In the headset, grip picks an object up, trigger on the lid opens it, and B or Y puts everything back.</p>
+    </div>
+    <div class="step__wide">
+    <div class="vr-embed" id="vr">
+      <div class="vr-box"><div class="vr-root"></div><p class="vr-status" role="status">Loading the moka pot…</p></div>
+      <div class="vr-panel"><span class="vr-button-slot"></span><select class="vr-pick" aria-label="Object" hidden></select></div>
+    </div>
+    </div>
+  </li>
+</ol>
+
+<h2 id="improved">2 What improved the object</h2>
+<p>Each change was tested against the step before it, on two videos of the pot or on the public benchmarks (section 3). The pipeline now does all of them. The last four came on December 10. The paper then tested which of them the result needs (<a href="#controls">below</a>).</p>
+<div class="scroll"><table>
+  <thead><tr><th>Change</th><th>Before → after</th><th>Tested on</th></tr></thead>
+  <tbody>
+    <tr><td>Train the splats on whole frames and cut the object out afterwards</td><td>+1.6 to 2.6 dB inside the object</td><td>The pot</td></tr>
+    <tr><td>Fit the LiDAR depth in the splat training</td><td>+0.14 to +0.61 dB over 3 seeds, straighter walls</td><td>Two videos of the pot</td></tr>
+    <tr><td>Carve the mesh from the masks (a visual hull)</td><td>A closed mesh, without the drips and holes of the fused depth on shiny metal</td><td>The pot</td></tr>
+    <tr><td>Cut the lid exactly with Boolean operations</td><td>A solid lid with its knob, 41 g</td><td>The pot</td></tr>
+    <tr><td>Keep sharp edges; one color on the cut faces</td><td>A crisp rim, no fans of light</td><td>The pot</td></tr>
+    <tr><td>Fill holes in the masks before carving</td><td>The groove behind the handle fills (up to 3.7 mm)</td><td>The pot</td></tr>
+    <tr><td>Train the cut object’s splats alone</td><td>The streaks at the base go</td><td>Two videos of the pot</td></tr>
+    <tr><td>Move the hinge when the lid hits the body</td><td>The hinge moves 8 mm up, no overlap</td><td>Second video</td></tr>
+    <tr><td><b>SAM 2.1 masks instead of rembg</b></td><td>The cut object 14.1 → 21.6 dB inside the GT mask; the hull 12.1 → 10.4 mm</td><td>7 LEGO models</td></tr>
+    <tr><td><b>The object’s size from the LiDAR</b></td><td>Large objects are no longer cut at 15 cm from the axis or 40 cm up</td><td>11 LEGO models</td></tr>
+    <tr><td>Linear colors in the simulator asset</td><td>Isaac Sim shows the photo colors, not washed out</td><td>The pot</td></tr>
+    <tr><td><b>Align the cameras to a room model, then train the pot alone on close-up crops</b></td><td>15.9 → 19.8 dB inside the pot</td><td>The pot, 76 held-out frames</td></tr>
+    <tr><td><b>Train on the sharpest 30 % of the frames, without the motion-blurred ones</b></td><td>19.8 → 21.0 dB. The whole recipe: 15.9 → 21.1 dB, and 16.3 → 21.9 dB on the second video (means of 3 trainings)</td><td>The pot, 76 held-out frames; second video, 58</td></tr>
+    <tr><td><b>A texture on the mesh, baked from the sharpest frames</b></td><td>The lettering and the logo show. LPIPS 0.30 → 0.25 at held-out frames</td><td>The pot, 76 held-out frames</td></tr>
+    <tr><td><b>Carve the mesh from the splats’ outlines</b></td><td>Outline IoU 0.94 → 0.98, outline error 5.9 → 1.9 px. The base and the handle keep their shape</td><td>The pot, 76 held-out frames; second video 0.94 → 0.98 and 5.9 → 1.7 px</td></tr>
+  </tbody>
+</table></div>
+<figure>
+  <img src="/media/capture-held-out-views.jpg?v=1" alt="Held-out views in two blocks of three columns: the photo inside its mask, the previous model and the object model now. Left block, the moka pot in its two videos: the previous model is soft and its logo is a smudge; the model now has crisp edges and shows the logo figure. Right block, two LEGO models of MobileBrick, a cabin and a jeep seen from above: the previous and the new model look alike, and the new cabin shows blotches on its roof." width="2190" height="766" loading="lazy">
+  <figcaption>Frames that the training never saw: the photo, the previous model and the model now. Left, the pot’s two videos (15.9 → 21.1 dB and 16.3 → 21.9 dB inside the mask, means of 3 trainings). Right, two LEGO models; the cabin, trained on 14 photos, shows blotches.</figcaption>
+</figure>
+<figure>
+  <img src="/media/capture-moka-pot-steps-isaac.jpg?v=4" alt="Three frames of the moka pot in Isaac Sim with the lid open, labeled A to C. A, fused depth and a thin lid: a crumpled shell with holes and a ragged sheet for a lid. B, depth training and a voxel lid: straighter walls but drips, and a lumpy lid. C, the visual hull and an exact lid, the asset now: a clean pot body and a solid disc with the knob." width="1443" height="739" loading="lazy">
+  <figcaption>The pot in Isaac Sim, lid open, after each step. C is the mesh and lid the pipeline makes now.</figcaption>
+</figure>
+
+<h3 id="controls">What the result needs</h3>
+<p>After the recipe was fixed, the <a href="/media/digital-twin-capture-paper.pdf">paper</a> changed one part at a time and trained the pot’s model again (its section 4.2 and Appendix E). The PSNR is inside the object’s mask at held-out frames. Over 3 trainings of one recipe its standard deviation is 0.09 and 0.04 dB on the two videos, so a single training, as in these controls, resolves a few tenths of a dB at best.</p>
+<div class="scroll"><table>
+  <thead><tr><th>Control</th><th>Result</th><th>Verdict</th></tr></thead>
+  <tbody>
+    <tr><td><b>All frames instead of 30 %</b></td><td>The pot: 1.2–1.4 dB lower. The LEGO models, with 36–77 training photos each: 1.4 dB higher and a closer hull (9.2 → 7.7 mm), but a worse LPIPS (0.22 → 0.24)</td><td>A subset helps a dense video, not a sparse set of photos</td></tr>
+    <tr><td><b>30 % evenly spaced, not the sharpest</b></td><td>Within 0.1 dB</td><td>The ranking by sharpness is not needed</td></tr>
+    <tr><td><b>The phone’s own cameras, not the ones fitted to the room model</b></td><td>+0.22 and +0.02 dB on the two videos. The hull’s outline IoU on the second video: 0.980 → 0.975</td><td>The camera fit is not needed for the look</td></tr>
+    <tr><td><b>No room model at all</b></td><td>The pot: −0.01 to +0.21 dB. The LEGO models, with all frames: −0.04 dB (95 % interval −0.22 to +0.14), and the hull is no worse (7.7 → 6.7 mm). The hull’s outline IoU on the second video: 0.980 → 0.969–0.972</td><td>Not needed for the look. It took 19 of the 23 minutes of training</td></tr>
+  </tbody>
+</table></div>
+<p>A simpler recipe follows: one model per video, trained on evenly spaced frames at the phone’s own cameras.</p>
+
+<h3 id="rerun">The simpler recipe, run in full</h3>
+<p>On December 19 every result was run again with that recipe: no room model, no camera fit before the training, 30 % of the frames evenly spaced, 3 trainings per video of the pot. The numbers come from the result files of the code. The <a href="/media/digital-twin-capture-paper.pdf">paper</a>’s PDF is the version submitted the day before and does not have them yet.</p>
+<div class="scroll"><table>
+  <thead><tr><th>Measure, at held-out frames</th><th>Two models (the paper’s tables)</th><th>One model (the rerun)</th></tr></thead>
+  <tbody>
+    <tr><td><b>7 LEGO models: PSNR inside the mask</b></td><td>20.01 dB</td><td>20.95 dB (+0.95, 95 % interval +0.20 to +1.69, higher on 6 of 7)</td></tr>
+    <tr><td><b>7 LEGO models: LPIPS</b> (lower is better)</td><td>0.217</td><td>0.197 (lower on 6 of 7)</td></tr>
+    <tr><td><b>7 LEGO models: the mesh’s Chamfer distance</b></td><td>9.23 mm</td><td>7.50 mm (lower on 5 of 7, the interval includes zero)</td></tr>
+    <tr><td><b>7 LEGO models, against the previous recipe’s viewing copy</b></td><td>+0.22 dB (higher on 4 of 7)</td><td>+1.16 dB (95 % interval −0.04 to +2.37, higher on 7 of 7)</td></tr>
+    <tr><td><b>The pot, first video: PSNR</b> (3 trainings)</td><td>21.09 ± 0.09 dB</td><td>21.28 ± 0.11 dB</td></tr>
+    <tr><td><b>The pot, second video: PSNR</b> (3 trainings)</td><td>21.94 ± 0.04 dB</td><td>22.14 ± 0.02 dB</td></tr>
+    <tr><td><b>The pot: the mesh’s outline IoU</b>, first and second video</td><td>0.979 and 0.981</td><td>0.979 and 0.973</td></tr>
+    <tr><td><b>The simulator check</b> (settle, joint, static, mass)</td><td>Both videos pass</td><td>Both videos pass</td></tr>
+  </tbody>
+</table></div>
+<p>The one measure that is lower is the mesh’s outline on the second video. One part did need the second model: the texture. With one model, only the frames it trains on get corrected cameras, and a texture baked from the other frames printed the pot’s logo twice. The fix is a short step after the training: the cameras of the remaining frames are aligned to the finished model, as the held-out ones already are (2 to 3 minutes). On the first video the textured mesh then scores an LPIPS of 0.225 at held-out frames, against 0.248 with two models and 0.270 without the alignment. The object shown on this page was built with two models, and the upload pipeline still runs them.</p>
+
+<h2 id="benchmarks">3 Benchmarks</h2>
+<p>Public data with ground truth, one benchmark per step. On MobileBrick the shape is scored with its own protocol (Chamfer distance; F-score at 5 mm, 1 is perfect).</p>
+<div class="scroll"><table>
+  <thead><tr><th>Step</th><th>Benchmark</th><th>Ground truth</th><th>Used</th></tr></thead>
+  <tbody>
+    <tr><td>Shape and scale (steps 1–5)</td><td><a href="https://arxiv.org/abs/2303.01932" rel="noopener" target="_blank">MobileBrick</a> (CVPR 2023): iPhone and iPad LiDAR with ARKit poses, the same input as Stray Scanner</td><td>LEGO models built from known bricks (about 0.2 mm), object masks</td><td>18 recordings; 7 fit the pipeline’s size limit</td></tr>
+    <tr><td>Joint (step 5)</td><td><a href="https://arxiv.org/abs/2308.07391" rel="noopener" target="_blank">PARIS</a> (ICCV 2023)</td><td>Hinge axis</td><td>9 objects with a hinge (8 rendered, 1 real)</td></tr>
+    <tr><td>Mass (step 6)</td><td><a href="https://github.com/tstandley/image2mass" rel="noopener" target="_blank">image2mass</a> household set (CoRL 2017)</td><td>Weighed mass, 4 human guesses</td><td>30 objects</td></tr>
+  </tbody>
+</table></div>
+<h3 id="bench-recipe">The current recipe on MobileBrick</h3>
+<p>The recipe was tuned on the pot’s first video (two settings of the hull with both videos) and then run unchanged on the 7 LEGO models (the paper’s Tables 3 and 4). The PSNR is inside the ground-truth mask at held-out frames; the Chamfer distance follows MobileBrick’s protocol.</p>
+<div class="scroll"><table>
+  <thead><tr><th>What</th><th>Score</th><th>Compared with</th></tr></thead>
+  <tbody>
+    <tr><td><b>The look: the object’s own splats</b></td><td>20.0 dB</td><td>The previous refined cut: 19.8 dB (difference +0.22 dB, 95 % interval −0.78 to +1.21). The unrefined cut from the room model: 21.6 dB</td></tr>
+    <tr><td><b>The mesh: the hull from the splats’ outlines</b></td><td>9.2 mm</td><td>A hull from the same masks: 10.4 mm (the new hull is closer on 6 of 7 models). Fused splat depth: 5.6 mm. Apple Object Capture: 10.1 mm (median 5.5 mm, two partial meshes)</td></tr>
+  </tbody>
+</table></div>
+<p>So on the LEGO models the new look ties with the previous one, and meshes fused from depth stay more accurate than any hull.</p>
+
+<h3 id="bench-ablations">The planned ablations (A1–A8)</h3>
+<div class="scroll"><table>
+  <thead><tr><th>#</th><th>Change</th><th>Result</th><th>Verdict</th></tr></thead>
+  <tbody>
+    <tr><td>A1</td><td>VGGT against MapAnything (images; plus intrinsics and LiDAR depth; plus the phone’s poses)</td><td>VGGT’s points 2.8–4.5 mm off, MapAnything’s 3.8–16 mm. With the poses, MapAnything covers more of the surface (89–98 %)</td><td>Keep VGGT</td></tr>
+    <tr><td>A2</td><td>Frames given to VGGT: 8, 16, 24, 48</td><td>3.2, 3.1, 3.3, 3.6 mm; surface covered 69, 79, 82, 86 %; 48 frames need 6.2 GB</td><td>Keep 16–24</td></tr>
+    <tr><td>A3</td><td>Masks: rembg (now), SAM 2.1 tracked through the frames, GT masks</td><td>IoU with GT 0.83 → 0.94 (worst frame 0.46 → 0.90); hull 12.1 → 10.4 mm; cut 14.1 → 21.6 dB</td><td>Use SAM 2.1</td></tr>
+    <tr><td>A4</td><td>Cameras by elevation, by distance, or fewer</td><td>Hull 10.4–12.1 mm, no clear effect. Set distances need new recordings</td><td>Open</td></tr>
+    <tr><td>A5</td><td>Mesh: visual hull (now), fused splat depth, VGGT’s Poisson mesh, LiDAR fusion</td><td>Chamfer 12.1, 5.6, 5.4, 8.8 mm; F-score 0.58, 0.91, 0.86, 0.74</td><td>The hull is worst on matte LEGO, best on the shiny pot: choose per object</td></tr>
+    <tr><td>A6</td><td>Claude’s hinge marks with 1, 4 or 8 views</td><td>Axis error 11.1°, 3.1°, 2.8°; within 10° on 4, 5, 7 of 9 objects; pivot error 5.2, 1.4, 1.9 % of the object’s size (medians). Fails on scissors and a USB drive</td><td>Keep 4 views or more; check that the views agree</td></tr>
+    <tr><td>A7</td><td>Mass: Claude (now), people, the image2mass model, the 400 g placeholder</td><td>MnRE 0.89, 0.73, 0.70, 0.35 (1 is exact)</td><td>Keep Claude. Common products: it may know their weights</td></tr>
+    <tr><td>A8</td><td>The 3D cut with the pipeline’s, SAM 2.1 or GT masks; the refinement</td><td>Inside the GT mask: 14.1, 21.6, 19.9 dB. After the refinement 13.4 dB</td><td>Use SAM 2.1 masks. The refinement does not help inside the object</td></tr>
+  </tbody>
+</table></div>
+<figure>
+  <img src="/media/capture-benchmark-cut-camera.jpg?v=2" alt="MobileBrick's LEGO camera at a held-out frame, four panels: the photo on a patterned rug; the pipeline's cut, which loses most of the camera's black back half; the cut with SAM 2.1 masks, which keeps it; and the cut with GT masks, which looks like the SAM 2.1 one." width="1864" height="510" loading="lazy">
+  <figcaption>MobileBrick’s LEGO camera at a held-out frame. The pipeline’s cut loses the dark back half; SAM 2.1 masks keep it.</figcaption>
+</figure>
+
+
+<h2 id="try-it">4 Try your object</h2>
+<div id="try" data-api="https://oasis-well-discovery-portland.trycloudflare.com">
+<p>Record an object with the free <a href="https://apps.apple.com/us/app/stray-scanner/id1557051662" rel="noopener" target="_blank">Stray Scanner</a> app (<a href="https://github.com/strayrobots/scanner" rel="noopener" target="_blank">open source</a>) on an iPhone or iPad Pro with LiDAR, export a zip and drop it here. The pipeline runs all six steps in about 40 minutes, one upload at a time, and returns a page with every step.</p>
+<p><b>How to record.</b> Follow the rules under “How it works” in <a href="#step-1">stage 1</a>.</p>
+<p id="try-offline" class="note" hidden>The processing server is offline. It runs on Pavel’s computer. Try again later.</p>
+<div id="try-online" hidden>
+  <div id="drop" class="drop" role="button" tabindex="0" aria-label="Choose or drop a Stray Scanner zip">
+    <p><b>Drop the zip here</b>, or click to choose it</p>
+    <p id="drop-chosen" class="aside">A Stray Scanner export, up to 200 MB</p>
+  </div>
+  <input id="drop-file" type="file" accept=".zip,application/zip" hidden>
+  <div class="form-row"><button id="drop-go" type="button" disabled>Upload</button> <span id="drop-msg" class="aside" role="status"></span></div>
+  <div id="job" class="job" hidden>
+    <h3 id="job-title"></h3>
+    <p id="job-step" role="status"></p>
+    <pre id="job-events"></pre>
+    <div id="job-checks"></div>
+    <div id="job-confirm"></div>
+    <p id="job-done"></p>
+  </div>
+</div>
+
+<h2 id="limits">5 Limitations and next steps</h2>
+<ul>
+  <li><b>One real object.</b> The pot is the only real capture; the benchmarks add LEGO models, rendered objects and household products.</li>
+  <li><b>Nothing is measured on the pot yet:</b> not its size, its mass (240 g is Claude’s estimate) or its hinge.</li>
+  <li><b>The mesh.</b> The hull fills hollows that no outline shows. On matte objects the depth fused from the splats is twice as accurate (A5), on the shiny pot it is worse: the mesh should be chosen per object.</li>
+  <li><b>The joint.</b> The range is a typical value. The hinge axis fails when Claude’s marks disagree between views (A6).</li>
+  <li><b>Views near the recording.</b> The scores are at held-out frames of the same circle around the object. Views from above, from below or from much closer are not tested.</li>
+  <li><b>The physics check</b> shows that the asset works in the simulator, not that it behaves like the real pot.</li>
+</ul>
+
+<h3 id="sota">Next steps</h3>
+<ol>
+  <li>Measure the pot: calipers, a scale and the hinge.</li>
+  <li>Choose the mesh (the hull or the fused depth) and the share of frames per object, with measured rules.</li>
+  <li>Fit the hinge in each view and check that the views agree; check the table plane on large objects.</li>
+  <li>Record 10–15 objects with moving parts (drawers, cabinet doors, lids) with the simpler recipe fixed in advance, and score them the same way.</li>
+</ol>
+
+<h2 id="glossary">Glossary</h2>
+<details class="how" id="glossary-terms"><summary>31 terms</summary>
+<div class="scroll"><table>
+    <tbody>
+      <tr><td>ARKit</td><td>The phone’s own tracking of its camera</td></tr>
+      <tr><td>Boolean operations</td><td>Exact cuts of one closed mesh by another (intersection, difference), here with the manifold3d library</td></tr>
+      <tr><td>Chamfer distance</td><td>The mean distance between two surfaces, in mm</td></tr>
+      <tr><td>Claude Fable</td><td>Anthropic’s model, run through Claude Code. It marks the hinge and estimates the mass</td></tr>
+      <tr><td>D-SSIM</td><td>1 − SSIM, used as a loss</td></tr>
+      <tr><td>F1 (F-score)</td><td>The share of each surface within a distance (such as 5 mm) of the other, precision and recall combined</td></tr>
+      <tr><td>Gaussian splats</td><td>Small colored 3D blobs that render the object’s look</td></tr>
+      <tr><td>gsplat</td><td>The open-source library that trains the splats</td></tr>
+      <tr><td>Held-out frame</td><td>A frame of the video that the training never saw. The scores are taken there</td></tr>
+      <tr><td>Hinge, revolute joint</td><td>A joint that turns about one axis, like the lid</td></tr>
+      <tr><td>image2mass</td><td>A benchmark of weighed household objects with photos and human guesses</td></tr>
+      <tr><td>IoU</td><td>The overlap of two masks, from 0 to 1</td></tr>
+      <tr><td>Isaac Sim</td><td>NVIDIA’s robot simulator</td></tr>
+      <tr><td>L1 loss</td><td>The mean absolute difference between two images or two depth maps</td></tr>
+      <tr><td>LiDAR</td><td>The phone’s depth sensor: 256 × 192 depth values per frame</td></tr>
+      <tr><td>LiDAR fusion</td><td>Merging the LiDAR depth maps along the ARKit poses into a coarse surface</td></tr>
+      <tr><td>LPIPS</td><td>How different two images look to a trained network (lower is closer)</td></tr>
+      <tr><td>MapAnything</td><td>A model like VGGT that can also take the camera intrinsics, depth and poses (Ablation 6)</td></tr>
+      <tr><td>Mask</td><td>The object’s pixels in a frame</td></tr>
+      <tr><td>Mesh</td><td>The reconstructed surface. The simulator uses separate collision shapes for contact</td></tr>
+      <tr><td>MnRE</td><td>Mean of min(estimate / truth, truth / estimate): 1 is exact, 0.5 means a factor of 2 off</td></tr>
+      <tr><td>MobileBrick</td><td>A benchmark of LEGO models recorded with iPhone and iPad LiDAR, with exact 3D ground truth</td></tr>
+      <tr><td>PARIS</td><td>A benchmark of objects with a hinge, with the true axis</td></tr>
+      <tr><td>PSNR</td><td>How close a rendered image is to the photo, pixel by pixel, in dB (higher is closer)</td></tr>
+      <tr><td>rembg</td><td>A tool that removes the background from an image. It gives the object masks</td></tr>
+      <tr><td>RMS</td><td>Root mean square, a typical size of the errors</td></tr>
+      <tr><td>SAM 2.1</td><td>Meta’s model that tracks an object’s mask through a video (Ablation 15)</td></tr>
+      <tr><td>SSIM</td><td>Image similarity from local structure (higher is closer)</td></tr>
+      <tr><td>Stray Scanner</td><td>The iPhone app that records the video, LiDAR depth and ARKit poses</td></tr>
+      <tr><td>VGGT</td><td>A pretrained model that estimates, from images alone, the depth of every pixel and the camera of each frame (where it stood, which way it pointed, how wide it saw), without scale</td></tr>
+      <tr><td>Visual hull</td><td>The space that falls inside the object’s outline in every view</td></tr>
+    </tbody>
+  </table></div>
+</details>
+<script>
+  // The glossary is folded. It opens when a visitor follows a link to it.
+  (function () {
+    var d = document.getElementById("glossary-terms");
+    function open() { if (d && location.hash === "#glossary") d.open = true; }
+    open();
+    window.addEventListener("hashchange", open);
+    document.querySelectorAll('a[href="#glossary"]').forEach(function (a) {
+      a.addEventListener("click", function () { if (d) d.open = true; });
+    });
+  })();
+</script>
+</div>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="backlink"><a href="/projects">← All projects</a></p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-cols">
+      <img class="footer-portrait" src="/media/portrait.jpg" alt="Portrait of Pavel Bushuyeu" width="640" height="640" loading="lazy">
+      <nav aria-label="Site">
+        <h2 class="footer-h">Site</h2>
+        <ul>
+          <li><a href="/research">Research</a></li>
+          <li><a href="/teaching">Teaching</a></li>
+          <li><a href="/product-management">Product management</a></li>
+          <li><a href="/services">Services</a></li>
+          <li><a href="/projects">Projects</a></li>
+          <li><a href="/paper-review">Paper review</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Profiles">
+        <h2 class="footer-h">Elsewhere</h2>
+        <ul>
+          <li><a rel="noopener" target="_blank" href="https://linkedin.com/in/bushuyeu/">LinkedIn</a></li>
+          <li><a rel="noopener" target="_blank" href="https://github.com/bushuyeu">GitHub</a></li>
+          <li><a rel="noopener" target="_blank" href="https://huggingface.co/bushuyeu">Hugging Face</a></li>
+          <li><a rel="noopener" target="_blank" href="https://scholar.google.com/citations?user=ub3osgUAAAAJ">Google Scholar</a></li>
+          <li><a rel="noopener" target="_blank" href="https://orcid.org/0009-0009-7183-6714">ORCID</a></li>
+          <li><a rel="noopener" target="_blank" href="https://openreview.net/profile?id=~Pavel_Bushuyeu1">OpenReview</a></li>
+          <li><a rel="noopener" target="_blank" href="https://www.semanticscholar.org/author/2405429742">Semantic Scholar</a></li>
+          <li><a rel="noopener" target="_blank" href="https://www.researchgate.net/profile/Pavel-Bushuyeu">ResearchGate</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-h">Contact</h2>
+        <ul>
+          <li><a href="mailto:pavelbushuyeu@gmail.com">pavelbushuyeu@gmail.com</a></li>
+          <li><a rel="noopener" target="_blank" href="https://calendar.app.google/aTs1mDgEEfqNLnNf6">Schedule a call</a></li>
+          <li><a href="https://follow.it/pavel-bushuyeu-news" rel="noopener" target="_blank">Subscribe to updates</a></li>
+          <li><a href="/feed.xml">RSS feed</a></li>
+          <li><a href="/Pavel-Bushuyeu-CV.pdf" download>Download Resume</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-base">© 2026 Pavel Bushuyeu</p>
+  </div>
+</footer>
+
+</body>
+</html>
