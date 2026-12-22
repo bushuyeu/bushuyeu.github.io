@@ -50,6 +50,12 @@
 .terms dt { font-weight: 600; }
 .terms dd { margin: 0; color: var(--ink-2); }
 @media (max-width: 640px) { .terms { grid-template-columns: 1fr; } .terms dd { margin-bottom: 8px; } }
+.player { position: relative; aspect-ratio: 16 / 9; border: 1px solid var(--hair-soft); border-radius: 12px; overflow: hidden; background: #000; }
+.player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.say h3 { font-size: 1rem; margin: 22px 0 4px; }
+.say .quotes { list-style: none; margin: 8px 0 0; padding: 0; }
+.say .quotes li { border-left: 2px solid var(--hair); padding: 2px 0 2px 12px; margin: 10px 0; }
+.say .src { color: var(--ink-3); font-size: 0.88rem; white-space: nowrap; }
 </style>
 <script src="faro.js" async></script>
 <script src="theme.js?v=2" defer></script>
@@ -82,6 +88,12 @@
     </div>
   </div>
 </header>
+
+<section id="watch">
+  <div class="wrap">
+    <div class="player"><iframe src="https://www.youtube-nocookie.com/embed/VQuKQXGmfrM?rel=0" title="π1 read-along: video" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  </div>
+</section>
 
 <section id="summary">
   <div class="wrap">
@@ -193,6 +205,63 @@
         <summary>Is π1 also a good vision-language model?</summary>
         <p>For its size, yes, on the paper&#x27;s benchmarks. Over 38 public and 18 in-house benchmarks it ranks third of seven models on the in-house set and fifth, behind all four frontier API models, on the public set; its overall average beats Qwen3.5-9B by 17.7 points and Qwen3.6-27B by 12.0. In Table 2, among 7 API models and 15 embodied VLMs, it is in the top five on all ten benchmarks and first on four, but it trails the frontier Gemini and GPT models on grounding benchmarks such as PartAfford, PIO and RefSpatial. <span class="ref">(Sec. 5.4.1, Fig. 14, Table 2)</span></p>
       </details>
+    </div>
+  </div>
+</section>
+
+<section id="sentiment">
+  <div class="wrap">
+    <div class="shead">
+      <h2>What people say</h2>
+      <p class="eyebrow">Sentiment</p>
+    </div>
+    <div class="prose say">
+      <p>Most reactions are impressed: people see the long, dexterous kitchen and electronics tasks as a real step rather than another demo. The doubts are specific: curated videos, an in-house benchmark, a task horizon measured at 50% progress rather than finished jobs, task-specific fine-tuning, and whether general models with better harnesses would close the gap.</p>
+      <p>The most-liked worries on Hacker News and Bluesky are about safety (a robot with a kitchen knife, a hacked home robot) and the business (competition from China, no clear plan, closed weights). Much of the enthusiasm on X comes from Physical Intelligence staff and investors, whose posts are left out here. Reddit could not be searched.</p>
+      <h3>Impressed by long, dexterous tasks</h3>
+      <p>The largest group: about half of the 18 top-level comments in the main Hacker News thread, and the researchers outside the company who posted on X.</p>
+      <ul class="quotes">
+        <li>“Seeing the soldering task being performed by a robot like that one is completely wild” <span class="src"><a rel="noopener" target="_blank" href="https://news.ycombinator.com/item?id=50945798">Hacker News, 2026-12-18</a></span></li>
+        <li>“Okay I would not call this a &quot;ChatGPT moment&quot; but this is not nothing. It may even be something. Small chance it is SOMETHING IN ALL CAPS.” <span class="src"><a rel="noopener" target="_blank" href="https://bsky.app/profile/dmnd.me/post/3n4t5euwj7s2r">Bluesky, 2026-12-16</a></span></li>
+        <li>“Amidst all the &quot;robotics is solved&quot; energy around easier agentic demos, @physical_int keeps grinding on the real bottlenecks: 20-minute horizons, autonomous mistake recovery, and fine dexterity like wire harnessing.” <span class="src"><a rel="noopener" target="_blank" href="https://x.com/animesh_garg/status/2133220026597417451">X, 2026-12-16</a></span></li>
+      </ul>
+      <h3>Doubts about the demos and the evaluation</h3>
+      <p>The main counterweight: 3 of the 18 top-level Hacker News comments, about 5 of the 37 direct replies to the main Bluesky post, and a longer Bluesky review thread.</p>
+      <ul class="quotes">
+        <li>“50% task progress does not equal 50% full task completion. For any kind of real-world deployment, this model is not even remotely close to cracking it right now.” <span class="src"><a rel="noopener" target="_blank" href="https://bsky.app/profile/motorcityadam.com/post/3n535uaeavs2b">Bluesky, 2026-12-20</a></span></li>
+        <li>“the videos only demonstrate *capability* and not reliability - after heavy fine-tuning no less.” <span class="src"><a rel="noopener" target="_blank" href="https://bsky.app/profile/motorcityadam.com/post/3n535uaeavt2b">Bluesky, 2026-12-20</a></span></li>
+        <li>“I&#x27;m struggling to reconcile &quot;take each grocery item out of the bag and put it away in its designated location&quot; with &quot;the robot has never seen this kitchen or these items before&quot;.” <span class="src"><a rel="noopener" target="_blank" href="https://news.ycombinator.com/item?id=50951086">Hacker News, 2026-12-18</a></span></li>
+      </ul>
+      <h3>Frontier models and the architecture question</h3>
+      <p>Whether general models such as GPT-6.2 Astra will catch up, and whether training actions in from the start beats adding them to a finished vision-language model. The main technical topic on X.</p>
+      <ul class="quotes">
+        <li>“They compare it to astra 6.2&#x27;s performance, I estimate 6.3 and whatever anthropic is cooking are only a couple months behind on their benchmarks.” <span class="src"><a rel="noopener" target="_blank" href="https://news.ycombinator.com/item?id=50948073">Hacker News, 2026-12-18</a></span></li>
+        <li>“pi1 looks very cool though, and it looks to still be a vlm-style model, so the VLA vs VAM vs WAM war is far from over” <span class="src"><a rel="noopener" target="_blank" href="https://x.com/giffmana/status/2133230508230181293">X, 2026-12-16</a></span></li>
+        <li>“Looks like bolting on action heads to off-the-shelf VLMs might be a door now closed *for this level of work*.” <span class="src"><a rel="noopener" target="_blank" href="https://bsky.app/profile/motorcityadam.com/post/3n535u7yluc2b">Bluesky, 2026-12-20</a></span></li>
+      </ul>
+      <h3>A robot with a knife at home</h3>
+      <p>Safety and security: 3 of the 18 top-level Hacker News comments, and the most-liked replies to the main Bluesky post.</p>
+      <ul class="quotes">
+        <li>“the stakes for home network security get very high if we&#x27;re to have mobile robots wielding kitchen knives in our houses” <span class="src"><a rel="noopener" target="_blank" href="https://bsky.app/profile/classic-chips.bsky.social/post/3n4uphnfit22y">Bluesky, 2026-12-17</a></span></li>
+        <li>“what if this robot in your home gets hacked? Or, what if the AI provider (presumbaly running in the cloud not locally) has prompt injection?” <span class="src"><a rel="noopener" target="_blank" href="https://news.ycombinator.com/item?id=50950745">Hacker News, 2026-12-18</a></span></li>
+      </ul>
+      <h3>Business, access and who it is for</h3>
+      <p>Competition from China (the longest Hacker News sub-thread), the business plan, closed weights, and whether people want a home robot at all.</p>
+      <ul class="quotes">
+        <li>“What is the economics of competing with with Chinese companies that have a valuation of 1% of PI but better robots, models, and data?” <span class="src"><a rel="noopener" target="_blank" href="https://news.ycombinator.com/item?id=50945799">Hacker News, 2026-12-18</a></span></li>
+        <li>“Looks interesting however as long as there aren&#x27;t locally runnable alternatives to π1 I&#x27;m not really interested in it.” <span class="src"><a rel="noopener" target="_blank" href="https://bsky.app/profile/chaotichuman.x0f.nl/post/3n4wvr2frkk2u">Bluesky, 2026-12-18</a></span></li>
+        <li>“Very impressive technologically, but it didn&#x27;t make me want to get one (not taking the price into consideration, of course). Chores aren&#x27;t exactly fun, but my family connects through some of them.” <span class="src"><a rel="noopener" target="_blank" href="https://news.ycombinator.com/item?id=50946395">Hacker News, 2026-12-18</a></span></li>
+      </ul>
+      <h3>Threads</h3>
+      <ul>
+        <li><a rel="noopener" target="_blank" href="https://news.ycombinator.com/item?id=50945268">π1: Expanding the Horizon of Physical Autonomy, on Hacker News</a> · 164 points · 76 comments</li>
+        <li><a rel="noopener" target="_blank" href="https://bsky.app/profile/dmnd.me/post/3n4t5euwj7s2r">The main Bluesky thread</a> · 388 likes · 37 replies</li>
+        <li><a rel="noopener" target="_blank" href="https://bsky.app/profile/motorcityadam.com/post/3n535u7uzm22b">A Bluesky review thread</a> · 13 posts</li>
+        <li><a rel="noopener" target="_blank" href="https://digg.com/ai/jtirvsbd">X posts about π1, collected by Digg</a> · 122 posts</li>
+        <li><a rel="noopener" target="_blank" href="https://fortune.com/2026/12/16/physical-intelligence-unveils-a-new-robot-brain-as-openais-skydive-fuels-talk-of-a-chatgpt-moment-for-robotics/">Fortune, news story (2026-12-16)</a></li>
+        <li><a rel="noopener" target="_blank" href="https://www.therundown.ai/news/physical-intelligence-pi1-robot-model">The Rundown, news story (2026-12-18)</a></li>
+      </ul>
+      <p class="note">Collected on 2026-12-22 from public threads. Quotes are short excerpts, attributed by platform and linked to their source; they are commenters' opinions, not claims checked against the paper.</p>
     </div>
   </div>
 </section>
