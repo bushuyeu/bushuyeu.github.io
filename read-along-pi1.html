@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>/* Theme: apply a stored Light/Dark pick before the first paint (theme.js) */(function(){var r=document.documentElement;try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){r.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t}}catch(e){}r.classList.add("theme-js")})()</script>
+<title>π1 read-along — Pavel Bushuyeu</title>
+<meta name="description" content="π1 is Physical Intelligence&#x27;s action-native robot foundation model: instead of fine-tuning an existing vision-language model, it starts from the 8-billion-parameter, language-only Qwen3 LLM and trains its own vision encoder, robot actions, future-video prediction and a value expert together, on internet data, egocentric human video and robot data.">
+<link rel="canonical" href="https://bushuyeu.com/read-along-pi1">
+<meta property="og:type" content="article">
+<meta property="og:title" content="π1 read-along — Pavel Bushuyeu">
+<meta property="og:description" content="π1 is Physical Intelligence&#x27;s action-native robot foundation model: instead of fine-tuning an existing vision-language model, it starts from the 8-billion-parameter, language-only Qwen3 LLM and trains its own vision encoder, robot actions, future-video prediction and a value expert together, on internet data, egocentric human video and robot data.">
+<meta property="og:url" content="https://bushuyeu.com/read-along-pi1">
+<meta property="og:image" content="https://bushuyeu.com/media/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pavel Bushuyeu, AI researcher, University of Hawaiʻi at Mānoa">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bushuyeu.com/media/og-card.jpg">
+<link rel="icon" href="favicon-32.png?v=3" type="image/png" sizes="32x32">
+<link rel="icon" href="icon-512.png?v=3" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="alternate" type="application/rss+xml" title="Pavel Bushuyeu — News" href="https://bushuyeu.com/feed.xml">
+<link rel="stylesheet" href="style.css?v=34">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebPage", "author": {"@type": "Person", "@id": "https://bushuyeu.com/#person", "name": "Pavel Bushuyeu", "url": "https://bushuyeu.com/"}}
+</script>
+<style>
+/* Page-only styles for read-along pages. Built on the tokens in style.css; the light-theme grey is darkened here so small text passes 4.5:1. */
+:root { --ink-3: #707075; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ink-3: #86868b; } }
+:root[data-theme="dark"] { --ink-3: #86868b; }
+.prose a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.chapters { list-style: none; margin: 0; padding: 0; columns: 2 18rem; column-gap: 32px; }
+.chapters li { break-inside: avoid; padding: 5px 0; border-bottom: 1px solid var(--hair-soft); display: flex; gap: 12px; }
+.chapters a { font-variant-numeric: tabular-nums; min-width: 4.2em; }
+.sketch { margin: 0; border: 1px solid var(--hair-soft); border-radius: 12px; padding: 10px; background: #fff; }
+.sketch img { display: block; width: 100%; height: auto; }
+.sketch figcaption { margin-top: 8px; font-size: 0.86rem; line-height: 1.45; color: #5e5e63; }
+.faq details { border-top: 1px solid var(--hair-soft); padding: 12px 0; }
+.faq details:last-child { border-bottom: 1px solid var(--hair-soft); }
+.faq summary { cursor: pointer; font-weight: 600; list-style-position: outside; }
+.faq details p { margin: 8px 0 0; }
+.faq .ref { color: var(--ink-3); font-size: 0.88rem; white-space: nowrap; }
+.terms { display: grid; grid-template-columns: max-content 1fr; gap: 8px 22px; margin: 0; }
+.terms dt { font-weight: 600; }
+.terms dd { margin: 0; color: var(--ink-2); }
+@media (max-width: 640px) { .terms { grid-template-columns: 1fr; } .terms dd { margin-bottom: 8px; } }
+</style>
+<script src="faro.js" async></script>
+<script src="theme.js?v=2" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="topbar">
+      <nav class="eyebrow eyebrow-nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/research">Research</a>
+        <a href="/teaching">Teaching</a>
+        <a href="/product-management">Product management</a>
+        <a href="/services">Services</a>
+      </nav>
+      <button type="button" class="theme-switch" role="switch" aria-checked="false" aria-label="Dark mode" title="Dark mode">
+        <svg class="theme-switch__moon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M13.6 9.9A5.7 5.7 0 0 1 6.1 2.4a5.8 5.8 0 1 0 7.5 7.5z"/></svg>
+        <svg class="theme-switch__sun" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1.3v1.5M8 13.2v1.5M1.3 8h1.5M13.2 8h1.5M3.3 3.3l1 1M11.7 11.7l1 1M3.3 12.7l1-1M11.7 4.3l1-1"/></svg>
+      </button>
+    </div>
+    <h1>π1 read-along</h1>
+    <p class="sub">π1: Action-native pre-training for long-horizon reasoning and dexterous control. Physical Intelligence, Technical report, December 2026.</p>
+    <div class="meta">
+      <span>Paper: <a rel="noopener" target="_blank" href="https://www.pi.website/download/pi1.pdf">π1, Technical report, December 2026</a></span>
+      <span class="tag">read-along</span>
+      <span>Video 1:09:27</span>
+      <a class="pill-link" href="https://youtu.be/VQuKQXGmfrM" rel="noopener" target="_blank" style="gap:7px" aria-label="Watch the read-along on YouTube (opens in a new tab)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="3" width="13" height="10" rx="2.5"/><path d="M6.5 6v4l3.5-2z"/></svg>Watch on YouTube</a>
+      <a class="pill-link" href="/media/read-along-pi1-sketchnote.pdf" download style="gap:7px" aria-label="Download the sketchnote and listening sheet (PDF)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v8m0 0 3.2-3.2M8 10.5 4.8 7.3M3 13.5h10"/></svg>Sketchnote (PDF)</a>
+    </div>
+  </div>
+</header>
+
+<section id="summary">
+  <div class="wrap">
+    <div class="shead">
+      <h2>In short</h2>
+      <p class="eyebrow">Summary</p>
+    </div>
+    <div class="prose">
+      <p>π1 is Physical Intelligence&#x27;s action-native robot foundation model: instead of fine-tuning an existing vision-language model, it starts from the 8-billion-parameter, language-only Qwen3 LLM and trains its own vision encoder, robot actions, future-video prediction and a value expert together, on internet data, egocentric human video and robot data.</p>
+      <p>At inference it reasons at two levels, task-level plans with a text memory every 1 to 2 seconds and motion-level descriptions every 250 milliseconds, and a flow-matching generation expert turns that reasoning into action chunks.</p>
+      <p>On over 300 mostly unseen tasks in 8 unseen environments, its physical task horizon (the task length at which it makes meaningful progress half the time) is 6 minutes 53 seconds, against 39 seconds for π0.7, with 30.6 successes per hour against 9.9.</p>
+    </div>
+  </div>
+</section>
+
+<section id="sketchnote">
+  <div class="wrap">
+    <div class="shead">
+      <h2>Sketchnote</h2>
+      <p class="eyebrow">One-page summary</p>
+    </div>
+    <figure class="sketch">
+      <a href="/media/read-along-pi1-sketchnote.png"><img src="media/read-along-pi1-sketchnote.png" alt="Hand-drawn summary of π1: π1 is Physical Intelligence&#x27;s action-native robot foundation model: instead of fine-tuning an existing vision-language model, it starts from the 8-billion-parameter, language-only Qwen3 LLM and trains its own vision encoder, robot actions, future-video prediction and a value expert together, on internet data, egocentric human video and robot data. At inference it reasons at two levels, task-level plans with a text memory every 1 to 2 seconds and motion-level descriptions every 250 milliseconds, and a flow-matching generation expert turns that reasoning into action chunks. On over 300 mostly unseen tasks in 8 unseen environments, its physical task horizon (the task length at which it makes meaningful progress half the time) is 6 minutes 53 seconds, against 39 seconds for π0.7, with 30.6 successes per hour against 9.9." width="1600" height="1200" loading="lazy"></a>
+      <figcaption>A one-page summary in sketchnote style. Download the <a href="/media/read-along-pi1-sketchnote.pdf" download>PDF</a> (page 1 the sketchnote, page 2 the listening sheet) to annotate it in Concepts or GoodNotes.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="listen">
+  <div class="wrap">
+    <div class="shead">
+      <h2>Listen for</h2>
+      <p class="eyebrow">In class</p>
+    </div>
+    <div class="prose">
+      <p>Keep these in mind while the presenter talks. Tick them on page 2 of the PDF as they come up.</p>
+      <ol>
+        <li>What &quot;action-native&quot; changes: where training starts, and what is trained together</li>
+        <li>How the physical task horizon is defined: teleoperation time, and 50% chance of more than half the steps</li>
+        <li>Which results use fine-tuning (the six tasks of Section 5.2) and which do not (the horizon study, new robots)</li>
+        <li>What each reasoning level decides, and how often it runs</li>
+        <li>What the ablations remove, and why video prediction can help without being used at inference</li>
+      </ol>
+      <h3>Questions worth asking</h3>
+      <ol>
+        <li>The horizon metric borrows from METR&#x27;s study of coding agents. Does task length in teleoperation time capture what makes a robot task hard?</li>
+        <li>The frontier VLMs controlled the robot through a tool-call harness with end-effector setpoints. Is that a test of the models or of the harness?</li>
+        <li>All robot evaluations are run in-house, in environments the authors staged. What would an outside group need to check the 6 min 53 s horizon?</li>
+      </ol>
+      <h3>In class, on an iPad</h3>
+      <ol>
+        <li><b>Before:</b> watch or listen to the read-along (the chapters are below) and skim the questions below.</li>
+        <li><b>Open</b> the sketchnote PDF in Concepts or another note app. Page 1 is the summary drawing, with room to annotate. Page 2 is the listening sheet.</li>
+        <li><b>During the talk:</b> tick each "listen for" item as it comes up, and write one line in each box of the sheet.</li>
+        <li><b>After:</b> mark the one answer below that the talk changed for you, and ask your question.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="shead">
+      <h2>Common questions and misunderstandings</h2>
+      <p class="eyebrow">FAQ</p>
+    </div>
+    <div class="prose faq">
+      <details>
+        <summary>Is π1 trained from scratch?</summary>
+        <p>Partly. The language model starts from the pre-trained, language-only Qwen3 with 8 billion parameters. The vision encoder and the generation expert are trained from scratch, and vision and actions are learned jointly, grounded in language, in a single pre-training run. That is what the paper calls action-native: no step where a finished vision-language model is adapted to robots. <span class="ref">(Sec. 1, Sec. 2, Sec. 3, Sec. 3.1, Sec. 3.3)</span></p>
+      </details>
+      <details>
+        <summary>Does a 6 min 53 s horizon mean π1 works for about 7 minutes?</summary>
+        <p>No. The horizon is a task length, not a running time: each task&#x27;s length is its expert teleoperation time (the geometric mean over successful teleoperated episodes, with repetitions counted once). Section 4 defines the horizon as the length at which π1&#x27;s estimated probability of meaningful progress (completing more than 50% of the task&#x27;s steps) is 50%. Section 5.1 and Figure 7 describe it instead as the length at which π1 achieves 50% task progress, from a fit of task progress against task duration; the paper does not reconcile the two. <span class="ref">(Sec. 4, Sec. 5.1, Fig. 6, Fig. 7)</span></p>
+      </details>
+      <details>
+        <summary>Is π1 10.6 times faster than π0.7?</summary>
+        <p>No. 10.6 times compares task horizons: π1 makes progress on tasks with about 10.6 times as much human work (6 min 53 s against 39 s). Speed shows, together with success, in success throughput: 30.6 successes per hour for π1, 9.9 for π0.7 and 3.3 for π0.5, which the Figure 7 caption calls nearly 3.1 times higher than π0.7. <span class="ref">(Sec. 5.1, Fig. 7)</span></p>
+      </details>
+      <details>
+        <summary>Were the evaluation tasks really unseen?</summary>
+        <p>Mostly, and more so for longer tasks. The 8 environments were not seen in training, and the objects were bought new for the evaluation. The prompts were generated synthetically, and a post-hoc check found semantically similar training prompts for 49% of the shortest quartile of tasks, 21% of the second, 3% (2 of 75) of the third and none of the longest. The paper says it cannot ensure that every prompt is new. <span class="ref">(Sec. 4)</span></p>
+      </details>
+      <details>
+        <summary>Are the espresso, kitting and wire-harness results zero-shot?</summary>
+        <p>No. Section 5.2 fine-tunes π1 in two ways. For groceries, dish preparation and laundry, it is fine-tuned on data for the task family, with the specific task, environment and objects held out. For espresso, kitting and the wire harness, it is fine-tuned on task-specific data and tested in seen environments. <span class="ref">(Sec. 5.2)</span></p>
+      </details>
+      <details>
+        <summary>How did GPT-6.2 Astra and Fable 5.2 control a robot?</summary>
+        <p>Through the open-source inspect-robots harness, with minor additions for mobile robots. A tool call outputs end-effector setpoints, which are interpolated and turned into joint motions by inverse kinematics; the whole episode stays in context, with images trimmed to the last three steps. They reach horizons of 32 and 20 seconds and struggle most with the dexterous parts of tasks, especially in clutter. <span class="ref">(Sec. 5.1)</span></p>
+      </details>
+      <details>
+        <summary>Does π1 generate video when it runs on a robot?</summary>
+        <p>No. Video prediction is a training signal for contact, object dynamics and task progress. An asymmetric attention mask lets the noisy video tokens attend to the actions but not the other way round, so action prediction never depends on future video and video generation is not needed at inference. <span class="ref">(Sec. 3.3, Fig. 3)</span></p>
+      </details>
+      <details>
+        <summary>How is π1&#x27;s advantage conditioning different from π*0.6?</summary>
+        <p>In three ways. The advantage is a continuous quantile q between 0 and 1 instead of a binary indicator; both a value function and a Q-function are learned with a distributional TD loss; and they are learned by a value expert on the same backbone, at the same time as the policy, not in a separate stage. Setting q near 1 extracts near-optimal behavior and q = 0 gives standard behavior cloning; the &quot;no advantage&quot; ablation runs π1 with q = 0 at inference. <span class="ref">(Sec. 3.4, Sec. 5.5)</span></p>
+      </details>
+      <details>
+        <summary>What do the two reasoning levels do?</summary>
+        <p>Task-level reasoning, with a text memory of the plan and the task-relevant objects, runs every 1 to 2 seconds: it describes the scene, checks whether the last subtask is done and picks the next one. Motion-level reasoning runs about every 250 milliseconds: it states the objects&#x27; contact relations, the goal for the next few seconds and the motion of each hand, the base and the torso, and the action expert is conditioned on it. A reasoning-effort token lets the model switch between fast and slow steps. <span class="ref">(Sec. 3.5, Fig. 4)</span></p>
+      </details>
+      <details>
+        <summary>Was π1 trained for new robot bodies?</summary>
+        <p>No, but it transfers zero-shot better than π0.7. In simulation, on eight unseen embodiments, π1 with thinking loses 25% of its seen-platform task progress (a relative drop), against over 90% for π0.7. On two real unseen robots, a Dexmate Vega-1P and a FANUC CRX-30iA, it averages over 90% task progress. These are relatively simple tasks; the paper calls consistent zero-shot transfer in long-horizon, dexterous tasks an open challenge. <span class="ref">(Sec. 5.3, Fig. 12, Fig. 13)</span></p>
+      </details>
+      <details>
+        <summary>Is π1 also a good vision-language model?</summary>
+        <p>For its size, yes, on the paper&#x27;s benchmarks. Over 38 public and 18 in-house benchmarks it ranks third of seven models on the in-house set and fifth, behind all four frontier API models, on the public set; its overall average beats Qwen3.5-9B by 17.7 points and Qwen3.6-27B by 12.0. In Table 2, among 7 API models and 15 embodied VLMs, it is in the top five on all ten benchmarks and first on four, but it trails the frontier Gemini and GPT models on grounding benchmarks such as PartAfford, PIO and RefSpatial. <span class="ref">(Sec. 5.4.1, Fig. 14, Table 2)</span></p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="video">
+  <div class="wrap">
+    <div class="shead">
+      <h2>Chapters</h2>
+      <p class="eyebrow">Video</p>
+    </div>
+    <ol class="chapters">
+      <li><a rel="noopener" target="_blank" href="https://youtu.be/VQuKQXGmfrM?t=0">0:00</a><span>Abstract</span></li>
+      <li><a rel="noopener" target="_blank" href="https://youtu.be/VQuKQXGmfrM?t=83">1:23</a><span>1. Introduction</span></li>
+      <li><a rel="noopener" target="_blank" href="https://youtu.be/VQuKQXGmfrM?t=491">8:11</a><span>2. Related Work</span></li>
+      <li><a rel="noopener" target="_blank" href="https://youtu.be/VQuKQXGmfrM?t=845">14:05</a><span>3. The π1 Model</span></li>
+      <li><a rel="noopener" target="_blank" href="https://youtu.be/VQuKQXGmfrM?t=1737">28:57</a><span>4. Evaluating Long-Horizon Robot Task Performance</span></li>
+      <li><a rel="noopener" target="_blank" href="https://youtu.be/VQuKQXGmfrM?t=2050">34:10</a><span>5. Experiments</span></li>
+      <li><a rel="noopener" target="_blank" href="https://youtu.be/VQuKQXGmfrM?t=4077">1:07:57</a><span>6. Discussion</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="terms">
+  <div class="wrap">
+    <div class="shead">
+      <h2>Key terms</h2>
+      <p class="eyebrow">Glossary</p>
+    </div>
+    <div class="prose">
+      <dl class="terms">
+        <dt>Action-native pre-training</dt><dd>Learning vision and robot actions together in one pre-training run, from scratch or from a text-only LLM (π1 uses Qwen3), not adding actions to a finished VLM.</dd>
+        <dt>Physical task horizon</dt><dd>The task length, in expert teleoperation time, at which a policy reaches 50% progress (Sec. 4: a 50% chance of completing more than half the steps).</dd>
+        <dt>Success throughput</dt><dd>Successful tasks per hour of wall-clock time: it rewards both success and speed.</dd>
+        <dt>Flow matching</dt><dd>Generating continuous outputs by learning to move noise toward data; used here for action chunks and video latents.</dd>
+        <dt>Action chunk</dt><dd>A short sequence of future robot actions (T steps of d dimensions) generated together.</dd>
+        <dt>Advantage conditioning</dt><dd>Giving the policy a quantile q (0 to 1) of how good an action is: in training it labels imperfect data; at run time, q near 1 asks for near-optimal actions.</dd>
+        <dt>Knowledge Insulation</dt><dd>Training an expert on the backbone&#x27;s KV cache without letting its gradients change the backbone.</dd>
+        <dt>Zero-shot embodiment transfer</dt><dd>Running on a robot body never seen in training, with no new data for it.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="links">
+  <div class="wrap">
+    <div class="shead">
+      <h2>Related</h2>
+      <p class="eyebrow">Links</p>
+    </div>
+    <div class="prose">
+      <ul>
+        <li><a rel="noopener" target="_blank" href="https://youtu.be/VQuKQXGmfrM">Read-along video on YouTube</a></li>
+        <li><a rel="noopener" target="_blank" href="https://www.pi.website/blog/pi1">π1 blog post (Physical Intelligence)</a></li>
+        <li><a href="/review-pi05">π0.5: a VLA with open-world generalization (review)</a></li>
+        <li><a href="/read-along-fast">FAST read-along</a></li>
+        <li><a href="/review-fast-lineage">Where FAST came from, and what it led to</a></li>
+      </ul>
+      <p class="note"><b>How this page was made.</b> The video is an AI narration (Breeze TTS 2) of the full paper with the text on screen. The summary, questions and sketchnote were drafted with an AI assistant from the paper's text and checked against it; the references in brackets point to the paper. Paper license: no license stated (copyright Physical Intelligence). The sketchnote is an original drawing, not a copy of the paper's figures.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="backlink"><a href="/paper-review">← All paper reviews</a></p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-cols">
+      <img class="footer-portrait" src="media/portrait.jpg" alt="Portrait of Pavel Bushuyeu" width="640" height="640" loading="lazy">
+      <nav aria-label="Site">
+        <h2 class="footer-h">Site</h2>
+        <ul>
+          <li><a href="/research">Research</a></li>
+          <li><a href="/teaching">Teaching</a></li>
+          <li><a href="/product-management">Product management</a></li>
+          <li><a href="/services">Services</a></li>
+          <li><a href="/projects">Projects</a></li>
+          <li><a href="/paper-review">Paper review</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Profiles">
+        <h2 class="footer-h">Elsewhere</h2>
+        <ul>
+          <li><a rel="noopener" target="_blank" href="https://linkedin.com/in/bushuyeu/">LinkedIn</a></li>
+          <li><a rel="noopener" target="_blank" href="https://github.com/bushuyeu">GitHub</a></li>
+          <li><a rel="noopener" target="_blank" href="https://huggingface.co/bushuyeu">Hugging Face</a></li>
+          <li><a rel="noopener" target="_blank" href="https://scholar.google.com/citations?user=ub3osgUAAAAJ">Google Scholar</a></li>
+          <li><a rel="noopener" target="_blank" href="https://orcid.org/0009-0009-7183-6714">ORCID</a></li>
+          <li><a rel="noopener" target="_blank" href="https://openreview.net/profile?id=~Pavel_Bushuyeu1">OpenReview</a></li>
+          <li><a rel="noopener" target="_blank" href="https://www.semanticscholar.org/author/2405429742">Semantic Scholar</a></li>
+          <li><a rel="noopener" target="_blank" href="https://www.researchgate.net/profile/Pavel-Bushuyeu">ResearchGate</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-h">Contact</h2>
+        <ul>
+          <li><a href="mailto:pavelbushuyeu@gmail.com">pavelbushuyeu@gmail.com</a></li>
+          <li><a rel="noopener" target="_blank" href="https://calendar.app.google/aTs1mDgEEfqNLnNf6">Schedule a call</a></li>
+          <li><a href="https://follow.it/pavel-bushuyeu-news" rel="noopener" target="_blank">Subscribe to updates</a></li>
+          <li><a href="/feed.xml">RSS feed</a></li>
+          <li><a href="Pavel-Bushuyeu-CV.pdf" download>Download Resume</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-base">© 2026 Pavel Bushuyeu</p>
+  </div>
+</footer>
+
+</body>
+</html>
