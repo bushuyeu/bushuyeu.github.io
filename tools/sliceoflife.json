@@ -1,5 +1,5 @@
 {
- "about": "Source of /sliceoflife: albums by trip, event and month (issue #281). Edit this file, then run: python3 tools/sliceoflife_build.py",
+ "about": "Source of /sliceoflife: albums by trip, event and month (issue #281). Each photo: file, size, date (year-month only), n (order across all photos, 1 = newest; new photos can leave it out and keep their place in the list), place, optional alt and credit. Edit this file, then run: python3 tools/sliceoflife_build.py",
  "legacy_order": [
   "sliceoflife/54.jpg",
   "sliceoflife/12.jpg",
@@ -189,25 +189,28 @@
      "file": "sliceoflife/242.jpg",
      "w": 1600,
      "h": 1066,
-     "date": "2026-12-03",
+     "date": "2026-12",
      "place": "Honolulu",
-     "alt": "A mural in Honolulu, December 2026"
+     "alt": "A mural in Honolulu, December 2026",
+     "n": 1
     },
     {
      "file": "sliceoflife/241.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2026-12-01T11:42:19",
+     "date": "2026-12",
      "place": "Honolulu",
-     "alt": "A café with holiday decorations in Honolulu, December 2026"
+     "alt": "A café with holiday decorations in Honolulu, December 2026",
+     "n": 2
     },
     {
      "file": "sliceoflife/240.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2026-12-01T09:52:47",
+     "date": "2026-12",
      "place": "Honolulu",
-     "alt": "Breakfast on a lanai in Honolulu, December 2026"
+     "alt": "Breakfast on a lanai in Honolulu, December 2026",
+     "n": 3
     }
    ]
   },
@@ -222,99 +225,113 @@
      "file": "sliceoflife/176.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2026-10-26T16:32:00",
-     "place": "New York"
+     "date": "2026-10",
+     "place": "New York",
+     "n": 23
     },
     {
      "file": "sliceoflife/41.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2026-10-25T17:48:55",
-     "place": "New York"
+     "date": "2026-10",
+     "place": "New York",
+     "n": 24
     },
     {
      "file": "sliceoflife/177.jpg",
      "w": 1600,
      "h": 1200,
-     "date": "2026-10-25T11:53:33",
-     "place": "New York"
+     "date": "2026-10",
+     "place": "New York",
+     "n": 25
     },
     {
      "file": "sliceoflife/57.jpg",
      "w": 1600,
      "h": 1200,
-     "date": "2026-10-25T10:17:10",
-     "place": "Jersey City"
+     "date": "2026-10",
+     "place": "Jersey City",
+     "n": 26
     },
     {
      "file": "sliceoflife/178.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2026-10-25T06:55:03",
-     "place": "New York"
+     "date": "2026-10",
+     "place": "New York",
+     "n": 27
     },
     {
      "file": "sliceoflife/179.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2026-10-25T06:55:03",
-     "place": "New York"
+     "date": "2026-10",
+     "place": "New York",
+     "n": 28
     },
     {
      "file": "sliceoflife/180.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2026-10-25T06:55:02",
-     "place": "New York"
+     "date": "2026-10",
+     "place": "New York",
+     "n": 29
     },
     {
      "file": "sliceoflife/181.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2026-10-25T06:54:58",
-     "place": "New York"
+     "date": "2026-10",
+     "place": "New York",
+     "n": 30
     },
     {
      "file": "sliceoflife/182.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2026-10-25T06:18:43",
-     "place": "New York"
+     "date": "2026-10",
+     "place": "New York",
+     "n": 31
     },
     {
      "file": "sliceoflife/56.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2026-10-24T12:39:25",
-     "place": "Piermont, New York"
+     "date": "2026-10",
+     "place": "Piermont, New York",
+     "n": 32
     },
     {
      "file": "sliceoflife/183.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2026-10-24T06:16:00",
-     "place": "the Palisades, New York"
+     "date": "2026-10",
+     "place": "the Palisades, New York",
+     "n": 33
     },
     {
      "file": "sliceoflife/184.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2026-10-24T04:30:12",
-     "place": "the Palisades, New Jersey"
+     "date": "2026-10",
+     "place": "the Palisades, New Jersey",
+     "n": 34
     },
     {
      "file": "sliceoflife/22.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2026-10-22T22:40:44",
-     "place": "New York"
+     "date": "2026-10",
+     "place": "New York",
+     "n": 35
     },
     {
      "file": "sliceoflife/20.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2026-10-22T22:16:46",
-     "place": "New York"
+     "date": "2026-10",
+     "place": "New York",
+     "n": 36
     }
    ]
   },
@@ -329,43 +346,49 @@
      "file": "sliceoflife/19.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2026-07-13T14:53:46",
-     "place": "Kyoto"
+     "date": "2026-07",
+     "place": "Kyoto",
+     "n": 44
     },
     {
      "file": "sliceoflife/03.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2026-07-13T08:42:46",
-     "place": "Kyoto"
+     "date": "2026-07",
+     "place": "Kyoto",
+     "n": 45
     },
     {
      "file": "sliceoflife/52.jpg",
      "w": 1381,
      "h": 1600,
-     "date": "2026-07-11T11:33:28",
-     "place": "Seoul"
+     "date": "2026-07",
+     "place": "Seoul",
+     "n": 46
     },
     {
      "file": "sliceoflife/51.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2026-07-11T10:32:02",
-     "place": "Seoul"
+     "date": "2026-07",
+     "place": "Seoul",
+     "n": 47
     },
     {
      "file": "sliceoflife/18.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2026-07-10T13:02:33",
-     "place": "Seoul"
+     "date": "2026-07",
+     "place": "Seoul",
+     "n": 48
     },
     {
      "file": "sliceoflife/63.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2026-07-09T14:40:50",
-     "place": "Seoul"
+     "date": "2026-07",
+     "place": "Seoul",
+     "n": 49
     }
    ]
   },
@@ -380,15 +403,17 @@
      "file": "sliceoflife/05.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2026-02-14T12:20:23",
-     "place": "Maui"
+     "date": "2026-02",
+     "place": "Maui",
+     "n": 52
     },
     {
      "file": "sliceoflife/08.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2026-02-14T09:32:25",
-     "place": "Maui"
+     "date": "2026-02",
+     "place": "Maui",
+     "n": 53
     }
    ]
   },
@@ -403,16 +428,18 @@
      "file": "sliceoflife/126.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2026-01-04T16:25:16",
-     "place": "Istanbul"
+     "date": "2026-01",
+     "place": "Istanbul",
+     "n": 55
     },
     {
      "file": "sliceoflife/125.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2025-12-31T12:46:57",
+     "date": "2025-12",
      "place": "Istanbul",
-     "alt": "A glass of tea in Istanbul, December 2025"
+     "alt": "A glass of tea in Istanbul, December 2025",
+     "n": 56
     }
    ]
   },
@@ -427,23 +454,26 @@
      "file": "sliceoflife/161.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2025-12-05T16:27:43",
-     "place": "San Diego"
+     "date": "2025-12",
+     "place": "San Diego",
+     "n": 57
     },
     {
      "file": "sliceoflife/124.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2025-12-05T14:32:24",
+     "date": "2025-12",
      "place": "San Diego",
-     "alt": "NeurIPS 2025 pin in San Diego, December 2025"
+     "alt": "NeurIPS 2025 pin in San Diego, December 2025",
+     "n": 58
     },
     {
      "file": "sliceoflife/15.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2025-12-03T18:11:11",
-     "place": "San Diego"
+     "date": "2025-12",
+     "place": "San Diego",
+     "n": 59
     }
    ]
   },
@@ -458,15 +488,17 @@
      "file": "sliceoflife/47.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2025-06-26T14:43:36",
-     "place": "Yosemite National Park"
+     "date": "2025-06",
+     "place": "Yosemite National Park",
+     "n": 72
     },
     {
      "file": "sliceoflife/46.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2025-06-04T10:49:36",
-     "place": "Sequoia National Park"
+     "date": "2025-06",
+     "place": "Sequoia National Park",
+     "n": 73
     }
    ]
   },
@@ -481,15 +513,17 @@
      "file": "sliceoflife/68.jpg",
      "w": 960,
      "h": 1280,
-     "date": "2025-02-09T14:16:00",
-     "place": "Konstanz, Germany"
+     "date": "2025-02",
+     "place": "Konstanz, Germany",
+     "n": 75
     },
     {
      "file": "sliceoflife/199.jpg",
      "w": 1179,
      "h": 1568,
-     "date": "2025-01-19T11:11:18",
-     "place": "Heilbronn, Germany"
+     "date": "2025-01",
+     "place": "Heilbronn, Germany",
+     "n": 76
     }
    ]
   },
@@ -504,16 +538,18 @@
      "file": "sliceoflife/218.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2023-08-01T22:59:19",
-     "place": "Baltimore"
+     "date": "2023-08",
+     "place": "Baltimore",
+     "n": 91
     },
     {
      "file": "sliceoflife/219.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2023-08-01T22:59:18",
+     "date": "2023-08",
      "place": "Baltimore",
-     "alt": "Photo by Pavel Bushuyeu: a friend at a café table at night"
+     "alt": "Photo by Pavel Bushuyeu: a friend at a café table at night",
+     "n": 92
     }
    ]
   },
@@ -528,24 +564,27 @@
      "file": "sliceoflife/223.jpg",
      "w": 1179,
      "h": 880,
-     "date": "2023-07-26T20:15:00",
+     "date": "2023-07",
      "place": "Taos, New Mexico",
-     "alt": "Café interior with stools and a red wreath"
+     "alt": "Café interior with stools and a red wreath",
+     "n": 93
     },
     {
      "file": "sliceoflife/194.mp4",
      "w": 720,
      "h": 1316,
      "poster": "sliceoflife/194-poster.jpg",
-     "date": "2023-07-19",
-     "place": "Los Angeles"
+     "date": "2023-07",
+     "place": "Los Angeles",
+     "n": 94
     },
     {
      "file": "sliceoflife/222.jpg",
      "w": 1179,
      "h": 1340,
-     "date": "2023-07-14T15:00:00",
-     "place": "Los Angeles"
+     "date": "2023-07",
+     "place": "Los Angeles",
+     "n": 95
     }
    ]
   },
@@ -560,85 +599,97 @@
      "file": "sliceoflife/80.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2023-05-12T15:51:25",
-     "place": "Kāneʻohe, Oʻahu"
+     "date": "2023-05",
+     "place": "Kāneʻohe, Oʻahu",
+     "n": 96
     },
     {
      "file": "sliceoflife/232.jpg",
      "w": 1179,
      "h": 762,
-     "date": "2023-05-08T18:45:00",
-     "place": "Haleʻiwa, Oʻahu"
+     "date": "2023-05",
+     "place": "Haleʻiwa, Oʻahu",
+     "n": 97
     },
     {
      "file": "sliceoflife/231.jpg",
      "w": 960,
      "h": 1280,
-     "date": "2023-05-07T18:00:00",
-     "place": "Oʻahu"
+     "date": "2023-05",
+     "place": "Oʻahu",
+     "n": 98
     },
     {
      "file": "sliceoflife/82.jpg",
      "w": 1600,
      "h": 1067,
-     "date": "2023-05-02T20:09:17",
-     "place": "Oʻahu"
+     "date": "2023-05",
+     "place": "Oʻahu",
+     "n": 99
     },
     {
      "file": "sliceoflife/83.jpg",
      "w": 1600,
      "h": 1067,
-     "date": "2023-05-02T15:41:38",
-     "place": "Oʻahu"
+     "date": "2023-05",
+     "place": "Oʻahu",
+     "n": 100
     },
     {
      "file": "sliceoflife/116.jpg",
      "w": 1600,
      "h": 1067,
-     "date": "2023-05-02T13:02:52",
-     "place": "Oʻahu"
+     "date": "2023-05",
+     "place": "Oʻahu",
+     "n": 101
     },
     {
      "file": "sliceoflife/36.jpg",
      "w": 1600,
      "h": 1067,
-     "date": "2023-05-02T13:02:50",
-     "place": "Oʻahu"
+     "date": "2023-05",
+     "place": "Oʻahu",
+     "n": 102
     },
     {
      "file": "sliceoflife/35.jpg",
      "w": 1600,
      "h": 1067,
-     "date": "2023-05-02T12:52:37",
-     "place": "Oʻahu"
+     "date": "2023-05",
+     "place": "Oʻahu",
+     "n": 103
     },
     {
      "file": "sliceoflife/117.jpg",
      "w": 1600,
      "h": 1067,
-     "date": "2023-05-02T12:47:17",
-     "place": "Oʻahu"
+     "date": "2023-05",
+     "place": "Oʻahu",
+     "n": 104
     },
     {
      "file": "sliceoflife/84.jpg",
      "w": 1042,
      "h": 1600,
-     "date": "2023-05-01T07:33:31",
-     "place": "Oʻahu"
+     "date": "2023-05",
+     "place": "Oʻahu",
+     "n": 105
     },
     {
      "file": "sliceoflife/48.jpg",
      "w": 847,
      "h": 1600,
-     "date": "2023-05-01T07:29:27",
-     "place": "Oʻahu"
+     "date": "2023-05",
+     "place": "Oʻahu",
+     "n": 106
     },
     {
      "file": "sliceoflife/43.jpg",
      "w": 1600,
      "h": 1067,
-     "date": "2023-05-01T07:07:21",
-     "place": "Oʻahu"
+     "date": "2023-05",
+     "place": "Oʻahu",
+     "n": 107
     },
     {
      "file": "sliceoflife/203.mp4",
@@ -646,14 +697,16 @@
      "h": 1920,
      "poster": "sliceoflife/203-poster.jpg",
      "date": "2023-05",
-     "place": "Oʻahu"
+     "place": "Oʻahu",
+     "n": 108
     },
     {
      "file": "sliceoflife/31.jpg",
      "w": 1280,
      "h": 1600,
-     "date": "2023-04-28T09:28:33",
-     "place": "Kualoa, Oʻahu"
+     "date": "2023-04",
+     "place": "Kualoa, Oʻahu",
+     "n": 109
     }
    ]
   },
@@ -668,22 +721,25 @@
      "file": "sliceoflife/25.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2023-04-15T12:32:53",
-     "place": "Annapolis"
+     "date": "2023-04",
+     "place": "Annapolis",
+     "n": 110
     },
     {
      "file": "sliceoflife/134.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2023-04-15T11:35:22",
-     "place": "Annapolis"
+     "date": "2023-04",
+     "place": "Annapolis",
+     "n": 111
     },
     {
      "file": "sliceoflife/217.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2023-04-15T02:04:52",
-     "place": "Baltimore"
+     "date": "2023-04",
+     "place": "Baltimore",
+     "n": 112
     }
    ]
   },
@@ -698,177 +754,202 @@
      "file": "sliceoflife/212.jpg",
      "w": 1439,
      "h": 1600,
-     "date": "2023-03-20T16:26:21",
-     "place": "Alaska"
+     "date": "2023-03",
+     "place": "Alaska",
+     "n": 113
     },
     {
      "file": "sliceoflife/120.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2023-03-20T16:17:30",
-     "place": "Alaska"
+     "date": "2023-03",
+     "place": "Alaska",
+     "n": 114
     },
     {
      "file": "sliceoflife/90.jpg",
      "w": 1067,
      "h": 1600,
-     "date": "2023-03-20T15:10:53",
-     "place": "Alaska"
+     "date": "2023-03",
+     "place": "Alaska",
+     "n": 115
     },
     {
      "file": "sliceoflife/118.jpg",
      "w": 1067,
      "h": 1600,
-     "date": "2023-03-20T15:10:53",
-     "place": "Alaska"
+     "date": "2023-03",
+     "place": "Alaska",
+     "n": 116
     },
     {
      "file": "sliceoflife/119.jpg",
      "w": 1067,
      "h": 1600,
-     "date": "2023-03-20T15:10:50",
-     "place": "Alaska"
+     "date": "2023-03",
+     "place": "Alaska",
+     "n": 117
     },
     {
      "file": "sliceoflife/38.jpg",
      "w": 1067,
      "h": 1600,
-     "date": "2023-03-20T15:08:29",
-     "place": "Alaska"
+     "date": "2023-03",
+     "place": "Alaska",
+     "n": 118
     },
     {
      "file": "sliceoflife/58.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2023-03-20T13:09:35",
-     "place": "Girdwood, Alaska"
+     "date": "2023-03",
+     "place": "Girdwood, Alaska",
+     "n": 119
     },
     {
      "file": "sliceoflife/121.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2023-03-19T16:10:07",
-     "place": "Alaska"
+     "date": "2023-03",
+     "place": "Alaska",
+     "n": 120
     },
     {
      "file": "sliceoflife/39.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2023-03-19T16:10:03",
-     "place": "Alaska"
+     "date": "2023-03",
+     "place": "Alaska",
+     "n": 121
     },
     {
      "file": "sliceoflife/211.jpg",
      "w": 1600,
      "h": 1067,
-     "date": "2023-03-18T12:22:43",
-     "place": "Alaska"
+     "date": "2023-03",
+     "place": "Alaska",
+     "n": 122
     },
     {
      "file": "sliceoflife/37.jpg",
      "w": 1600,
      "h": 1067,
-     "date": "2023-03-17T14:53:49",
-     "place": "Alaska"
+     "date": "2023-03",
+     "place": "Alaska",
+     "n": 123
     },
     {
      "file": "sliceoflife/26.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2023-03-17T14:53:00",
-     "place": "Alaska"
+     "date": "2023-03",
+     "place": "Alaska",
+     "n": 124
     },
     {
      "file": "sliceoflife/213.jpg",
      "w": 1151,
      "h": 1600,
-     "date": "2023-03-16T15:05:42",
-     "place": "Eagle River, Alaska"
+     "date": "2023-03",
+     "place": "Eagle River, Alaska",
+     "n": 125
     },
     {
      "file": "sliceoflife/40.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2023-03-16T14:32:34",
-     "place": "Eagle River, Alaska"
+     "date": "2023-03",
+     "place": "Eagle River, Alaska",
+     "n": 126
     },
     {
      "file": "sliceoflife/91.jpg",
      "w": 1600,
      "h": 1067,
-     "date": "2023-03-16T12:59:45",
-     "place": "Eagle River, Alaska"
+     "date": "2023-03",
+     "place": "Eagle River, Alaska",
+     "n": 127
     },
     {
      "file": "sliceoflife/215.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2023-03-16T08:50:41",
-     "place": "Eagle River, Alaska"
+     "date": "2023-03",
+     "place": "Eagle River, Alaska",
+     "n": 128
     },
     {
      "file": "sliceoflife/195.mp4",
      "w": 540,
      "h": 720,
      "poster": "sliceoflife/195-poster.jpg",
-     "date": "2023-03-16",
-     "place": "Eagle River, Alaska"
+     "date": "2023-03",
+     "place": "Eagle River, Alaska",
+     "n": 129
     },
     {
      "file": "sliceoflife/77.jpg",
      "w": 1280,
      "h": 853,
-     "date": "2023-03-16",
-     "place": "Eagle River, Alaska"
+     "date": "2023-03",
+     "place": "Eagle River, Alaska",
+     "n": 130
     },
     {
      "file": "sliceoflife/196.jpg",
      "w": 1067,
      "h": 1600,
-     "date": "2023-03-15T14:59:43",
-     "place": "Alaska"
+     "date": "2023-03",
+     "place": "Alaska",
+     "n": 131
     },
     {
      "file": "sliceoflife/131.jpg",
      "w": 1600,
      "h": 1067,
-     "date": "2023-03-15T14:21:14",
-     "place": "Alaska"
+     "date": "2023-03",
+     "place": "Alaska",
+     "n": 132
     },
     {
      "file": "sliceoflife/214.jpg",
      "w": 1600,
      "h": 1200,
-     "date": "2023-03-15T08:48:40",
-     "place": "Chena Hot Springs, Alaska"
+     "date": "2023-03",
+     "place": "Chena Hot Springs, Alaska",
+     "n": 133
     },
     {
      "file": "sliceoflife/28.jpg",
      "w": 1156,
      "h": 1600,
-     "date": "2023-03-14T22:03:51",
-     "place": "Chena Hot Springs, Alaska"
+     "date": "2023-03",
+     "place": "Chena Hot Springs, Alaska",
+     "n": 134
     },
     {
      "file": "sliceoflife/92.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2023-03-14T19:33:23",
-     "place": "Fairbanks, Alaska"
+     "date": "2023-03",
+     "place": "Fairbanks, Alaska",
+     "n": 135
     },
     {
      "file": "sliceoflife/85.jpg",
      "w": 960,
      "h": 1280,
      "date": "2023-03",
-     "place": "Alaska"
+     "place": "Alaska",
+     "n": 137
     },
     {
      "file": "sliceoflife/87.jpg",
      "w": 1280,
      "h": 855,
      "date": "2023-03",
-     "place": "Alaska"
+     "place": "Alaska",
+     "n": 138
     },
     {
      "file": "sliceoflife/88.jpg",
@@ -876,14 +957,16 @@
      "h": 853,
      "date": "2023-03",
      "place": "Alaska",
-     "alt": "Drone view of a glacier in Alaska, March 2023"
+     "alt": "Drone view of a glacier in Alaska, March 2023",
+     "n": 139
     },
     {
      "file": "sliceoflife/89.jpg",
      "w": 720,
      "h": 1280,
      "date": "2023-03",
-     "place": "Alaska"
+     "place": "Alaska",
+     "n": 140
     },
     {
      "file": "sliceoflife/193.mp4",
@@ -891,7 +974,8 @@
      "h": 1280,
      "poster": "sliceoflife/193-poster.jpg",
      "date": "2023-03",
-     "place": "Alaska"
+     "place": "Alaska",
+     "n": 141
     }
    ]
   },
@@ -906,15 +990,17 @@
      "file": "sliceoflife/229.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2022-09-01T16:26:46",
-     "place": "Florence"
+     "date": "2022-09",
+     "place": "Florence",
+     "n": 157
     },
     {
      "file": "sliceoflife/32.jpg",
      "w": 1600,
      "h": 1067,
-     "date": "2022-08-21T11:39:07",
-     "place": "the Tatra Mountains, Poland"
+     "date": "2022-08",
+     "place": "the Tatra Mountains, Poland",
+     "n": 158
     }
    ]
   },
@@ -929,36 +1015,41 @@
      "file": "sliceoflife/227.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2022-08-13T00:02:18",
-     "place": "Baltimore"
+     "date": "2022-08",
+     "place": "Baltimore",
+     "n": 159
     },
     {
      "file": "sliceoflife/228.jpg",
      "w": 738,
      "h": 1600,
-     "date": "2022-08-11T21:08:30",
-     "place": "Baltimore"
+     "date": "2022-08",
+     "place": "Baltimore",
+     "n": 160
     },
     {
      "file": "sliceoflife/102.jpg",
      "w": 960,
      "h": 1280,
-     "date": "2022-08-05T19:28:08",
-     "place": "Baltimore"
+     "date": "2022-08",
+     "place": "Baltimore",
+     "n": 161
     },
     {
      "file": "sliceoflife/103.jpg",
      "w": 960,
      "h": 1280,
-     "date": "2022-08-05T19:28:03",
-     "place": "Baltimore"
+     "date": "2022-08",
+     "place": "Baltimore",
+     "n": 162
     },
     {
      "file": "sliceoflife/76.jpg",
      "w": 960,
      "h": 1280,
      "date": "2022-08",
-     "place": "Baltimore"
+     "place": "Baltimore",
+     "n": 165
     }
    ]
   },
@@ -973,30 +1064,34 @@
      "file": "sliceoflife/226.jpg",
      "w": 900,
      "h": 1600,
-     "date": "2022-08-03T18:51:03",
+     "date": "2022-08",
      "place": "Mexico City",
-     "alt": "Pavel Bushuyeu on a flight from Mexico City, August 2022"
+     "alt": "Pavel Bushuyeu on a flight from Mexico City, August 2022",
+     "n": 163
     },
     {
      "file": "sliceoflife/79.jpg",
      "w": 720,
      "h": 1280,
-     "date": "2022-08-02",
-     "place": "Mexico City"
+     "date": "2022-08",
+     "place": "Mexico City",
+     "n": 164
     },
     {
      "file": "sliceoflife/225.jpg",
      "w": 1600,
      "h": 1067,
-     "date": "2022-07-22T15:16:51",
-     "place": "Mexico City"
+     "date": "2022-07",
+     "place": "Mexico City",
+     "n": 166
     },
     {
      "file": "sliceoflife/224.jpg",
      "w": 1600,
      "h": 1067,
-     "date": "2022-07-21T21:30:00",
-     "place": "Mexico City"
+     "date": "2022-07",
+     "place": "Mexico City",
+     "n": 167
     }
    ]
   },
@@ -1011,29 +1106,33 @@
      "file": "sliceoflife/12.jpg",
      "w": 1600,
      "h": 1200,
-     "date": "2026-11-26T16:06:57",
-     "place": "Hawaiʻi Kai, Oʻahu"
+     "date": "2026-11",
+     "place": "Hawaiʻi Kai, Oʻahu",
+     "n": 5
     },
     {
      "file": "sliceoflife/55.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2026-11-26T16:01:55",
-     "place": "Hawaiʻi Kai, Oʻahu"
+     "date": "2026-11",
+     "place": "Hawaiʻi Kai, Oʻahu",
+     "n": 6
     },
     {
      "file": "sliceoflife/168.jpg",
      "w": 1600,
      "h": 1200,
-     "date": "2026-11-26T15:51:44",
-     "place": "Hawaiʻi Kai, Oʻahu"
+     "date": "2026-11",
+     "place": "Hawaiʻi Kai, Oʻahu",
+     "n": 7
     },
     {
      "file": "sliceoflife/169.jpg",
      "w": 1600,
      "h": 1200,
-     "date": "2026-11-26T15:50:06",
-     "place": "Hawaiʻi Kai, Oʻahu"
+     "date": "2026-11",
+     "place": "Hawaiʻi Kai, Oʻahu",
+     "n": 8
     }
    ]
   },
@@ -1050,7 +1149,8 @@
      "h": 905,
      "date": "2026-11",
      "place": "Kailua, Oʻahu",
-     "alt": "Group photo from a hike on the Lanikai Pillbox trail, Oʻahu, with the Mokulua islands behind"
+     "alt": "Group photo from a hike on the Lanikai Pillbox trail, Oʻahu, with the Mokulua islands behind",
+     "n": 19
     },
     {
      "file": "sliceoflife/236.jpg",
@@ -1058,7 +1158,8 @@
      "h": 905,
      "date": "2026-11",
      "place": "Kailua, Oʻahu",
-     "alt": "Hikers on the Lanikai Pillbox ridge trail, Oʻahu"
+     "alt": "Hikers on the Lanikai Pillbox ridge trail, Oʻahu",
+     "n": 20
     },
     {
      "file": "sliceoflife/237.jpg",
@@ -1066,7 +1167,8 @@
      "h": 905,
      "date": "2026-11",
      "place": "Kailua, Oʻahu",
-     "alt": "Three hikers laughing with a border collie above Lanikai, the Mokulua islands behind"
+     "alt": "Three hikers laughing with a border collie above Lanikai, the Mokulua islands behind",
+     "n": 21
     },
     {
      "file": "sliceoflife/238.jpg",
@@ -1074,7 +1176,8 @@
      "h": 905,
      "date": "2026-11",
      "place": "Kailua, Oʻahu",
-     "alt": "Hikers climbing the Lanikai Pillbox ridge, and a border collie at the pillbox"
+     "alt": "Hikers climbing the Lanikai Pillbox ridge, and a border collie at the pillbox",
+     "n": 22
     }
    ]
   },
@@ -1089,15 +1192,17 @@
      "file": "sliceoflife/45.jpg",
      "w": 1600,
      "h": 1200,
-     "date": "2026-11-04T18:15:42",
-     "place": "Hawaiʻi Kai, Oʻahu"
+     "date": "2026-11",
+     "place": "Hawaiʻi Kai, Oʻahu",
+     "n": 17
     },
     {
      "file": "sliceoflife/175.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2026-11-04T18:15:37",
-     "place": "Hawaiʻi Kai, Oʻahu"
+     "date": "2026-11",
+     "place": "Hawaiʻi Kai, Oʻahu",
+     "n": 18
     }
    ]
   },
@@ -1115,24 +1220,27 @@
      "poster": "race-2026-poster.jpg",
      "credit": "Video: clip from the Ocean Paddler / Zone Media TV live stream, HCRA State Championship Regatta, 1 August 2026",
      "credit_href": "https://youtu.be/pU6GxZ3QLG4",
-     "date": "2026-08-01",
+     "date": "2026-08",
      "place": "Keʻehi Lagoon, Honolulu",
-     "alt": "Race video from the 2026 HCRA State Championship Regatta, Mixed Novice B"
+     "alt": "Race video from the 2026 HCRA State Championship Regatta, Mixed Novice B",
+     "n": 41
     },
     {
      "file": "sliceoflife/187.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2026-07-19T11:58:38",
+     "date": "2026-07",
      "place": "Keʻehi Lagoon, Honolulu",
-     "alt": "OHCRA Championships medal, Keʻehi Lagoon, Honolulu, July 2026"
+     "alt": "OHCRA Championships medal, Keʻehi Lagoon, Honolulu, July 2026",
+     "n": 42
     },
     {
      "file": "sliceoflife/127.jpg",
      "w": 1600,
      "h": 1200,
-     "date": "2026-07-19T11:42:46",
-     "place": "Keʻehi Lagoon, Honolulu"
+     "date": "2026-07",
+     "place": "Keʻehi Lagoon, Honolulu",
+     "n": 43
     }
    ]
   },
@@ -1147,15 +1255,17 @@
      "file": "sliceoflife/160.jpg",
      "w": 1600,
      "h": 929,
-     "date": "2025-11-19T12:05:00",
-     "place": "Honolulu"
+     "date": "2025-11",
+     "place": "Honolulu",
+     "n": 61
     },
     {
      "file": "sliceoflife/61.jpg",
      "w": 676,
      "h": 381,
-     "date": "2025-11-19T12:02:11",
-     "place": "Honolulu"
+     "date": "2025-11",
+     "place": "Honolulu",
+     "n": 62
     }
    ]
   },
@@ -1170,15 +1280,17 @@
      "file": "sliceoflife/162.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2025-09-28T10:19:48",
-     "place": "Kaʻaʻawa, Oʻahu"
+     "date": "2025-09",
+     "place": "Kaʻaʻawa, Oʻahu",
+     "n": 68
     },
     {
      "file": "sliceoflife/06.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2025-09-28T07:52:30",
-     "place": "Makapuʻu, Oʻahu"
+     "date": "2025-09",
+     "place": "Makapuʻu, Oʻahu",
+     "n": 69
     }
    ]
   },
@@ -1193,15 +1305,17 @@
      "file": "sliceoflife/14.jpg",
      "w": 1067,
      "h": 1600,
-     "date": "2024-05-09T18:12:17",
-     "place": "Baltimore"
+     "date": "2024-05",
+     "place": "Baltimore",
+     "n": 86
     },
     {
      "file": "sliceoflife/109.jpg",
      "w": 1066,
      "h": 1600,
-     "date": "2024-05-09",
-     "place": "Baltimore"
+     "date": "2024-05",
+     "place": "Baltimore",
+     "n": 87
     }
    ]
   },
@@ -1216,15 +1330,17 @@
      "file": "sliceoflife/210.jpg",
      "w": 960,
      "h": 1280,
-     "date": "2023-02-19T17:58:38",
-     "place": "Austin"
+     "date": "2023-02",
+     "place": "Austin",
+     "n": 143
     },
     {
      "file": "sliceoflife/206.jpg",
      "w": 901,
      "h": 1600,
-     "date": "2023-02-19T08:50:51",
-     "place": "Austin"
+     "date": "2023-02",
+     "place": "Austin",
+     "n": 144
     }
    ]
   },
@@ -1239,15 +1355,17 @@
      "file": "sliceoflife/95.jpg",
      "w": 1600,
      "h": 1067,
-     "date": "2023-01-28T13:21:42",
-     "place": "Austin"
+     "date": "2023-01",
+     "place": "Austin",
+     "n": 149
     },
     {
      "file": "sliceoflife/111.jpg",
      "w": 960,
      "h": 1280,
-     "date": "2023-01-28",
-     "place": "Austin"
+     "date": "2023-01",
+     "place": "Austin",
+     "n": 150
     }
    ]
   },
@@ -1262,65 +1380,74 @@
      "file": "sliceoflife/54.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2026-11-29T11:23:08",
-     "place": "Nuʻuanu, Honolulu"
+     "date": "2026-11",
+     "place": "Nuʻuanu, Honolulu",
+     "n": 4
     },
     {
      "file": "sliceoflife/11.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2026-11-26T12:55:39",
-     "place": "Kailua, Oʻahu"
+     "date": "2026-11",
+     "place": "Kailua, Oʻahu",
+     "n": 9
     },
     {
      "file": "sliceoflife/171.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2026-11-24T08:09:56",
-     "place": "Honolulu"
+     "date": "2026-11",
+     "place": "Honolulu",
+     "n": 10
     },
     {
      "file": "sliceoflife/165.jpg",
      "w": 1206,
      "h": 1557,
-     "date": "2026-11-23T15:18:59",
-     "place": "Waikīkī, Honolulu"
+     "date": "2026-11",
+     "place": "Waikīkī, Honolulu",
+     "n": 11
     },
     {
      "file": "sliceoflife/173.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2026-11-23T12:25:31",
-     "place": "Honolulu"
+     "date": "2026-11",
+     "place": "Honolulu",
+     "n": 12
     },
     {
      "file": "sliceoflife/188.mp4",
      "w": 720,
      "h": 1280,
      "poster": "sliceoflife/188-poster.jpg",
-     "date": "2026-11-22",
-     "place": "Waikīkī, Honolulu"
+     "date": "2026-11",
+     "place": "Waikīkī, Honolulu",
+     "n": 13
     },
     {
      "file": "sliceoflife/174.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2026-11-10T15:49:05",
-     "place": "Oʻahu"
+     "date": "2026-11",
+     "place": "Oʻahu",
+     "n": 14
     },
     {
      "file": "sliceoflife/60.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2026-11-08T10:09:21",
-     "place": "ʻĀina Haina, Oʻahu"
+     "date": "2026-11",
+     "place": "ʻĀina Haina, Oʻahu",
+     "n": 15
     },
     {
      "file": "sliceoflife/49.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2026-11-07T17:02:44",
-     "place": "Honolulu"
+     "date": "2026-11",
+     "place": "Honolulu",
+     "n": 16
     }
    ]
   },
@@ -1336,8 +1463,9 @@
      "w": 720,
      "h": 1280,
      "poster": "sliceoflife/189-poster.jpg",
-     "date": "2026-10-17",
-     "place": "Oʻahu"
+     "date": "2026-10",
+     "place": "Oʻahu",
+     "n": 37
     }
    ]
   },
@@ -1353,16 +1481,18 @@
      "w": 400,
      "h": 400,
      "poster": "404-poster.jpg",
-     "date": "2026-09-26",
+     "date": "2026-09",
      "place": "Honolulu",
-     "alt": "Video of Pavel Bushuyeu in a motorcycle helmet"
+     "alt": "Video of Pavel Bushuyeu in a motorcycle helmet",
+     "n": 38
     },
     {
      "file": "sliceoflife/62.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2026-09-22T18:04:19",
-     "place": "Honolulu"
+     "date": "2026-09",
+     "place": "Honolulu",
+     "n": 39
     }
    ]
   },
@@ -1377,8 +1507,9 @@
      "file": "sliceoflife/186.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2026-08-12T14:18:56",
-     "place": "Honolulu"
+     "date": "2026-08",
+     "place": "Honolulu",
+     "n": 40
     }
    ]
   },
@@ -1393,8 +1524,9 @@
      "file": "sliceoflife/10.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2026-06-09T10:39:51",
-     "place": "Honolulu"
+     "date": "2026-06",
+     "place": "Honolulu",
+     "n": 50
     }
    ]
   },
@@ -1409,8 +1541,9 @@
      "file": "sliceoflife/09.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2026-03-15T09:46:46",
-     "place": "Waikīkī, Honolulu"
+     "date": "2026-03",
+     "place": "Waikīkī, Honolulu",
+     "n": 51
     }
    ]
   },
@@ -1425,8 +1558,9 @@
      "file": "sliceoflife/17.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2026-01-13T10:03:53",
-     "place": "Honolulu"
+     "date": "2026-01",
+     "place": "Honolulu",
+     "n": 54
     }
    ]
   },
@@ -1441,8 +1575,9 @@
      "file": "sliceoflife/202.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2025-11-21T17:54:54",
-     "place": "Honolulu"
+     "date": "2025-11",
+     "place": "Honolulu",
+     "n": 60
     }
    ]
   },
@@ -1457,36 +1592,41 @@
      "file": "sliceoflife/164.jpg",
      "w": 1600,
      "h": 900,
-     "date": "2025-10-19T19:17:16",
-     "place": "Honolulu"
+     "date": "2025-10",
+     "place": "Honolulu",
+     "n": 63
     },
     {
      "file": "sliceoflife/64.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2025-10-14T06:44:57",
-     "place": "Honolulu"
+     "date": "2025-10",
+     "place": "Honolulu",
+     "n": 64
     },
     {
      "file": "sliceoflife/21.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2025-10-11T10:32:19",
-     "place": "the Koʻolau Range, Oʻahu"
+     "date": "2025-10",
+     "place": "the Koʻolau Range, Oʻahu",
+     "n": 65
     },
     {
      "file": "sliceoflife/07.jpg",
      "w": 1440,
      "h": 960,
-     "date": "2025-10-08T08:21:00",
-     "place": "Honolulu"
+     "date": "2025-10",
+     "place": "Honolulu",
+     "n": 66
     },
     {
      "file": "sliceoflife/65.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2025-10-07T15:11:01",
-     "place": "Honolulu"
+     "date": "2025-10",
+     "place": "Honolulu",
+     "n": 67
     }
    ]
   },
@@ -1502,15 +1642,17 @@
      "w": 720,
      "h": 960,
      "poster": "sliceoflife/190-poster.jpg",
-     "date": "2025-09-13",
-     "place": "Waikīkī, Honolulu"
+     "date": "2025-09",
+     "place": "Waikīkī, Honolulu",
+     "n": 70
     },
     {
      "file": "sliceoflife/66.jpg",
      "w": 1600,
      "h": 1200,
-     "date": "2025-09-07T10:59:20",
-     "place": "Honolulu"
+     "date": "2025-09",
+     "place": "Honolulu",
+     "n": 71
     }
    ]
   },
@@ -1525,8 +1667,9 @@
      "file": "sliceoflife/67.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2025-06-01T18:42:23",
-     "place": "Los Angeles"
+     "date": "2025-06",
+     "place": "Los Angeles",
+     "n": 74
     }
    ]
   },
@@ -1541,15 +1684,17 @@
      "file": "sliceoflife/69.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2024-12-28T14:56:58",
-     "place": "San Francisco"
+     "date": "2024-12",
+     "place": "San Francisco",
+     "n": 77
     },
     {
      "file": "sliceoflife/105.jpg",
      "w": 1280,
      "h": 853,
-     "date": "2024-12-03",
-     "place": "San Francisco"
+     "date": "2024-12",
+     "place": "San Francisco",
+     "n": 78
     }
    ]
   },
@@ -1564,16 +1709,18 @@
      "file": "sliceoflife/70.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2024-11-30T11:37:31",
-     "place": "San Francisco"
+     "date": "2024-11",
+     "place": "San Francisco",
+     "n": 79
     },
     {
      "file": "sliceoflife/71.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2024-11-04T14:32:14",
+     "date": "2024-11",
      "place": "San Francisco",
-     "alt": "A paper on a café table in San Francisco, November 2024"
+     "alt": "A paper on a café table in San Francisco, November 2024",
+     "n": 80
     }
    ]
   },
@@ -1588,8 +1735,9 @@
      "file": "sliceoflife/59.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2024-09-29T14:54:21",
-     "place": "San Francisco"
+     "date": "2024-09",
+     "place": "San Francisco",
+     "n": 81
     }
    ]
   },
@@ -1605,22 +1753,25 @@
      "w": 720,
      "h": 960,
      "poster": "sliceoflife/191-poster.jpg",
-     "date": "2024-06-22",
-     "place": "Baltimore"
+     "date": "2024-06",
+     "place": "Baltimore",
+     "n": 82
     },
     {
      "file": "sliceoflife/72.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2024-06-17T04:04:14",
-     "place": "Baltimore"
+     "date": "2024-06",
+     "place": "Baltimore",
+     "n": 83
     },
     {
      "file": "sliceoflife/73.jpg",
      "w": 900,
      "h": 1600,
-     "date": "2024-06-12T14:00:22",
-     "place": "Baltimore"
+     "date": "2024-06",
+     "place": "Baltimore",
+     "n": 84
     }
    ]
   },
@@ -1635,9 +1786,10 @@
      "file": "sliceoflife/108.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2024-05-23T10:17:20",
+     "date": "2024-05",
      "place": "Baltimore",
-     "alt": "A notebook and coffee on a café table in Baltimore, May 2024"
+     "alt": "A notebook and coffee on a café table in Baltimore, May 2024",
+     "n": 85
     }
    ]
   },
@@ -1652,17 +1804,19 @@
      "file": "sliceoflife/220.jpg",
      "w": 900,
      "h": 1600,
-     "date": "2023-11-14T16:35:43",
+     "date": "2023-11",
      "place": "Baltimore",
-     "alt": "Photo by Pavel Bushuyeu: lanes of a running track"
+     "alt": "Photo by Pavel Bushuyeu: lanes of a running track",
+     "n": 88
     },
     {
      "file": "sliceoflife/221.jpg",
      "w": 900,
      "h": 1600,
-     "date": "2023-11-14T16:27:40",
+     "date": "2023-11",
      "place": "Baltimore",
-     "alt": "Photo by Pavel Bushuyeu: a runner on a stadium track"
+     "alt": "Photo by Pavel Bushuyeu: a runner on a stadium track",
+     "n": 89
     }
    ]
   },
@@ -1677,8 +1831,9 @@
      "file": "sliceoflife/78.jpg",
      "w": 960,
      "h": 1280,
-     "date": "2023-09-10",
-     "place": "Austin"
+     "date": "2023-09",
+     "place": "Austin",
+     "n": 90
     }
    ]
   },
@@ -1693,8 +1848,9 @@
      "file": "sliceoflife/216.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2023-03-05T20:44:24",
-     "place": "Austin"
+     "date": "2023-03",
+     "place": "Austin",
+     "n": 136
     }
    ]
   },
@@ -1709,22 +1865,25 @@
      "file": "sliceoflife/93.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2023-02-24T22:08:27",
-     "place": "Austin"
+     "date": "2023-02",
+     "place": "Austin",
+     "n": 142
     },
     {
      "file": "sliceoflife/209.jpg",
      "w": 1161,
      "h": 1600,
-     "date": "2023-02-18T12:55:13",
-     "place": "Austin"
+     "date": "2023-02",
+     "place": "Austin",
+     "n": 145
     },
     {
      "file": "sliceoflife/208.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2023-02-12T12:47:58",
-     "place": "Dripping Springs, Texas"
+     "date": "2023-02",
+     "place": "Dripping Springs, Texas",
+     "n": 146
     },
     {
      "file": "sliceoflife/207.jpg",
@@ -1732,8 +1891,9 @@
      "h": 1600,
      "credit": "Photo: Collin Ross Findlay",
      "credit_href": "https://collinfindlay.com",
-     "date": "2023-02-11T10:33:54",
-     "place": "Austin"
+     "date": "2023-02",
+     "place": "Austin",
+     "n": 147
     }
    ]
   },
@@ -1748,29 +1908,33 @@
      "file": "sliceoflife/205.jpg",
      "w": 1200,
      "h": 1600,
-     "date": "2023-01-31T17:25:25",
-     "place": "Austin"
+     "date": "2023-01",
+     "place": "Austin",
+     "n": 148
     },
     {
      "file": "sliceoflife/198.jpg",
      "w": 507,
      "h": 1023,
-     "date": "2023-01-22T09:00:00",
-     "place": "Austin"
+     "date": "2023-01",
+     "place": "Austin",
+     "n": 151
     },
     {
      "file": "sliceoflife/144.jpg",
      "w": 1600,
      "h": 1600,
-     "date": "2023-01-05T19:23:35",
-     "place": "Austin"
+     "date": "2023-01",
+     "place": "Austin",
+     "n": 152
     },
     {
      "file": "sliceoflife/137.jpg",
      "w": 1254,
      "h": 1600,
-     "date": "2023-01-05T19:05:31",
-     "place": "Austin"
+     "date": "2023-01",
+     "place": "Austin",
+     "n": 153
     }
    ]
   },
@@ -1785,15 +1949,17 @@
      "file": "sliceoflife/96.jpg",
      "w": 900,
      "h": 1600,
-     "date": "2022-12-06T22:49:34",
-     "place": "Austin"
+     "date": "2022-12",
+     "place": "Austin",
+     "n": 154
     },
     {
      "file": "sliceoflife/110.jpg",
      "w": 1143,
      "h": 1600,
-     "date": "2022-12-05",
-     "place": "Austin"
+     "date": "2022-12",
+     "place": "Austin",
+     "n": 155
     }
    ]
   },
@@ -1808,8 +1974,9 @@
      "file": "sliceoflife/29.jpg",
      "w": 1064,
      "h": 1600,
-     "date": "2022-10-23T12:00:00",
-     "place": "Austin"
+     "date": "2022-10",
+     "place": "Austin",
+     "n": 156
     }
    ]
   },
@@ -1824,50 +1991,57 @@
      "file": "sliceoflife/148.jpg",
      "w": 1039,
      "h": 1542,
-     "date": "2018-04-29T13:44:21",
-     "place": "Minsk"
+     "date": "2018-04",
+     "place": "Minsk",
+     "n": 168
     },
     {
      "file": "sliceoflife/97.jpg",
      "w": 1280,
      "h": 949,
      "date": "2016-07",
-     "place": "Minsk"
+     "place": "Minsk",
+     "n": 169
     },
     {
      "file": "sliceoflife/100.jpg",
      "w": 1280,
      "h": 1280,
-     "date": "2014-10-10",
-     "place": "the Rila Mountains, Bulgaria"
+     "date": "2014-10",
+     "place": "the Rila Mountains, Bulgaria",
+     "n": 170
     },
     {
      "file": "sliceoflife/98.jpg",
      "w": 640,
      "h": 480,
-     "date": "2014-09-18",
-     "place": "Plovdiv, Bulgaria"
+     "date": "2014-09",
+     "place": "Plovdiv, Bulgaria",
+     "n": 171
     },
     {
      "file": "sliceoflife/159.jpg",
      "w": 1600,
      "h": 1200,
-     "date": "2014-08-20",
-     "place": "Kazbegi, Georgia"
+     "date": "2014-08",
+     "place": "Kazbegi, Georgia",
+     "n": 172
     },
     {
      "file": "sliceoflife/234.jpg",
      "w": 1600,
      "h": 1067,
-     "date": "2011-07-28T18:24:55",
-     "place": "Martha's Vineyard"
+     "date": "2011-07",
+     "place": "Martha's Vineyard",
+     "n": 173
     },
     {
      "file": "sliceoflife/233.jpg",
      "w": 1600,
      "h": 1067,
-     "date": "2011-07-28T18:24:09",
-     "place": "Martha's Vineyard"
+     "date": "2011-07",
+     "place": "Martha's Vineyard",
+     "n": 174
     }
    ]
   },

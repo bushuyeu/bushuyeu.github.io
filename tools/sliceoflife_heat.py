@@ -34,17 +34,26 @@ def library_files():
     return [f for f in out.splitlines() if f and not any(f.startswith(x) for x in skip)]
 
 
+def latlon(files):
+    """Two raw values per file, in order: latitude, longitude ("(null)" when missing); [] if mdls failed."""
+    r = subprocess.run(["mdls", "-name", "kMDItemLatitude", "-name", "kMDItemLongitude", "-raw", *files],
+                       capture_output=True, text=True)
+    return r.stdout.split("\0") if r.returncode == 0 else []
+
+
 def positions(files, chunk=400):
     for i in range(0, len(files), chunk):
         part = files[i:i + chunk]
-        out = subprocess.run(["mdls", "-name", "kMDItemLatitude", "-name", "kMDItemLongitude", "-raw", *part],
-                             capture_output=True, text=True).stdout.split("\0")
-        for k in range(0, len(out) - 1, 2):
+        out = latlon(part)
+        if len(out) != 2 * len(part):          # mdls failed or a value went missing: pair them file by file
+            out = [v for f in part for v in (latlon([f]) + ["(null)", "(null)"])[:2]]
+        for k in range(0, 2 * len(part), 2):
             try:
                 lat, lon = float(out[k]), float(out[k + 1])
             except ValueError:
                 continue
-            if abs(lat) < 1e-6 and abs(lon) < 1e-6:
+            # Some files carry broken GPS values (three 2018 panoramas have latitudes over 90).
+            if abs(lat) > 90 or abs(lon) > 180 or (abs(lat) < 1e-6 and abs(lon) < 1e-6):
                 continue
             yield lat, lon
 

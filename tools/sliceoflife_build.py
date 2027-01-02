@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "tools" / "sliceoflife.json"
 SITE = "https://bushuyeu.com"
-V_CSS, V_JS, V_MAP = 1, 1, 1          # bump when media/sliceoflife.css, .js or the map files change
+V_CSS, V_JS, V_MAP = 1, 2, 1          # bump when media/sliceoflife.css, .js or the map files change
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
           "November", "December"]
 
@@ -149,6 +149,16 @@ def grid_page(path, title, desc, h1, above, below, photos, after="", ends=""):
             + footer() + LIGHTBOX + f'<script src="/media/sliceoflife.js?v={V_JS}"></script>\n\n</body>\n</html>\n')
 
 
+def order(p):
+    """Newest first: by year-month, then by the order number n (1 = newest); photos without n keep list order."""
+    return (p.get("date") or "", -p.get("n", 10 ** 6))
+
+
+def js(v):
+    """JSON for a <script> element: "<" escaped, so a "</script>" in a title cannot end the element."""
+    return json.dumps(v, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+
+
 def count(n):
     return f"{n} photo" if n == 1 else f"{n} photos"
 
@@ -157,8 +167,10 @@ def main():
     doc = json.loads(DATA.read_text())
     albums = doc["albums"]
     for a in albums:
+        a["photos"] = sorted(a["photos"], key=order, reverse=True)
         a["newest"] = max((p.get("date") or "" for p in a["photos"]), default="")
-    dated = sorted([a for a in albums if a["kind"] != "earlier"], key=lambda a: a["newest"], reverse=True)
+        a["rank"] = min((p["n"] for p in a["photos"] if "n" in p), default=10 ** 6)
+    dated = sorted([a for a in albums if a["kind"] != "earlier"], key=lambda a: (a["newest"], -a["rank"]), reverse=True)
     albums = dated + [a for a in albums if a["kind"] == "earlier"]
     where = {}
     for a in albums:
@@ -188,7 +200,7 @@ def main():
             grid_page(f'/sliceoflife/{a["slug"]}', title, desc, a["title"], above, below, a["photos"], "\n".join(nav), ' data-ends="stop"'))
 
     # All photos
-    allp = sorted([p for a in albums for p in a["photos"] if p.get("date")], key=lambda p: p["date"], reverse=True)
+    allp = sorted([p for a in albums for p in a["photos"] if p.get("date")], key=order, reverse=True)
     allp += [p for a in albums for p in a["photos"] if not p.get("date")]
     (out_dir / "all.html").write_text(grid_page(
         "/sliceoflife/all", "All photos — Slice of life — Pavel Bushuyeu", "Every photo of Pavel Bushuyeu on this site, newest first.",
@@ -223,23 +235,25 @@ def main():
         if xy:
             points.append({"s": a["slug"], "t": a["title"], "l": a["line"], "d": a["newest"], "p": [list(v) for v in xy]})
     legacy = [where[f] for f in doc["legacy_order"]]
+    all_pos = {p["file"]: i for i, p in enumerate(allp, 1)}
+    legacy_all = [all_pos[f] for f in doc["legacy_order"]]
     total = sum(len(a["photos"]) for a in albums)
     extra = f'<link rel="stylesheet" href="/media/vendor/maplibre-gl.css?v=5.24.2">\n'
     redirect = ("<script>/* Old links (before the albums, issue #281): /sliceoflife#n opens photo n in its album; ?pick, ?results "
                 "and ?review live on /sliceoflife/all. */(function(){var s=location.search,m=/^#(\\d+)$/.exec(location.hash),"
-                "old=" + json.dumps(legacy, separators=(",", ":")) + ";"
-                "if(/[?&](pick|results|review)(=|&|$)/.test(s)){location.replace('/sliceoflife/all'+s+location.hash);return}"
+                "old=" + js(legacy) + ",all=" + js(legacy_all) + ";"
+                "if(/[?&](pick|results|review)(=|&|$)/.test(s)){location.replace('/sliceoflife/all'+s+(m&&all[m[1]-1]?'#'+all[m[1]-1]:''));return}"
                 "if(m&&old[m[1]-1]){location.replace('/sliceoflife/'+old[m[1]-1])}})()</script>\n")
     index = (head("Slice of life — Pavel Bushuyeu", "Photos by and of Pavel Bushuyeu, in albums by trip, event and month, with a map of where they were taken.",
                   "/sliceoflife", extra + redirect)
              + masthead("Slice of life")
              + '<section class="photo-map" aria-label="Map">\n  <div class="wrap">\n'
                '    <div class="map" id="map" role="region" aria-label="Heatmap of where the photos were taken"></div>\n'
-               '    <p class="map-note">Where the photos were taken. Tap a spot to open its album.</p>\n  </div>\n</section>\n'
+               '    <p class="map-note">Where the photos were taken. A spot with an album on this page opens it when you tap it.</p>\n  </div>\n</section>\n'
              + "\n".join(parts)
              + f'\n<section class="year">\n  <div class="wrap">\n    <p class="all-link"><a href="/sliceoflife/all">All photos ({total})</a></p>\n  </div>\n</section>\n\n'
              + footer()
-             + '<script id="album-points" type="application/json">' + json.dumps(points, ensure_ascii=False, separators=(",", ":")) + "</script>\n"
+             + '<script id="album-points" type="application/json">' + js(points) + "</script>\n"
              + f'<script src="/media/vendor/maplibre-gl.js?v=5.24.2"></script>\n<script src="/media/sliceoflife-map.js?v={V_MAP}"></script>\n\n</body>\n</html>\n')
     (ROOT / "sliceoflife.html").write_text(index)
 

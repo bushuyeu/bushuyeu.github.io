@@ -25,7 +25,11 @@ Array.prototype.forEach.call(document.querySelectorAll(".slice img"), function (
   function show(i) {
     if (stopAtEnds && (i < 0 || i >= links.length)) return;
     cur = (i + links.length) % links.length;
-    if (stopAtEnds) { prevBtn.hidden = cur === 0; nextBtn.hidden = cur === links.length - 1; }
+    if (stopAtEnds) {
+      prevBtn.hidden = cur === 0; nextBtn.hidden = cur === links.length - 1;
+      var f = document.activeElement;
+      if ((f === prevBtn || f === nextBtn) && f.hidden) (prevBtn.hidden ? (nextBtn.hidden ? document.getElementById("lb-close") : nextBtn) : prevBtn).focus();
+    }
     var a = links[cur];
     if (isVid(cur)) {
       img.hidden = true; img.removeAttribute("src");
