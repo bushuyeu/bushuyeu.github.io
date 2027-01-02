@@ -10,6 +10,7 @@
 .lb.is-open { display: flex; }
 .lb__img { max-width: calc(100vw - 9rem); max-height: calc(100vh - 5rem); object-fit: contain; user-select: none; -webkit-user-drag: none; }
 .lb__btn { position: absolute; display: flex; align-items: center; justify-content: center; width: 3.25rem; height: 3.25rem; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .12); color: #f5f5f7; font: 400 1.75rem/1 var(--font-sans); cursor: pointer; transition: background .15s; }
+.lb__btn[hidden] { display: none; }
 .lb__btn:hover, .lb__btn:focus-visible { background: rgba(255, 255, 255, .26); outline: none; }
 .lb__prev { left: 1.25rem; top: 50%; transform: translateY(-50%); }
 .lb__next { right: 1.25rem; top: 50%; transform: translateY(-50%); }
