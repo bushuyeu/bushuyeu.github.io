@@ -2,8 +2,8 @@
 """Build media/sliceoflife/heat.json, the data of the photo heatmap on /sliceoflife (issue #281).
 
 Runs on Pavel's Mac, by hand, when photos are added to /sliceoflife. It reads the GPS position of every photo
-and video in the photo library (~/Pictures/Photos) from the Spotlight index, leaves out the private folder
-(`nudes/`), rounds each position to a 0.1-degree grid (about 10 km) and counts the files in each grid cell.
+and video in the photo library (~/Pictures/Photos) from the Spotlight index, leaves out the private folders
+listed in ~/Pictures/Photos/.heatmap-exclude (one folder per line; the list stays on the Mac), rounds each position to a 0.1-degree grid (about 10 km) and counts the files in each grid cell.
 The output holds only grid cells and counts: no dates, no file names, no exact positions.
 
     python3 tools/sliceoflife_heat.py            # writes media/sliceoflife/heat.json
@@ -15,15 +15,23 @@ from collections import Counter
 from pathlib import Path
 
 LIBRARY = Path.home() / "Pictures" / "Photos"
-EXCLUDE = ("/nudes/",)
+EXCLUDE_FILE = LIBRARY / ".heatmap-exclude"
 GRID = 0.1
 OUT = Path(__file__).resolve().parent.parent / "media" / "sliceoflife" / "heat.json"
+
+
+def excluded():
+    if not EXCLUDE_FILE.exists():
+        sys.exit(f"{EXCLUDE_FILE} is missing: it lists the private folders to leave out")
+    lines = (l.strip() for l in EXCLUDE_FILE.read_text().splitlines())
+    return [str(LIBRARY / l.rstrip("/")) + "/" for l in lines if l and not l.startswith("#")]
 
 
 def library_files():
     out = subprocess.run(["mdfind", "-onlyin", str(LIBRARY), "kMDItemLatitude == *"],
                          capture_output=True, text=True, check=True).stdout
-    return [f for f in out.splitlines() if f and not any(x in f for x in EXCLUDE)]
+    skip = excluded()
+    return [f for f in out.splitlines() if f and not any(f.startswith(x) for x in skip)]
 
 
 def positions(files, chunk=400):
