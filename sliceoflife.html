@@ -6,11 +6,11 @@
 <meta name="color-scheme" content="light dark">
 <script>/* Theme: apply a stored Light/Dark pick before the first paint (theme.js) */(function(){var r=document.documentElement;try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){r.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t}}catch(e){}r.classList.add("theme-js")})()</script>
 <title>Slice of life — Pavel Bushuyeu</title>
-<meta name="description" content="Photos by and of Pavel Bushuyeu.">
+<meta name="description" content="Photos by and of Pavel Bushuyeu, in albums by trip, event and month, with a map of where they were taken.">
 <link rel="canonical" href="https://bushuyeu.com/sliceoflife">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Slice of life — Pavel Bushuyeu">
-<meta property="og:description" content="Photos by and of Pavel Bushuyeu.">
+<meta property="og:description" content="Photos by and of Pavel Bushuyeu, in albums by trip, event and month, with a map of where they were taken.">
 <meta property="og:url" content="https://bushuyeu.com/sliceoflife">
 <meta property="og:image" content="https://bushuyeu.com/media/og-card.jpg">
 <meta property="og:image:width" content="1200">
@@ -18,83 +18,24 @@
 <meta property="og:image:alt" content="Pavel Bushuyeu, AI researcher, University of Hawaiʻi at Mānoa">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://bushuyeu.com/media/og-card.jpg">
-<link rel="icon" href="favicon-32.png?v=3" type="image/png" sizes="32x32">
-<link rel="icon" href="icon-512.png?v=3" type="image/png" sizes="512x512">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<link rel="icon" href="/favicon-32.png?v=3" type="image/png" sizes="32x32">
+<link rel="icon" href="/icon-512.png?v=3" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="alternate" type="application/rss+xml" title="Pavel Bushuyeu — News" href="https://bushuyeu.com/feed.xml">
-<link rel="stylesheet" href="style.css?v=34">
+<link rel="stylesheet" href="/style.css?v=34">
+<link rel="stylesheet" href="/media/sliceoflife.css?v=1">
+<link rel="stylesheet" href="/media/vendor/maplibre-gl.css?v=5.24.2">
+<script>/* Old links (before the albums, issue #281): /sliceoflife#n opens photo n in its album; ?pick, ?results and ?review live on /sliceoflife/all. */(function(){var s=location.search,m=/^#(\d+)$/.exec(location.hash),old=["2026-11#1","2026-11-koko-head-hike#1","2026-11-koko-head-hike#2","2026-11-koko-head-hike#3","2026-11-koko-head-hike#4","2026-11#2","2026-11#3","2026-11#4","2026-11#5","2026-11#6","2026-11-lanikai-pillbox-hike#1","2026-11-lanikai-pillbox-hike#2","2026-11-lanikai-pillbox-hike#3","2026-11-lanikai-pillbox-hike#4","2026-11#7","2026-11#8","2026-11#9","2026-11-koko-crater-sunset#1","2026-11-koko-crater-sunset#2","2026-10-new-york#1","2026-10-new-york#2","2026-10-new-york#3","2026-10-new-york#4","2026-10-new-york#5","2026-10-new-york#6","2026-10-new-york#7","2026-10-new-york#8","2026-10-new-york#9","2026-10-new-york#10","2026-10-new-york#11","2026-10-new-york#12","2026-10-new-york#13","2026-10-new-york#14","2026-10#1","2026-09#1","2026-09#2","2026-08#1","2026-07-regattas#1","2026-07-regattas#2","2026-07-regattas#3","2026-07-seoul-kyoto#1","2026-07-seoul-kyoto#2","2026-07-seoul-kyoto#3","2026-07-seoul-kyoto#4","2026-07-seoul-kyoto#5","2026-07-seoul-kyoto#6","2026-06#1","2026-03#1","2026-02-maui#1","2026-02-maui#2","2026-01#1","2025-12-istanbul#1","2025-12-istanbul#2","2025-12-neurips-san-diego#1","2025-12-neurips-san-diego#2","2025-12-neurips-san-diego#3","2025-11#1","2025-11-ece-ai-competition#1","2025-11-ece-ai-competition#2","2025-10#1","2025-10#2","2025-10#3","2025-10#4","2025-10#5","2025-09-honolulu-century-ride#1","2025-09-honolulu-century-ride#2","2025-09#1","2025-09#2","2025-06-yosemite-sequoia#1","2025-06-yosemite-sequoia#2","2025-06#1","2025-01-germany#1","2025-01-germany#2","2024-12#1","2024-12#2","2024-11#1","2024-11#2","2024-09#1","2024-06#1","2024-06#2","2024-06#3","2024-05#1","2024-05-mizuno-run#2","2024-05-mizuno-run#1","undated#1","2022-08-baltimore-washington#5","2022-12#2","2023-09#1","2022-07-mexico-city#2","2023-01-pas-normal-ride#2","2023-03-alaska#28","2023-11#1","2023-11#2","2023-08-baltimore#1","2023-08-baltimore#2","2023-07-road-trip#1","2023-07-road-trip#2","2023-07-road-trip#3","2023-04-hawaii#1","2023-04-hawaii#13","2023-04-hawaii#2","2023-04-hawaii#3","2023-04-hawaii#4","2023-04-hawaii#5","2023-04-hawaii#6","2023-04-hawaii#7","2023-04-hawaii#8","2023-04-hawaii#9","2023-04-hawaii#10","2023-04-hawaii#11","2023-04-hawaii#12","2023-04-hawaii#14","2023-04-baltimore-annapolis#1","2023-04-baltimore-annapolis#2","2023-04-baltimore-annapolis#3","2023-03-alaska#24","2023-03-alaska#25","2023-03-alaska#26","2023-03-alaska#27","2023-03-alaska#1","2023-03-alaska#2","2023-03-alaska#3","2023-03-alaska#4","2023-03-alaska#5","2023-03-alaska#6","2023-03-alaska#7","2023-03-alaska#8","2023-03-alaska#9","2023-03-alaska#10","2023-03-alaska#11","2023-03-alaska#12","2023-03-alaska#13","2023-03-alaska#17","2023-03-alaska#14","2023-03-alaska#18","2023-03-alaska#15","2023-03-alaska#16","2023-03-alaska#19","2023-03-alaska#20","2023-03-alaska#21","2023-03-alaska#22","2023-03-alaska#23","2023-03#1","2023-02#1","2023-02-austin-marathon#1","2023-02-austin-marathon#2","2023-02#2","2023-02#3","2023-02#4","2023-01#1","2023-01-pas-normal-ride#1","2023-01#2","2023-01#3","2023-01#4","2022-12#1","2022-10#1","earlier-years#2","earlier-years#4","earlier-years#3","undated#2","undated#3","2022-08-poland-italy#1","2022-08-poland-italy#2","2022-08-baltimore-washington#1","2022-08-baltimore-washington#2","2022-08-baltimore-washington#3","2022-08-baltimore-washington#4","2022-07-mexico-city#1","2022-07-mexico-city#3","2022-07-mexico-city#4","undated#4","earlier-years#1","earlier-years#5","earlier-years#6","earlier-years#7"],all=[4,5,6,7,8,9,10,11,12,13,19,20,21,22,14,15,16,17,18,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,87,86,175,165,155,90,164,150,141,88,89,91,92,93,94,95,96,108,97,98,99,100,101,102,103,104,105,106,107,109,110,111,112,137,138,139,140,113,114,115,116,117,118,119,120,121,122,123,124,125,129,126,130,127,128,131,132,133,134,135,136,142,143,144,145,146,147,148,149,151,152,153,154,156,169,171,170,176,177,157,158,159,160,161,162,163,166,167,178,168,172,173,174];if(/[?&](pick|results|review)(=|&|$)/.test(s)){location.replace('/sliceoflife/all'+s+(m&&all[m[1]-1]?'#'+all[m[1]-1]:''));return}if(m&&old[m[1]-1]){location.replace('/sliceoflife/'+old[m[1]-1])}})()</script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "WebPage", "author": {"@type": "Person", "@id": "https://bushuyeu.com/#person", "name": "Pavel Bushuyeu", "url": "https://bushuyeu.com/"}}
 </script>
-<style>
-/* Page-only: photo grid (tokens from style.css) */
-.slice { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
-.slice a { display: block; background: var(--tint); border-radius: 4px; overflow: hidden; }
-.slice img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; transition: opacity .2s; }
-.slice a:hover img { opacity: .9; }
-@media (max-width: 34rem) { .slice { grid-template-columns: repeat(2, 1fr); gap: 4px; } }
-/* Full-screen viewer with arrows (always dark, in both themes) */
-.lb { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; background: rgba(0, 0, 0, .97); touch-action: pan-y; }
-.lb.is-open { display: flex; }
-.lb__img { max-width: calc(100vw - 9rem); max-height: calc(100vh - 5rem); object-fit: contain; user-select: none; -webkit-user-drag: none; }
-.lb__btn { position: absolute; display: flex; align-items: center; justify-content: center; width: 3.25rem; height: 3.25rem; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .12); color: #f5f5f7; font: 400 1.75rem/1 var(--font-sans); cursor: pointer; transition: background .15s; }
-.lb__btn:hover, .lb__btn:focus-visible { background: rgba(255, 255, 255, .26); outline: none; }
-.lb__prev { left: 1.25rem; top: 50%; transform: translateY(-50%); }
-.lb__next { right: 1.25rem; top: 50%; transform: translateY(-50%); }
-.lb__close { top: 1rem; right: 1.25rem; width: 2.75rem; height: 2.75rem; font-size: 1.35rem; }
-.lb__count { position: absolute; top: 1.6rem; left: 1.5rem; color: #a1a1a6; font: 500 .85rem/1 var(--font-mono); }
-@media (max-width: 34rem) {
-  .lb__img { max-width: 100vw; max-height: calc(100vh - 8rem); }
-  .lb__prev, .lb__next { top: auto; bottom: 1.25rem; transform: none; }
-}
-/* Review mode (?review): remove checkboxes, kept in this browser; "Copy list" gives the marked files */
-.review-bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin: 0 0 .75rem; padding: .6rem 0; background: var(--bg); border-bottom: 1px solid var(--hair-soft); font: 500 .85rem/1.3 var(--font-mono); color: var(--ink); }
-.review-bar button { font: inherit; padding: .45rem .9rem; border: 1px solid var(--hair); border-radius: 999px; background: var(--tint); color: var(--ink); cursor: pointer; }
-.review-bar .review-bar__copy { border-color: var(--link); background: var(--link); color: #fff; }
-.review-bar__note { color: var(--link); }
-.slice li { position: relative; }
-.rv-box { position: absolute; top: 6px; left: 6px; z-index: 2; display: flex; align-items: center; gap: .3rem; padding: .3rem .55rem .3rem .4rem; border-radius: 999px; background: rgba(0, 0, 0, .55); color: #fff; font: 500 .75rem/1 var(--font-mono); cursor: pointer; }
-.rv-box input, .lb__mark input { width: 1.05rem; height: 1.05rem; margin: 0; accent-color: var(--link); cursor: pointer; }
-.slice li.is-marked a { outline: 3px solid var(--link); outline-offset: -3px; }
-.slice li.is-marked img { opacity: .35; }
-.lb__mark { position: absolute; bottom: 1.25rem; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: .5rem; padding: .7rem 1.1rem; border-radius: 999px; background: rgba(255, 255, 255, .12); color: #f5f5f7; font: 500 .9rem/1 var(--font-mono); cursor: pointer; }
-.lb__mark.is-marked { background: var(--link); }
-.slice li.is-video a { position: relative; }
-.slice li.is-video a::after { content: "\25B6"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 3.2rem; height: 3.2rem; border-radius: 50%; background: rgba(0, 0, 0, .55); color: #fff; font: 400 1.3rem/3.2rem var(--font-sans); text-align: center; padding-left: .2rem; box-sizing: border-box; pointer-events: none; }
-.lb video.lb__img { background: #000; }
-.lb__credit { position: absolute; bottom: 1.1rem; left: 50%; transform: translateX(-50%); max-width: calc(100vw - 9rem); color: #a1a1a6; font: 400 .8rem/1.3 var(--font-sans); text-align: center; }
-.lb__credit a { color: #d2d2d7; }
-@media (max-width: 34rem) { .lb__credit { bottom: 5.2rem; max-width: calc(100vw - 2rem); } }
-/* Pick mode (?pick): a visitor hearts photos and stars one lead photo; each tap is saved at once by the hearts
-   API (hearts-api/, issue #165). Results mode (?results): the totals, tiles sorted by stars, then hearts. */
-:root { --heart: #ff375f; --star: #ffcc00; }
-.pick-bar__text { flex: 1 1 18rem; font: 400 .95rem/1.4 var(--font-sans); letter-spacing: -0.011em; }
-.pick-bar__status { color: var(--ink-2); }
-.pk { position: absolute; right: 6px; bottom: 6px; z-index: 2; display: flex; gap: 6px; }
-.pk button, .lb__pick button { display: flex; align-items: center; justify-content: center; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.pk button { width: 2.6rem; height: 2.6rem; padding: 0; border-radius: 50%; background: rgba(0, 0, 0, .55); color: #fff; font: 400 1.2rem/1 var(--font-sans); }
-.pk .pk__heart[aria-pressed="true"] { background: #fff; color: var(--heart); }
-.pk .pk__lead[aria-pressed="true"], .lb__pick .pk__lead[aria-pressed="true"] { background: var(--star); color: #1d1d1f; }
-.slice li.is-hearted a { outline: 3px solid var(--heart); outline-offset: -3px; }
-.slice li.is-lead a { outline-color: var(--star); }
-.pick-closed .pk, .pick-closed .lb__pick { display: none; }
-.lb__pick { position: absolute; bottom: 1.25rem; left: 50%; transform: translateX(-50%); display: flex; gap: .5rem; }
-.lb__pick button { gap: .4rem; padding: .7rem 1.05rem; border-radius: 999px; background: rgba(255, 255, 255, .14); color: #f5f5f7; font: 500 .9rem/1 var(--font-mono); white-space: nowrap; }
-.lb__pick .pk__heart[aria-pressed="true"] { background: var(--heart); color: #fff; }
-.lb.is-pick .lb__img { max-height: calc(100vh - 9rem); }
-.lb.is-pick .lb__credit { bottom: 4.6rem; }
-@media (max-width: 34rem) { .lb.is-pick .lb__credit { bottom: 9rem; } }
-.pr { position: absolute; left: 6px; bottom: 6px; z-index: 2; padding: .35rem .6rem; border-radius: 999px; background: rgba(0, 0, 0, .62); color: #fff; font: 500 .8rem/1 var(--font-mono); pointer-events: none; }
-.slice li.is-unvoted img { opacity: .35; }
-</style>
-<script src="faro.js" async></script>
-<script src="theme.js?v=2" defer></script>
+<script src="/faro.js" async></script>
+<script src="/theme.js?v=2" defer></script>
 </head>
 <body>
-
 <header class="top">
   <div class="wrap">
     <div class="topbar">
@@ -113,193 +54,121 @@
     <h1>Slice of life</h1>
   </div>
 </header>
-
-<section id="photos">
+<section class="photo-map" aria-label="Map">
   <div class="wrap">
-    <ul class="slice">
-      <li><a href="media/sliceoflife/54.jpg"><img src="media/sliceoflife/54.jpg" alt="Photo of Pavel Bushuyeu" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/12.jpg"><img src="media/sliceoflife/12.jpg" alt="Photo of Pavel Bushuyeu" decoding="async" width="1600" height="1200"></a></li>
-      <li><a href="media/sliceoflife/55.jpg"><img src="media/sliceoflife/55.jpg" alt="Photo of Pavel Bushuyeu" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/168.jpg"><img src="media/sliceoflife/168.jpg" alt="Photo of Pavel Bushuyeu" decoding="async" width="1600" height="1200"></a></li>
-      <li><a href="media/sliceoflife/169.jpg"><img src="media/sliceoflife/169.jpg" alt="Photo of Pavel Bushuyeu" decoding="async" width="1600" height="1200"></a></li>
-      <li><a href="media/sliceoflife/11.jpg"><img src="media/sliceoflife/11.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/171.jpg"><img src="media/sliceoflife/171.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/165.jpg"><img src="media/sliceoflife/165.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1206" height="1557"></a></li>
-      <li><a href="media/sliceoflife/173.jpg"><img src="media/sliceoflife/173.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li class="is-video"><a href="media/sliceoflife/188.mp4"><img src="media/sliceoflife/188-poster.jpg" alt="Video of Pavel Bushuyeu" loading="lazy" decoding="async" width="720" height="1280"></a></li>
-      <li><a href="media/sliceoflife/235.jpg"><img src="media/sliceoflife/235.jpg" alt="Group photo from a hike on the Lanikai Pillbox trail, Oʻahu, with the Mokulua islands behind" loading="lazy" decoding="async" width="720" height="905"></a></li>
-      <li><a href="media/sliceoflife/236.jpg"><img src="media/sliceoflife/236.jpg" alt="Hikers on the Lanikai Pillbox ridge trail, Oʻahu" loading="lazy" decoding="async" width="720" height="905"></a></li>
-      <li><a href="media/sliceoflife/237.jpg"><img src="media/sliceoflife/237.jpg" alt="Three hikers laughing with a border collie above Lanikai, the Mokulua islands behind" loading="lazy" decoding="async" width="720" height="905"></a></li>
-      <li><a href="media/sliceoflife/238.jpg"><img src="media/sliceoflife/238.jpg" alt="Hikers climbing the Lanikai Pillbox ridge, and a border collie at the pillbox" loading="lazy" decoding="async" width="720" height="905"></a></li>
-      <li><a href="media/sliceoflife/174.jpg"><img src="media/sliceoflife/174.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/60.jpg"><img src="media/sliceoflife/60.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/49.jpg"><img src="media/sliceoflife/49.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/45.jpg"><img src="media/sliceoflife/45.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1600" height="1200"></a></li>
-      <li><a href="media/sliceoflife/175.jpg"><img src="media/sliceoflife/175.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/176.jpg"><img src="media/sliceoflife/176.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/41.jpg"><img src="media/sliceoflife/41.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/177.jpg"><img src="media/sliceoflife/177.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1600" height="1200"></a></li>
-      <li><a href="media/sliceoflife/57.jpg"><img src="media/sliceoflife/57.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1600" height="1200"></a></li>
-      <li><a href="media/sliceoflife/178.jpg"><img src="media/sliceoflife/178.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/179.jpg"><img src="media/sliceoflife/179.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/180.jpg"><img src="media/sliceoflife/180.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/181.jpg"><img src="media/sliceoflife/181.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/182.jpg"><img src="media/sliceoflife/182.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/56.jpg"><img src="media/sliceoflife/56.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/183.jpg"><img src="media/sliceoflife/183.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/184.jpg"><img src="media/sliceoflife/184.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/22.jpg"><img src="media/sliceoflife/22.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/20.jpg"><img src="media/sliceoflife/20.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li class="is-video"><a href="media/sliceoflife/189.mp4"><img src="media/sliceoflife/189-poster.jpg" alt="Video of Pavel Bushuyeu" loading="lazy" decoding="async" width="720" height="1280"></a></li>
-      <li class="is-video"><a href="media/404.mp4"><img src="media/404-poster.jpg" alt="Video of Pavel Bushuyeu in a motorcycle helmet" loading="lazy" decoding="async" width="400" height="400"></a></li>
-      <li><a href="media/sliceoflife/62.jpg"><img src="media/sliceoflife/62.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/186.jpg"><img src="media/sliceoflife/186.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li class="is-video"><a href="media/race-2026.mp4" data-credit="Video: clip from the Ocean Paddler / Zone Media TV live stream, HCRA State Championship Regatta, 1 August 2026" data-credit-href="https://youtu.be/pU6GxZ3QLG4"><img src="media/race-2026-poster.jpg" alt="Race video from the 2026 HCRA State Championship Regatta, Mixed Novice B" loading="lazy" decoding="async" width="1028" height="576"></a></li>
-      <li><a href="media/sliceoflife/187.jpg"><img src="media/sliceoflife/187.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/127.jpg"><img src="media/sliceoflife/127.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1600" height="1200"></a></li>
-      <li><a href="media/sliceoflife/19.jpg"><img src="media/sliceoflife/19.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/03.jpg"><img src="media/sliceoflife/03.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/52.jpg"><img src="media/sliceoflife/52.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1381" height="1600"></a></li>
-      <li><a href="media/sliceoflife/51.jpg"><img src="media/sliceoflife/51.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/18.jpg"><img src="media/sliceoflife/18.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/63.jpg"><img src="media/sliceoflife/63.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/10.jpg"><img src="media/sliceoflife/10.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/09.jpg"><img src="media/sliceoflife/09.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/05.jpg"><img src="media/sliceoflife/05.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/08.jpg"><img src="media/sliceoflife/08.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/17.jpg"><img src="media/sliceoflife/17.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/126.jpg"><img src="media/sliceoflife/126.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/125.jpg"><img src="media/sliceoflife/125.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/161.jpg"><img src="media/sliceoflife/161.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/124.jpg"><img src="media/sliceoflife/124.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/15.jpg"><img src="media/sliceoflife/15.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/202.jpg"><img src="media/sliceoflife/202.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/160.jpg"><img src="media/sliceoflife/160.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1600" height="929"></a></li>
-      <li><a href="media/sliceoflife/61.jpg"><img src="media/sliceoflife/61.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="676" height="381"></a></li>
-      <li><a href="media/sliceoflife/164.jpg"><img src="media/sliceoflife/164.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1600" height="900"></a></li>
-      <li><a href="media/sliceoflife/64.jpg"><img src="media/sliceoflife/64.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/21.jpg"><img src="media/sliceoflife/21.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/07.jpg"><img src="media/sliceoflife/07.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1440" height="960"></a></li>
-      <li><a href="media/sliceoflife/65.jpg"><img src="media/sliceoflife/65.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/162.jpg"><img src="media/sliceoflife/162.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/06.jpg"><img src="media/sliceoflife/06.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li class="is-video"><a href="media/sliceoflife/190.mp4"><img src="media/sliceoflife/190-poster.jpg" alt="Video of Pavel Bushuyeu" loading="lazy" decoding="async" width="720" height="960"></a></li>
-      <li><a href="media/sliceoflife/66.jpg"><img src="media/sliceoflife/66.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1600" height="1200"></a></li>
-      <li><a href="media/sliceoflife/47.jpg"><img src="media/sliceoflife/47.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/46.jpg"><img src="media/sliceoflife/46.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/67.jpg"><img src="media/sliceoflife/67.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/68.jpg"><img src="media/sliceoflife/68.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="960" height="1280"></a></li>
-      <li><a href="media/sliceoflife/199.jpg"><img src="media/sliceoflife/199.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1179" height="1568"></a></li>
-      <li><a href="media/sliceoflife/69.jpg"><img src="media/sliceoflife/69.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/105.jpg"><img src="media/sliceoflife/105.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1280" height="853"></a></li>
-      <li><a href="media/sliceoflife/70.jpg"><img src="media/sliceoflife/70.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/71.jpg"><img src="media/sliceoflife/71.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/59.jpg"><img src="media/sliceoflife/59.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li class="is-video"><a href="media/sliceoflife/191.mp4"><img src="media/sliceoflife/191-poster.jpg" alt="Video of Pavel Bushuyeu" loading="lazy" decoding="async" width="720" height="960"></a></li>
-      <li><a href="media/sliceoflife/72.jpg"><img src="media/sliceoflife/72.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/73.jpg"><img src="media/sliceoflife/73.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="900" height="1600"></a></li>
-      <li><a href="media/sliceoflife/108.jpg"><img src="media/sliceoflife/108.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/109.jpg"><img src="media/sliceoflife/109.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1066" height="1600"></a></li>
-      <li><a href="media/sliceoflife/14.jpg"><img src="media/sliceoflife/14.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1067" height="1600"></a></li>
-      <li><a href="media/sliceoflife/24.jpg"><img src="media/sliceoflife/24.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="720" height="1280"></a></li>
-      <li><a href="media/sliceoflife/76.jpg"><img src="media/sliceoflife/76.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="960" height="1280"></a></li>
-      <li><a href="media/sliceoflife/110.jpg"><img src="media/sliceoflife/110.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1143" height="1600"></a></li>
-      <li><a href="media/sliceoflife/78.jpg"><img src="media/sliceoflife/78.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="960" height="1280"></a></li>
-      <li><a href="media/sliceoflife/79.jpg"><img src="media/sliceoflife/79.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="720" height="1280"></a></li>
-      <li><a href="media/sliceoflife/111.jpg"><img src="media/sliceoflife/111.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="960" height="1280"></a></li>
-      <li class="is-video"><a href="media/sliceoflife/193.mp4"><img src="media/sliceoflife/193-poster.jpg" alt="Video of Pavel Bushuyeu" loading="lazy" decoding="async" width="720" height="1280"></a></li>
-      <li><a href="media/sliceoflife/220.jpg"><img src="media/sliceoflife/220.jpg" alt="Photo by Pavel Bushuyeu: lanes of a running track" loading="lazy" decoding="async" width="900" height="1600"></a></li>
-      <li><a href="media/sliceoflife/221.jpg"><img src="media/sliceoflife/221.jpg" alt="Photo by Pavel Bushuyeu: a runner on a stadium track" loading="lazy" decoding="async" width="900" height="1600"></a></li>
-      <li><a href="media/sliceoflife/218.jpg"><img src="media/sliceoflife/218.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/219.jpg"><img src="media/sliceoflife/219.jpg" alt="Photo by Pavel Bushuyeu: a friend at a café table at night" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/223.jpg"><img src="media/sliceoflife/223.jpg" alt="Café interior with stools and a red wreath" loading="lazy" decoding="async" width="1179" height="880"></a></li>
-      <li class="is-video"><a href="media/sliceoflife/194.mp4"><img src="media/sliceoflife/194-poster.jpg" alt="Video of Pavel Bushuyeu" loading="lazy" decoding="async" width="720" height="1316"></a></li>
-      <li><a href="media/sliceoflife/222.jpg"><img src="media/sliceoflife/222.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1179" height="1340"></a></li>
-      <li><a href="media/sliceoflife/80.jpg"><img src="media/sliceoflife/80.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li class="is-video"><a href="media/sliceoflife/203.mp4"><img src="media/sliceoflife/203-poster.jpg" alt="Video of Pavel Bushuyeu" loading="lazy" decoding="async" width="1080" height="1920"></a></li>
-      <li><a href="media/sliceoflife/232.jpg"><img src="media/sliceoflife/232.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1179" height="762"></a></li>
-      <li><a href="media/sliceoflife/231.jpg"><img src="media/sliceoflife/231.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="960" height="1280"></a></li>
-      <li><a href="media/sliceoflife/82.jpg"><img src="media/sliceoflife/82.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1600" height="1067"></a></li>
-      <li><a href="media/sliceoflife/83.jpg"><img src="media/sliceoflife/83.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1600" height="1067"></a></li>
-      <li><a href="media/sliceoflife/116.jpg"><img src="media/sliceoflife/116.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1600" height="1067"></a></li>
-      <li><a href="media/sliceoflife/36.jpg"><img src="media/sliceoflife/36.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1600" height="1067"></a></li>
-      <li><a href="media/sliceoflife/35.jpg"><img src="media/sliceoflife/35.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1600" height="1067"></a></li>
-      <li><a href="media/sliceoflife/117.jpg"><img src="media/sliceoflife/117.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1600" height="1067"></a></li>
-      <li><a href="media/sliceoflife/84.jpg"><img src="media/sliceoflife/84.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1042" height="1600"></a></li>
-      <li><a href="media/sliceoflife/48.jpg"><img src="media/sliceoflife/48.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="847" height="1600"></a></li>
-      <li><a href="media/sliceoflife/43.jpg"><img src="media/sliceoflife/43.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1600" height="1067"></a></li>
-      <li><a href="media/sliceoflife/31.jpg"><img src="media/sliceoflife/31.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1280" height="1600"></a></li>
-      <li><a href="media/sliceoflife/25.jpg"><img src="media/sliceoflife/25.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/134.jpg"><img src="media/sliceoflife/134.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/217.jpg"><img src="media/sliceoflife/217.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/85.jpg"><img src="media/sliceoflife/85.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="960" height="1280"></a></li>
-      <li><a href="media/sliceoflife/87.jpg"><img src="media/sliceoflife/87.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1280" height="855"></a></li>
-      <li><a href="media/sliceoflife/88.jpg"><img src="media/sliceoflife/88.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1280" height="853"></a></li>
-      <li><a href="media/sliceoflife/89.jpg"><img src="media/sliceoflife/89.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="720" height="1280"></a></li>
-      <li><a href="media/sliceoflife/212.jpg"><img src="media/sliceoflife/212.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1439" height="1600"></a></li>
-      <li><a href="media/sliceoflife/120.jpg"><img src="media/sliceoflife/120.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/90.jpg"><img src="media/sliceoflife/90.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1067" height="1600"></a></li>
-      <li><a href="media/sliceoflife/118.jpg"><img src="media/sliceoflife/118.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1067" height="1600"></a></li>
-      <li><a href="media/sliceoflife/119.jpg"><img src="media/sliceoflife/119.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1067" height="1600"></a></li>
-      <li><a href="media/sliceoflife/38.jpg"><img src="media/sliceoflife/38.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1067" height="1600"></a></li>
-      <li><a href="media/sliceoflife/58.jpg"><img src="media/sliceoflife/58.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/121.jpg"><img src="media/sliceoflife/121.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/39.jpg"><img src="media/sliceoflife/39.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/211.jpg"><img src="media/sliceoflife/211.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1600" height="1067"></a></li>
-      <li><a href="media/sliceoflife/37.jpg"><img src="media/sliceoflife/37.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1600" height="1067"></a></li>
-      <li><a href="media/sliceoflife/26.jpg"><img src="media/sliceoflife/26.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/213.jpg"><img src="media/sliceoflife/213.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1151" height="1600"></a></li>
-      <li class="is-video"><a href="media/sliceoflife/195.mp4"><img src="media/sliceoflife/195-poster.jpg" alt="Video of Pavel Bushuyeu" loading="lazy" decoding="async" width="540" height="720"></a></li>
-      <li><a href="media/sliceoflife/40.jpg"><img src="media/sliceoflife/40.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/77.jpg"><img src="media/sliceoflife/77.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1280" height="853"></a></li>
-      <li><a href="media/sliceoflife/91.jpg"><img src="media/sliceoflife/91.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1600" height="1067"></a></li>
-      <li><a href="media/sliceoflife/215.jpg"><img src="media/sliceoflife/215.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/196.jpg"><img src="media/sliceoflife/196.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1067" height="1600"></a></li>
-      <li><a href="media/sliceoflife/131.jpg"><img src="media/sliceoflife/131.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1600" height="1067"></a></li>
-      <li><a href="media/sliceoflife/214.jpg"><img src="media/sliceoflife/214.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1600" height="1200"></a></li>
-      <li><a href="media/sliceoflife/28.jpg"><img src="media/sliceoflife/28.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1156" height="1600"></a></li>
-      <li><a href="media/sliceoflife/92.jpg"><img src="media/sliceoflife/92.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/216.jpg"><img src="media/sliceoflife/216.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/93.jpg"><img src="media/sliceoflife/93.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/210.jpg"><img src="media/sliceoflife/210.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="960" height="1280"></a></li>
-      <li><a href="media/sliceoflife/206.jpg"><img src="media/sliceoflife/206.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="901" height="1600"></a></li>
-      <li><a href="media/sliceoflife/209.jpg"><img src="media/sliceoflife/209.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1161" height="1600"></a></li>
-      <li><a href="media/sliceoflife/208.jpg"><img src="media/sliceoflife/208.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/207.jpg" data-credit="Photo: Collin Ross Findlay" data-credit-href="https://collinfindlay.com"><img src="media/sliceoflife/207.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1067" height="1600"></a></li>
-      <li><a href="media/sliceoflife/205.jpg"><img src="media/sliceoflife/205.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/95.jpg"><img src="media/sliceoflife/95.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1600" height="1067"></a></li>
-      <li><a href="media/sliceoflife/198.jpg"><img src="media/sliceoflife/198.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="507" height="1023"></a></li>
-      <li><a href="media/sliceoflife/144.jpg"><img src="media/sliceoflife/144.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1600" height="1600"></a></li>
-      <li><a href="media/sliceoflife/137.jpg"><img src="media/sliceoflife/137.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1254" height="1600"></a></li>
-      <li><a href="media/sliceoflife/96.jpg"><img src="media/sliceoflife/96.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="900" height="1600"></a></li>
-      <li><a href="media/sliceoflife/29.jpg"><img src="media/sliceoflife/29.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1064" height="1600"></a></li>
-      <li><a href="media/sliceoflife/97.jpg"><img src="media/sliceoflife/97.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1280" height="949"></a></li>
-      <li><a href="media/sliceoflife/98.jpg"><img src="media/sliceoflife/98.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="640" height="480"></a></li>
-      <li><a href="media/sliceoflife/100.jpg"><img src="media/sliceoflife/100.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1280" height="1280"></a></li>
-      <li><a href="media/sliceoflife/230.jpg"><img src="media/sliceoflife/230.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="720" height="960"></a></li>
-      <li><a href="media/sliceoflife/101.jpg"><img src="media/sliceoflife/101.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/229.jpg"><img src="media/sliceoflife/229.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/32.jpg"><img src="media/sliceoflife/32.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1600" height="1067"></a></li>
-      <li><a href="media/sliceoflife/227.jpg"><img src="media/sliceoflife/227.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1200" height="1600"></a></li>
-      <li><a href="media/sliceoflife/228.jpg"><img src="media/sliceoflife/228.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="738" height="1600"></a></li>
-      <li><a href="media/sliceoflife/102.jpg"><img src="media/sliceoflife/102.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="960" height="1280"></a></li>
-      <li><a href="media/sliceoflife/103.jpg"><img src="media/sliceoflife/103.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="960" height="1280"></a></li>
-      <li><a href="media/sliceoflife/226.jpg"><img src="media/sliceoflife/226.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="900" height="1600"></a></li>
-      <li><a href="media/sliceoflife/225.jpg"><img src="media/sliceoflife/225.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1600" height="1067"></a></li>
-      <li><a href="media/sliceoflife/224.jpg"><img src="media/sliceoflife/224.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1600" height="1067"></a></li>
-      <li><a href="media/sliceoflife/145.jpg"><img src="media/sliceoflife/145.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1280" height="1600"></a></li>
-      <li><a href="media/sliceoflife/148.jpg"><img src="media/sliceoflife/148.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1039" height="1542"></a></li>
-      <li><a href="media/sliceoflife/159.jpg"><img src="media/sliceoflife/159.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1600" height="1200"></a></li>
-      <li><a href="media/sliceoflife/234.jpg"><img src="media/sliceoflife/234.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1600" height="1067"></a></li>
-      <li><a href="media/sliceoflife/233.jpg"><img src="media/sliceoflife/233.jpg" alt="Photo of Pavel Bushuyeu" loading="lazy" decoding="async" width="1600" height="1067"></a></li>
+    <div class="map" id="map" role="region" aria-label="Heatmap of where the photos were taken"></div>
+    <p class="map-note">Where the photos were taken. A spot with an album on this page opens it when you tap it.</p>
+  </div>
+</section>
+<section class="year" aria-labelledby="y-2026">
+  <div class="wrap">
+    <h2 class="year-h" id="y-2026">2026</h2>
+    <ul class="albums">
+      <li><a href="/sliceoflife/2026-12"><img src="/media/sliceoflife/242.jpg" alt="" loading="lazy" decoding="async" width="1600" height="1066"><span class="album-t">December 2026</span><span class="album-m">Honolulu &middot; 3 photos</span></a></li>
+      <li><a href="/sliceoflife/2026-11"><img src="/media/sliceoflife/165.jpg" alt="" loading="lazy" decoding="async" width="1206" height="1557"><span class="album-t">November 2026</span><span class="album-m">Honolulu &middot; 9 photos</span></a></li>
+      <li><a href="/sliceoflife/2026-11-koko-head-hike"><img src="/media/sliceoflife/168.jpg" alt="" loading="lazy" decoding="async" width="1600" height="1200"><span class="album-t">Koko Head hike</span><span class="album-m">November 2026 &middot; 4 photos</span></a></li>
+      <li><a href="/sliceoflife/2026-11-koko-crater-sunset"><img src="/media/sliceoflife/45.jpg" alt="" loading="lazy" decoding="async" width="1600" height="1200"><span class="album-t">Koko Crater at sunset</span><span class="album-m">November 2026 &middot; 2 photos</span></a></li>
+      <li><a href="/sliceoflife/2026-11-lanikai-pillbox-hike"><img src="/media/sliceoflife/237.jpg" alt="" loading="lazy" decoding="async" width="720" height="905"><span class="album-t">Lanikai Pillbox hike</span><span class="album-m">November 2026 &middot; 4 photos</span></a></li>
+      <li><a href="/sliceoflife/2026-10-new-york"><img src="/media/sliceoflife/41.jpg" alt="" loading="lazy" decoding="async" width="1200" height="1600"><span class="album-t">New York</span><span class="album-m">October 2026 &middot; 14 photos</span></a></li>
+      <li><a href="/sliceoflife/2026-10"><img src="/media/sliceoflife/189-poster.jpg" alt="" loading="lazy" decoding="async" width="720" height="1280"><span class="album-t">October 2026</span><span class="album-m">Honolulu &middot; 1 photo</span></a></li>
+      <li><a href="/sliceoflife/2026-09"><img src="/media/404-poster.jpg" alt="" loading="lazy" decoding="async" width="400" height="400"><span class="album-t">September 2026</span><span class="album-m">Honolulu &middot; 2 photos</span></a></li>
+      <li><a href="/sliceoflife/2026-08"><img src="/media/sliceoflife/186.jpg" alt="" loading="lazy" decoding="async" width="1200" height="1600"><span class="album-t">August 2026</span><span class="album-m">Honolulu &middot; 1 photo</span></a></li>
+      <li><a href="/sliceoflife/2026-07-regattas"><img src="/media/race-2026-poster.jpg" alt="" loading="lazy" decoding="async" width="1028" height="576"><span class="album-t">Regattas</span><span class="album-m">July – August 2026 &middot; 3 photos</span></a></li>
+      <li><a href="/sliceoflife/2026-07-seoul-kyoto"><img src="/media/sliceoflife/03.jpg" alt="" loading="lazy" decoding="async" width="1200" height="1600"><span class="album-t">Seoul and Kyoto</span><span class="album-m">July 2026 &middot; 6 photos</span></a></li>
+      <li><a href="/sliceoflife/2026-06"><img src="/media/sliceoflife/10.jpg" alt="" loading="lazy" decoding="async" width="1200" height="1600"><span class="album-t">June 2026</span><span class="album-m">Honolulu &middot; 1 photo</span></a></li>
+      <li><a href="/sliceoflife/2026-03"><img src="/media/sliceoflife/09.jpg" alt="" loading="lazy" decoding="async" width="1200" height="1600"><span class="album-t">March 2026</span><span class="album-m">Honolulu &middot; 1 photo</span></a></li>
+      <li><a href="/sliceoflife/2026-02-maui"><img src="/media/sliceoflife/05.jpg" alt="" loading="lazy" decoding="async" width="1200" height="1600"><span class="album-t">Maui</span><span class="album-m">February 2026 &middot; 2 photos</span></a></li>
+      <li><a href="/sliceoflife/2026-01"><img src="/media/sliceoflife/17.jpg" alt="" loading="lazy" decoding="async" width="1200" height="1600"><span class="album-t">January 2026</span><span class="album-m">Honolulu &middot; 1 photo</span></a></li>
+      <li><a href="/sliceoflife/2025-12-istanbul"><img src="/media/sliceoflife/126.jpg" alt="" loading="lazy" decoding="async" width="1200" height="1600"><span class="album-t">Istanbul</span><span class="album-m">December 2025 – January 2026 &middot; 2 photos</span></a></li>
     </ul>
+  </div>
+</section>
+<section class="year" aria-labelledby="y-2025">
+  <div class="wrap">
+    <h2 class="year-h" id="y-2025">2025</h2>
+    <ul class="albums">
+      <li><a href="/sliceoflife/2025-12-neurips-san-diego"><img src="/media/sliceoflife/161.jpg" alt="" loading="lazy" decoding="async" width="1200" height="1600"><span class="album-t">NeurIPS, San Diego</span><span class="album-m">December 2025 &middot; 3 photos</span></a></li>
+      <li><a href="/sliceoflife/2025-11"><img src="/media/sliceoflife/202.jpg" alt="" loading="lazy" decoding="async" width="1200" height="1600"><span class="album-t">November 2025</span><span class="album-m">Honolulu &middot; 1 photo</span></a></li>
+      <li><a href="/sliceoflife/2025-11-ece-ai-competition"><img src="/media/sliceoflife/160.jpg" alt="" loading="lazy" decoding="async" width="1600" height="929"><span class="album-t">ECE AI competition</span><span class="album-m">November 2025 &middot; 2 photos</span></a></li>
+      <li><a href="/sliceoflife/2025-10"><img src="/media/sliceoflife/21.jpg" alt="" loading="lazy" decoding="async" width="1200" height="1600"><span class="album-t">October 2025</span><span class="album-m">Honolulu &middot; 5 photos</span></a></li>
+      <li><a href="/sliceoflife/2025-09-honolulu-century-ride"><img src="/media/sliceoflife/162.jpg" alt="" loading="lazy" decoding="async" width="1200" height="1600"><span class="album-t">Honolulu Century Ride</span><span class="album-m">September 2025 &middot; 2 photos</span></a></li>
+      <li><a href="/sliceoflife/2025-09"><img src="/media/sliceoflife/190-poster.jpg" alt="" loading="lazy" decoding="async" width="720" height="960"><span class="album-t">September 2025</span><span class="album-m">Honolulu &middot; 2 photos</span></a></li>
+      <li><a href="/sliceoflife/2025-06-yosemite-sequoia"><img src="/media/sliceoflife/47.jpg" alt="" loading="lazy" decoding="async" width="1200" height="1600"><span class="album-t">Yosemite and Sequoia</span><span class="album-m">June 2025 &middot; 2 photos</span></a></li>
+      <li><a href="/sliceoflife/2025-06"><img src="/media/sliceoflife/67.jpg" alt="" loading="lazy" decoding="async" width="1200" height="1600"><span class="album-t">June 2025</span><span class="album-m">Los Angeles &middot; 1 photo</span></a></li>
+      <li><a href="/sliceoflife/2025-01-germany"><img src="/media/sliceoflife/68.jpg" alt="" loading="lazy" decoding="async" width="960" height="1280"><span class="album-t">Germany</span><span class="album-m">January – February 2025 &middot; 2 photos</span></a></li>
+    </ul>
+  </div>
+</section>
+<section class="year" aria-labelledby="y-2024">
+  <div class="wrap">
+    <h2 class="year-h" id="y-2024">2024</h2>
+    <ul class="albums">
+      <li><a href="/sliceoflife/2024-12"><img src="/media/sliceoflife/69.jpg" alt="" loading="lazy" decoding="async" width="1200" height="1600"><span class="album-t">December 2024</span><span class="album-m">San Francisco &middot; 2 photos</span></a></li>
+      <li><a href="/sliceoflife/2024-11"><img src="/media/sliceoflife/70.jpg" alt="" loading="lazy" decoding="async" width="1200" height="1600"><span class="album-t">November 2024</span><span class="album-m">San Francisco &middot; 2 photos</span></a></li>
+      <li><a href="/sliceoflife/2024-09"><img src="/media/sliceoflife/59.jpg" alt="" loading="lazy" decoding="async" width="1200" height="1600"><span class="album-t">September 2024</span><span class="album-m">San Francisco &middot; 1 photo</span></a></li>
+      <li><a href="/sliceoflife/2024-06"><img src="/media/sliceoflife/191-poster.jpg" alt="" loading="lazy" decoding="async" width="720" height="960"><span class="album-t">June 2024</span><span class="album-m">Baltimore &middot; 3 photos</span></a></li>
+      <li><a href="/sliceoflife/2024-05"><img src="/media/sliceoflife/108.jpg" alt="" loading="lazy" decoding="async" width="1200" height="1600"><span class="album-t">May 2024</span><span class="album-m">Baltimore &middot; 1 photo</span></a></li>
+      <li><a href="/sliceoflife/2024-05-mizuno-run"><img src="/media/sliceoflife/14.jpg" alt="" loading="lazy" decoding="async" width="1067" height="1600"><span class="album-t">Mizuno run</span><span class="album-m">May 2024 &middot; 2 photos</span></a></li>
+    </ul>
+  </div>
+</section>
+<section class="year" aria-labelledby="y-2023">
+  <div class="wrap">
+    <h2 class="year-h" id="y-2023">2023</h2>
+    <ul class="albums">
+      <li><a href="/sliceoflife/2023-11"><img src="/media/sliceoflife/220.jpg" alt="" loading="lazy" decoding="async" width="900" height="1600"><span class="album-t">November 2023</span><span class="album-m">Baltimore &middot; 2 photos</span></a></li>
+      <li><a href="/sliceoflife/2023-09"><img src="/media/sliceoflife/78.jpg" alt="" loading="lazy" decoding="async" width="960" height="1280"><span class="album-t">September 2023</span><span class="album-m">Austin &middot; 1 photo</span></a></li>
+      <li><a href="/sliceoflife/2023-08-baltimore"><img src="/media/sliceoflife/218.jpg" alt="" loading="lazy" decoding="async" width="1200" height="1600"><span class="album-t">Baltimore</span><span class="album-m">August 2023 &middot; 2 photos</span></a></li>
+      <li><a href="/sliceoflife/2023-07-road-trip"><img src="/media/sliceoflife/223.jpg" alt="" loading="lazy" decoding="async" width="1179" height="880"><span class="album-t">Road trip: Los Angeles and Taos</span><span class="album-m">July 2023 &middot; 3 photos</span></a></li>
+      <li><a href="/sliceoflife/2023-04-hawaii"><img src="/media/sliceoflife/84.jpg" alt="" loading="lazy" decoding="async" width="1042" height="1600"><span class="album-t">Hawaiʻi</span><span class="album-m">April – May 2023 &middot; 14 photos</span></a></li>
+      <li><a href="/sliceoflife/2023-04-baltimore-annapolis"><img src="/media/sliceoflife/25.jpg" alt="" loading="lazy" decoding="async" width="1200" height="1600"><span class="album-t">Baltimore and Annapolis</span><span class="album-m">April 2023 &middot; 3 photos</span></a></li>
+      <li><a href="/sliceoflife/2023-03-alaska"><img src="/media/sliceoflife/38.jpg" alt="" loading="lazy" decoding="async" width="1067" height="1600"><span class="album-t">Alaska</span><span class="album-m">March 2023 &middot; 28 photos</span></a></li>
+      <li><a href="/sliceoflife/2023-03"><img src="/media/sliceoflife/216.jpg" alt="" loading="lazy" decoding="async" width="1200" height="1600"><span class="album-t">March 2023</span><span class="album-m">Austin &middot; 1 photo</span></a></li>
+      <li><a href="/sliceoflife/2023-02"><img src="/media/sliceoflife/207.jpg" alt="" loading="lazy" decoding="async" width="1067" height="1600"><span class="album-t">February 2023</span><span class="album-m">Austin &middot; 4 photos</span></a></li>
+      <li><a href="/sliceoflife/2023-02-austin-marathon"><img src="/media/sliceoflife/210.jpg" alt="" loading="lazy" decoding="async" width="960" height="1280"><span class="album-t">Austin Marathon</span><span class="album-m">February 2023 &middot; 2 photos</span></a></li>
+      <li><a href="/sliceoflife/2023-01"><img src="/media/sliceoflife/137.jpg" alt="" loading="lazy" decoding="async" width="1254" height="1600"><span class="album-t">January 2023</span><span class="album-m">Austin &middot; 4 photos</span></a></li>
+      <li><a href="/sliceoflife/2023-01-pas-normal-ride"><img src="/media/sliceoflife/95.jpg" alt="" loading="lazy" decoding="async" width="1600" height="1067"><span class="album-t">Pas Normal Studios ride</span><span class="album-m">January 2023 &middot; 2 photos</span></a></li>
+    </ul>
+  </div>
+</section>
+<section class="year" aria-labelledby="y-2022">
+  <div class="wrap">
+    <h2 class="year-h" id="y-2022">2022</h2>
+    <ul class="albums">
+      <li><a href="/sliceoflife/2022-12"><img src="/media/sliceoflife/96.jpg" alt="" loading="lazy" decoding="async" width="900" height="1600"><span class="album-t">December 2022</span><span class="album-m">Austin &middot; 2 photos</span></a></li>
+      <li><a href="/sliceoflife/2022-10"><img src="/media/sliceoflife/29.jpg" alt="" loading="lazy" decoding="async" width="1064" height="1600"><span class="album-t">October 2022</span><span class="album-m">Austin &middot; 1 photo</span></a></li>
+      <li><a href="/sliceoflife/2022-08-poland-italy"><img src="/media/sliceoflife/229.jpg" alt="" loading="lazy" decoding="async" width="1200" height="1600"><span class="album-t">Poland and Italy</span><span class="album-m">August – September 2022 &middot; 2 photos</span></a></li>
+      <li><a href="/sliceoflife/2022-08-baltimore-washington"><img src="/media/sliceoflife/76.jpg" alt="" loading="lazy" decoding="async" width="960" height="1280"><span class="album-t">Baltimore and Washington</span><span class="album-m">August 2022 &middot; 5 photos</span></a></li>
+      <li><a href="/sliceoflife/2022-07-mexico-city"><img src="/media/sliceoflife/226.jpg" alt="" loading="lazy" decoding="async" width="900" height="1600"><span class="album-t">Mexico City</span><span class="album-m">July – August 2022 &middot; 4 photos</span></a></li>
+    </ul>
+  </div>
+</section>
+<section class="year" aria-labelledby="y-earlier-years">
+  <div class="wrap">
+    <h2 class="year-h" id="y-earlier-years">Earlier years</h2>
+    <ul class="albums">
+      <li><a href="/sliceoflife/earlier-years"><img src="/media/sliceoflife/148.jpg" alt="" loading="lazy" decoding="async" width="1039" height="1542"><span class="album-t">Earlier years</span><span class="album-m">2011 – 2018 &middot; 7 photos</span></a></li>
+    </ul>
+  </div>
+</section>
+<section class="year" aria-labelledby="y-undated">
+  <div class="wrap">
+    <h2 class="year-h" id="y-undated">Undated</h2>
+    <ul class="albums">
+      <li><a href="/sliceoflife/undated"><img src="/media/sliceoflife/145.jpg" alt="" loading="lazy" decoding="async" width="1280" height="1600"><span class="album-t">Undated</span><span class="album-m">Date not known &middot; 4 photos</span></a></li>
+    </ul>
+  </div>
+</section>
+<section class="year">
+  <div class="wrap">
+    <p class="all-link"><a href="/sliceoflife/all">All photos (178)</a></p>
   </div>
 </section>
 
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-cols">
-      <img class="footer-portrait" src="media/portrait.jpg" alt="Portrait of Pavel Bushuyeu" width="640" height="640" loading="lazy">
+      <img class="footer-portrait" src="/media/portrait.jpg" alt="Portrait of Pavel Bushuyeu" width="640" height="640" loading="lazy">
       <nav aria-label="Site">
         <h2 class="footer-h">Site</h2>
         <ul>
@@ -331,301 +200,16 @@
           <li><a rel="noopener" target="_blank" href="https://calendar.app.google/aTs1mDgEEfqNLnNf6">Schedule a call</a></li>
           <li><a href="https://follow.it/pavel-bushuyeu-news" rel="noopener" target="_blank">Subscribe to updates</a></li>
           <li><a href="/feed.xml">RSS feed</a></li>
-          <li><a href="Pavel-Bushuyeu-CV.pdf" download>Download Resume</a></li>
+          <li><a href="/Pavel-Bushuyeu-CV.pdf" download>Download Resume</a></li>
         </ul>
       </div>
     </div>
     <p class="footer-base">© 2026 Pavel Bushuyeu</p>
   </div>
 </footer>
-
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
-  <span class="lb__count" id="lb-count" aria-live="polite"></span>
-  <img class="lb__img" id="lb-img" alt="Photo of Pavel Bushuyeu">
-  <video class="lb__img" id="lb-vid" controls playsinline preload="none" hidden></video>
-  <p class="lb__credit" id="lb-credit" hidden></p>
-  <button type="button" class="lb__btn lb__prev" id="lb-prev" aria-label="Previous photo">&#8249;</button>
-  <button type="button" class="lb__btn lb__next" id="lb-next" aria-label="Next photo">&#8250;</button>
-  <button type="button" class="lb__btn lb__close" id="lb-close" aria-label="Close">&#10005;</button>
-</div>
-<script>
-/* Retry a tile image that fails to load (for example a passing 503 from the GitHub Pages CDN): browsers do not
-   retry a failed <img>, so the tile would show only its alt text until a reload. Two tries, after 1.5 s and 3 s. */
-Array.prototype.forEach.call(document.querySelectorAll(".slice img"), function (im) {
-  var tries = 0;
-  im.addEventListener("error", function () {
-    if (tries >= 2) return;
-    tries++;
-    var src = im.getAttribute("src").split("?")[0] + "?retry=" + tries;
-    setTimeout(function () { im.src = src; }, 1500 * tries);
-  });
-});
-/* Full-screen viewer: arrows, arrow keys, swipe, Esc; #n opens photo n. Without JS the links open the image file. */
-(function () {
-  var links = Array.prototype.slice.call(document.querySelectorAll(".slice a"));
-  var lb = document.getElementById("lb"), img = document.getElementById("lb-img"), count = document.getElementById("lb-count");
-  var vid = document.getElementById("lb-vid"), credit = document.getElementById("lb-credit");
-  function isVid(i) { return /\.mp4$/i.test(links[i].getAttribute("href")); }
-  function stopVid() { if (!vid.hidden) { vid.pause(); vid.removeAttribute("src"); vid.load(); vid.hidden = true; } }
-  var cur = -1, opener = null, x0 = null;
-  function preload(i) { i = (i + links.length) % links.length; if (isVid(i)) return; var p = new Image(); p.src = links[i].href; }
-  function show(i) {
-    cur = (i + links.length) % links.length;
-    var a = links[cur];
-    if (isVid(cur)) {
-      img.hidden = true; img.removeAttribute("src");
-      vid.poster = a.querySelector("img").src; vid.src = a.href; vid.hidden = false;
-    } else {
-      stopVid(); img.hidden = false; img.src = a.href;
-    }
-    var c = a.getAttribute("data-credit");
-    if (c) {
-      credit.textContent = ""; var ca = document.createElement("a");
-      ca.href = a.getAttribute("data-credit-href"); ca.rel = "noopener"; ca.target = "_blank"; ca.textContent = c;
-      credit.appendChild(ca); credit.hidden = false;
-    } else { credit.hidden = true; credit.textContent = ""; }
-    count.textContent = (cur + 1) + " / " + links.length + tallyText(fileOf(cur), " · ");
-    syncViewer(); syncPick();
-    history.replaceState(null, "", "#" + (cur + 1));
-    preload(cur + 1); preload(cur - 1);
-  }
-  function open(i) {
-    opener = document.activeElement;
-    lb.hidden = false; lb.classList.add("is-open");
-    document.documentElement.style.overflow = "hidden";
-    show(i);
-    document.getElementById("lb-next").focus();
-  }
-  function close() {
-    stopVid(); lb.classList.remove("is-open"); lb.hidden = true; cur = -1;
-    document.documentElement.style.overflow = "";
-    history.replaceState(null, "", location.pathname + location.search);
-    if (opener) opener.focus();
-  }
-  links.forEach(function (a, i) {
-    a.addEventListener("click", function (e) {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-      e.preventDefault(); open(links.indexOf(a)); /* not i: ?results reorders the tiles */
-    });
-  });
-  document.getElementById("lb-prev").addEventListener("click", function () { show(cur - 1); });
-  document.getElementById("lb-next").addEventListener("click", function () { show(cur + 1); });
-  document.getElementById("lb-close").addEventListener("click", close);
-  lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
-  document.addEventListener("keydown", function (e) {
-    if (cur < 0) return;
-    if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1); }
-    else if (e.key === "ArrowRight") { e.preventDefault(); show(cur + 1); }
-    else if (e.key === "Escape") { close(); }
-    else if (review && (e.key === "x" || e.key === "X")) { e.preventDefault(); setMark(cur, !marked[fileOf(cur)]); }
-    else if (pick && (e.key === "h" || e.key === "H")) { e.preventDefault(); toggleHeart(fileOf(cur)); }
-    else if (pick && (e.key === "s" || e.key === "S")) { e.preventDefault(); toggleLead(fileOf(cur)); }
-  });
-  lb.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-  lb.addEventListener("touchend", function (e) {
-    if (x0 === null) return;
-    var dx = e.changedTouches[0].clientX - x0; x0 = null;
-    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
-  });
-  /* Review mode: only with ?review in the URL. Marks are kept in this browser (localStorage). */
-  var review = /[?&]review(=|&|$)/.test(location.search), KEY = "sliceoflife-remove";
-  var marked = {}, boxes = [], lbLab = null, lbBox = null, countEl = null, noteEl = null;
-  function fileOf(i) { return links[i].getAttribute("href").split("/").pop(); }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(Object.keys(marked))); } catch (e) {} }
-  function listText() {
-    var files = links.map(function (a, i) { return fileOf(i); }).filter(function (f) { return marked[f]; });
-    return files.length ? "remove: " + files.join(", ") : "";
-  }
-  function update() { if (countEl) countEl.textContent = Object.keys(marked).length + " marked"; }
-  function syncViewer() {
-    if (!lbBox || cur < 0) return;
-    lbBox.checked = !!marked[fileOf(cur)]; lbLab.classList.toggle("is-marked", lbBox.checked);
-  }
-  function setMark(i, on) {
-    var f = fileOf(i);
-    if (on) marked[f] = true; else delete marked[f];
-    boxes[i].checked = on; links[i].parentNode.classList.toggle("is-marked", on);
-    if (i === cur) syncViewer();
-    if (noteEl) noteEl.textContent = "";
-    save(); update();
-  }
-  if (review) {
-    var saved = [];
-    try { saved = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
-    var onPage = {}; links.forEach(function (a, i) { onPage[fileOf(i)] = true; });
-    saved.forEach(function (f) { if (onPage[f]) marked[f] = true; });
-    var bar = document.createElement("div"); bar.className = "review-bar";
-    bar.innerHTML = '<span id="rv-count"></span><button type="button" class="review-bar__copy" id="rv-copy">Copy list</button><button type="button" id="rv-clear">Clear</button><span class="review-bar__note" id="rv-note" aria-live="polite"></span>';
-    var ul = document.querySelector(".slice"); ul.parentNode.insertBefore(bar, ul);
-    countEl = document.getElementById("rv-count"); noteEl = document.getElementById("rv-note");
-    links.forEach(function (a, i) {
-      var lab = document.createElement("label"), box = document.createElement("input");
-      lab.className = "rv-box"; box.type = "checkbox"; box.setAttribute("aria-label", "Remove photo " + (i + 1));
-      lab.appendChild(box); lab.appendChild(document.createTextNode(String(i + 1)));
-      a.parentNode.appendChild(lab); boxes.push(box);
-      box.addEventListener("change", function () { setMark(i, box.checked); });
-      if (marked[fileOf(i)]) { box.checked = true; a.parentNode.classList.add("is-marked"); }
-    });
-    lbLab = document.createElement("label"); lbBox = document.createElement("input");
-    lbLab.className = "lb__mark"; lbBox.type = "checkbox";
-    lbLab.appendChild(lbBox); lbLab.appendChild(document.createTextNode("Remove"));
-    lb.appendChild(lbLab);
-    lbBox.addEventListener("change", function () { if (cur >= 0) setMark(cur, lbBox.checked); });
-    document.getElementById("rv-copy").addEventListener("click", function () {
-      var t = listText();
-      if (!t) { noteEl.textContent = "Nothing marked"; return; }
-      var n = Object.keys(marked).length;
-      function fallback() { window.prompt("Copy this list:", t); }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(t).then(function () { noteEl.textContent = "Copied " + n + " — paste it in the chat"; }, fallback);
-      } else fallback();
-    });
-    document.getElementById("rv-clear").addEventListener("click", function () {
-      var n = Object.keys(marked).length;
-      if (!n || !window.confirm("Clear all " + n + " marks?")) return;
-      links.forEach(function (a, i) { if (marked[fileOf(i)]) setMark(i, false); });
-    });
-    update();
-  }
-  /* Pick mode: only with ?pick in the URL. A visitor hearts photos and stars one lead photo (a star also hearts
-     its photo; a new star moves it). Each tap goes to the hearts API at once (hearts-api/, issue #165). Anonymous:
-     the browser keeps a random ID, so the same person can un-heart and cannot heart a photo twice. Votes are kept
-     by file name, so adding or removing tiles later does not mix them up. Results mode (?results): the totals. */
-  var API = "https://sliceoflife-hearts.vercel.app/api/";
-  var pick = /[?&]pick(=|&|$)/.test(location.search), results = /[?&]results(=|&|$)/.test(location.search);
-  var HEART = "♥︎", STAR = "★"; /* FE0E: the text heart, not the emoji, so CSS can colour it */
-  var mine = { hearts: {}, lead: null }, voteClosed = false, voter = null, pkBtn = {}, tally = null;
-  var lbHeart = null, lbLead = null, pkText = null, pkCount = null, pkNote = null, chain = Promise.resolve(), pending = 0;
-  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  function newId() {
-    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
-    var s = "v"; for (var i = 0; i < 32; i++) s += Math.floor(Math.random() * 16).toString(16);
-    return s;
-  }
-  function button(cls, text, label) {
-    var b = document.createElement("button");
-    b.type = "button"; b.className = cls; b.textContent = text; b.setAttribute("aria-label", label);
-    b.setAttribute("aria-pressed", "false");
-    return b;
-  }
-  function setMine(st) {
-    mine = { hearts: {}, lead: st.lead || null };
-    (st.hearts || []).forEach(function (f) { mine.hearts[f] = true; });
-    if (st.closed) voteClosed = true;
-    store("sliceoflife-picks", JSON.stringify({ hearts: Object.keys(mine.hearts), lead: mine.lead }));
-    paintPick();
-  }
-  function paintPick() {
-    links.forEach(function (a, i) {
-      var f = fileOf(i), h = !!mine.hearts[f], l = mine.lead === f, b = pkBtn[f];
-      a.parentNode.classList.toggle("is-hearted", h); a.parentNode.classList.toggle("is-lead", l);
-      if (b) { b.heart.setAttribute("aria-pressed", String(h)); b.lead.setAttribute("aria-pressed", String(l)); }
-    });
-    syncPick();
-    var n = Object.keys(mine.hearts).length;
-    pkCount.textContent = n + " " + HEART + (mine.lead ? " · " + STAR + " set" : "");
-    if (voteClosed) { pkText.textContent = "The vote is closed. Thank you!"; document.body.classList.add("pick-closed"); }
-  }
-  function syncPick() {
-    if (!lbHeart || cur < 0) return;
-    var f = fileOf(cur);
-    lbHeart.setAttribute("aria-pressed", String(!!mine.hearts[f])); lbLead.setAttribute("aria-pressed", String(mine.lead === f));
-  }
-  function refresh() {
-    return fetch(API + "hearts?voter=" + encodeURIComponent(voter))
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (st) { if (!pending) setMine(st); });
-  }
-  function act(f, action) {
-    if (voteClosed) return;
-    /* Show the change at once; the server's answer to the last tap in a row then replaces it. */
-    var h = {}, lead = mine.lead;
-    Object.keys(mine.hearts).forEach(function (k) { h[k] = true; });
-    if (action === "heart") h[f] = true;
-    else if (action === "unheart") { delete h[f]; if (lead === f) lead = null; }
-    else if (action === "lead") { h[f] = true; lead = f; }
-    else if (lead === f) lead = null;
-    setMine({ hearts: Object.keys(h), lead: lead });
-    pending++; pkNote.textContent = "Saving…";
-    /* One request at a time, in tap order, so a slow answer cannot undo a later tap. */
-    chain = chain.then(function () {
-      return fetch(API + "hearts", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ voter: voter, file: f, action: action })
-      }).then(function (r) {
-        return r.json().then(function (st) { if (!r.ok && !st.closed) throw new Error(r.status); return st; });
-      }).then(function (st) {
-        pending--;
-        if (!pending) { setMine(st); pkNote.textContent = st.closed ? "" : "Saved"; }
-      }, function () {
-        pending--;
-        pkNote.textContent = "Not saved: check your connection and tap again";
-        if (!pending) refresh().catch(function () {});
-      });
-    });
-  }
-  function toggleHeart(f) { act(f, mine.hearts[f] ? "unheart" : "heart"); }
-  function toggleLead(f) { act(f, mine.lead === f ? "unlead" : "lead"); }
-  function tallyText(f, sep) {
-    var c = tally && tally[f];
-    if (!c || !(c.hearts || c.leads)) return "";
-    return sep + HEART + " " + c.hearts + (c.leads ? " · " + STAR + " " + c.leads : "");
-  }
-  function addBar(html) {
-    var bar = document.createElement("div"); bar.className = "review-bar"; bar.innerHTML = html;
-    var ul = document.querySelector(".slice"); ul.parentNode.insertBefore(bar, ul);
-  }
-  if (pick) {
-    voter = load("sliceoflife-voter");
-    if (!voter || !/^[A-Za-z0-9-]{8,64}$/.test(voter)) { voter = newId(); store("sliceoflife-voter", voter); }
-    addBar('<span class="pick-bar__text" id="pk-text">Tap ♥️ on the photos you like best, and ⭐ on the one that should come first.</span>' +
-      '<span class="pick-bar__status" id="pk-count"></span><span class="review-bar__note" id="pk-note" aria-live="polite"></span>');
-    pkText = document.getElementById("pk-text"); pkCount = document.getElementById("pk-count"); pkNote = document.getElementById("pk-note");
-    links.forEach(function (a, i) {
-      var f = fileOf(i), box = document.createElement("div");
-      var hb = button("pk__heart", HEART, "Heart photo " + (i + 1)), sb = button("pk__lead", STAR, "Star photo " + (i + 1) + " as the first photo");
-      hb.addEventListener("click", function () { toggleHeart(f); });
-      sb.addEventListener("click", function () { toggleLead(f); });
-      box.className = "pk"; box.appendChild(hb); box.appendChild(sb); a.parentNode.appendChild(box);
-      pkBtn[f] = { heart: hb, lead: sb };
-    });
-    var lbBox2 = document.createElement("div"); lbBox2.className = "lb__pick";
-    lbHeart = button("pk__heart", HEART + " Like", "Heart this photo"); lbLead = button("pk__lead", STAR + " First", "Star this as the first photo");
-    lbHeart.addEventListener("click", function () { if (cur >= 0) toggleHeart(fileOf(cur)); });
-    lbLead.addEventListener("click", function () { if (cur >= 0) toggleLead(fileOf(cur)); });
-    lbBox2.appendChild(lbHeart); lbBox2.appendChild(lbLead); lb.appendChild(lbBox2); lb.classList.add("is-pick");
-    var cached = null;
-    try { cached = JSON.parse(load("sliceoflife-picks")); } catch (e) {}
-    setMine(cached || { hearts: [], lead: null });
-    refresh().catch(function () { pkNote.textContent = "Can’t reach the server right now: your hearts may not save"; });
-  }
-  if (results) {
-    addBar('<span class="pick-bar__text" id="pr-text">Loading the results…</span>');
-    var prText = document.getElementById("pr-text");
-    fetch(API + "results").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (t) {
-      tally = t.files || {};
-      var open0 = cur >= 0 ? links[cur] : null, ul = document.querySelector(".slice");
-      var rows = links.map(function (a, i) { return { a: a, i: i, c: tally[fileOf(i)] || { hearts: 0, leads: 0 } }; });
-      /* Review mode keys its boxes by position, so it keeps the page order. */
-      if (!review) rows.sort(function (x, y) { return (y.c.leads - x.c.leads) || (y.c.hearts - x.c.hearts) || (x.i - y.i); });
-      rows.forEach(function (row, k) {
-        var li = row.a.parentNode; links[k] = row.a; ul.appendChild(li);
-        if (row.c.hearts || row.c.leads) {
-          var b = document.createElement("span"); b.className = "pr"; b.textContent = tallyText(fileOf(k), "");
-          li.appendChild(b);
-        } else li.classList.add("is-unvoted");
-      });
-      if (open0) show(links.indexOf(open0));
-      var n = t.voters || 0;
-      prText.textContent = n + (n === 1 ? " person" : " people") + " voted" + (t.closed ? " (the vote is closed)" : "") +
-        ". Sorted by ⭐ first photo, then ♥️.";
-    }).catch(function () { prText.textContent = "The results are not available right now. Try again later."; });
-  }
-  var m = /^#(\d+)$/.exec(location.hash), n = m ? parseInt(m[1], 10) : 0;
-  if (n >= 1 && n <= links.length) open(n - 1);
-})();
-</script>
+<script id="album-points" type="application/json">[{"s":"2026-12","t":"December 2026","l":"Honolulu","d":"2026-12","p":[[-157.83,21.3]]},{"s":"2026-11","t":"November 2026","l":"Honolulu","d":"2026-11","p":[[-157.95,21.45],[-157.83,21.28],[-157.83,21.3],[-157.82,21.35],[-157.75,21.29],[-157.74,21.4]]},{"s":"2026-11-koko-head-hike","t":"Koko Head hike","l":"November 2026","d":"2026-11","p":[[-157.7,21.28]]},{"s":"2026-11-koko-crater-sunset","t":"Koko Crater at sunset","l":"November 2026","d":"2026-11","p":[[-157.7,21.28]]},{"s":"2026-11-lanikai-pillbox-hike","t":"Lanikai Pillbox hike","l":"November 2026","d":"2026-11","p":[[-157.74,21.4]]},{"s":"2026-10-new-york","t":"New York","l":"October 2026","d":"2026-10","p":[[-74.05,40.72],[-73.99,40.73],[-73.95,40.86],[-73.93,41.0],[-73.91,41.04]]},{"s":"2026-10","t":"October 2026","l":"Honolulu","d":"2026-10","p":[[-157.95,21.45]]},{"s":"2026-09","t":"September 2026","l":"Honolulu","d":"2026-09","p":[[-157.83,21.3]]},{"s":"2026-08","t":"August 2026","l":"Honolulu","d":"2026-08","p":[[-157.83,21.3]]},{"s":"2026-07-regattas","t":"Regattas","l":"July – August 2026","d":"2026-08","p":[[-157.89,21.32]]},{"s":"2026-07-seoul-kyoto","t":"Seoul and Kyoto","l":"July 2026","d":"2026-07","p":[[126.98,37.55],[135.77,35.0]]},{"s":"2026-06","t":"June 2026","l":"Honolulu","d":"2026-06","p":[[-157.83,21.3]]},{"s":"2026-03","t":"March 2026","l":"Honolulu","d":"2026-03","p":[[-157.83,21.28]]},{"s":"2026-02-maui","t":"Maui","l":"February 2026","d":"2026-02","p":[[-156.55,20.85]]},{"s":"2026-01","t":"January 2026","l":"Honolulu","d":"2026-01","p":[[-157.83,21.3]]},{"s":"2025-12-istanbul","t":"Istanbul","l":"December 2025 – January 2026","d":"2026-01","p":[[28.97,41.01]]},{"s":"2025-12-neurips-san-diego","t":"NeurIPS, San Diego","l":"December 2025","d":"2025-12","p":[[-117.16,32.71]]},{"s":"2025-11","t":"November 2025","l":"Honolulu","d":"2025-11","p":[[-157.83,21.3]]},{"s":"2025-11-ece-ai-competition","t":"ECE AI competition","l":"November 2025","d":"2025-11","p":[[-157.83,21.3]]},{"s":"2025-10","t":"October 2025","l":"Honolulu","d":"2025-10","p":[[-157.83,21.3],[-157.79,21.37]]},{"s":"2025-09-honolulu-century-ride","t":"Honolulu Century Ride","l":"September 2025","d":"2025-09","p":[[-157.85,21.55],[-157.66,21.31]]},{"s":"2025-09","t":"September 2025","l":"Honolulu","d":"2025-09","p":[[-157.83,21.28],[-157.83,21.3]]},{"s":"2025-06-yosemite-sequoia","t":"Yosemite and Sequoia","l":"June 2025","d":"2025-06","p":[[-119.6,37.75],[-118.6,36.5]]},{"s":"2025-06","t":"June 2025","l":"Los Angeles","d":"2025-06","p":[[-118.29,34.1]]},{"s":"2025-01-germany","t":"Germany","l":"January – February 2025","d":"2025-02","p":[[9.18,47.66],[9.22,49.14]]},{"s":"2024-12","t":"December 2024","l":"San Francisco","d":"2024-12","p":[[-122.42,37.77]]},{"s":"2024-11","t":"November 2024","l":"San Francisco","d":"2024-11","p":[[-122.42,37.77]]},{"s":"2024-09","t":"September 2024","l":"San Francisco","d":"2024-09","p":[[-122.42,37.77]]},{"s":"2024-06","t":"June 2024","l":"Baltimore","d":"2024-06","p":[[-76.61,39.29]]},{"s":"2024-05","t":"May 2024","l":"Baltimore","d":"2024-05","p":[[-76.61,39.29]]},{"s":"2024-05-mizuno-run","t":"Mizuno run","l":"May 2024","d":"2024-05","p":[[-76.61,39.29]]},{"s":"2023-11","t":"November 2023","l":"Baltimore","d":"2023-11","p":[[-76.61,39.29]]},{"s":"2023-09","t":"September 2023","l":"Austin","d":"2023-09","p":[[-97.74,30.27]]},{"s":"2023-08-baltimore","t":"Baltimore","l":"August 2023","d":"2023-08","p":[[-76.61,39.29]]},{"s":"2023-07-road-trip","t":"Road trip: Los Angeles and Taos","l":"July 2023","d":"2023-07","p":[[-118.29,34.1],[-105.57,36.41]]},{"s":"2023-04-hawaii","t":"Hawaiʻi","l":"April – May 2023","d":"2023-05","p":[[-158.1,21.59],[-157.95,21.45],[-157.84,21.52],[-157.8,21.41]]},{"s":"2023-04-baltimore-annapolis","t":"Baltimore and Annapolis","l":"April 2023","d":"2023-04","p":[[-76.61,39.29],[-76.49,38.98]]},{"s":"2023-03-alaska","t":"Alaska","l":"March 2023","d":"2023-03","p":[[-149.57,61.32],[-149.5,61.0],[-149.17,60.94],[-147.72,64.84],[-146.05,65.05]]},{"s":"2023-03","t":"March 2023","l":"Austin","d":"2023-03","p":[[-97.74,30.27]]},{"s":"2023-02","t":"February 2023","l":"Austin","d":"2023-02","p":[[-98.09,30.19],[-97.74,30.27]]},{"s":"2023-02-austin-marathon","t":"Austin Marathon","l":"February 2023","d":"2023-02","p":[[-97.74,30.27]]},{"s":"2023-01","t":"January 2023","l":"Austin","d":"2023-01","p":[[-97.74,30.27]]},{"s":"2023-01-pas-normal-ride","t":"Pas Normal Studios ride","l":"January 2023","d":"2023-01","p":[[-97.74,30.27]]},{"s":"2022-12","t":"December 2022","l":"Austin","d":"2022-12","p":[[-97.74,30.27]]},{"s":"2022-10","t":"October 2022","l":"Austin","d":"2022-10","p":[[-97.74,30.27]]},{"s":"2022-08-poland-italy","t":"Poland and Italy","l":"August – September 2022","d":"2022-09","p":[[11.25,43.77],[20.07,49.2]]},{"s":"2022-08-baltimore-washington","t":"Baltimore and Washington","l":"August 2022","d":"2022-08","p":[[-76.61,39.29]]},{"s":"2022-07-mexico-city","t":"Mexico City","l":"July – August 2022","d":"2022-08","p":[[-99.13,19.43]]},{"s":"earlier-years","t":"Earlier years","l":"2011 – 2018","d":"2018-04","p":[[-70.6,41.4],[23.58,42.18],[24.75,42.15],[27.56,53.9],[44.64,42.66]]}]</script>
+<script src="/media/vendor/maplibre-gl.js?v=5.24.2"></script>
+<script src="/media/sliceoflife-map.js?v=1"></script>
 
 </body>
 </html>

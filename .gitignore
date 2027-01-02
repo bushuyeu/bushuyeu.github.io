@@ -2,3 +2,6 @@
 /hearts-api/.vercel/
 /hearts-api/node_modules/
 /hearts-api/.env*
+
+# Private project notes (AGENTS.md rule 6): never committed here
+/bushuyeu.github.io-notes/
