@@ -1,0 +1,82 @@
+/* /sliceoflife and its album pages (issue #281). Tokens from style.css. */
+/* Page-only: photo grid (tokens from style.css) */
+.slice { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.slice a { display: block; background: var(--tint); border-radius: 4px; overflow: hidden; }
+.slice img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; transition: opacity .2s; }
+.slice a:hover img { opacity: .9; }
+@media (max-width: 34rem) { .slice { grid-template-columns: repeat(2, 1fr); gap: 4px; } }
+/* Full-screen viewer with arrows (always dark, in both themes) */
+.lb { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; background: rgba(0, 0, 0, .97); touch-action: pan-y; }
+.lb.is-open { display: flex; }
+.lb__img { max-width: calc(100vw - 9rem); max-height: calc(100vh - 5rem); object-fit: contain; user-select: none; -webkit-user-drag: none; }
+.lb__btn { position: absolute; display: flex; align-items: center; justify-content: center; width: 3.25rem; height: 3.25rem; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .12); color: #f5f5f7; font: 400 1.75rem/1 var(--font-sans); cursor: pointer; transition: background .15s; }
+.lb__btn:hover, .lb__btn:focus-visible { background: rgba(255, 255, 255, .26); outline: none; }
+.lb__prev { left: 1.25rem; top: 50%; transform: translateY(-50%); }
+.lb__next { right: 1.25rem; top: 50%; transform: translateY(-50%); }
+.lb__close { top: 1rem; right: 1.25rem; width: 2.75rem; height: 2.75rem; font-size: 1.35rem; }
+.lb__count { position: absolute; top: 1.6rem; left: 1.5rem; color: #a1a1a6; font: 500 .85rem/1 var(--font-mono); }
+@media (max-width: 34rem) {
+  .lb__img { max-width: 100vw; max-height: calc(100vh - 8rem); }
+  .lb__prev, .lb__next { top: auto; bottom: 1.25rem; transform: none; }
+}
+/* Review mode (?review): remove checkboxes, kept in this browser; "Copy list" gives the marked files */
+.review-bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin: 0 0 .75rem; padding: .6rem 0; background: var(--bg); border-bottom: 1px solid var(--hair-soft); font: 500 .85rem/1.3 var(--font-mono); color: var(--ink); }
+.review-bar button { font: inherit; padding: .45rem .9rem; border: 1px solid var(--hair); border-radius: 999px; background: var(--tint); color: var(--ink); cursor: pointer; }
+.review-bar .review-bar__copy { border-color: var(--link); background: var(--link); color: #fff; }
+.review-bar__note { color: var(--link); }
+.slice li { position: relative; }
+.rv-box { position: absolute; top: 6px; left: 6px; z-index: 2; display: flex; align-items: center; gap: .3rem; padding: .3rem .55rem .3rem .4rem; border-radius: 999px; background: rgba(0, 0, 0, .55); color: #fff; font: 500 .75rem/1 var(--font-mono); cursor: pointer; }
+.rv-box input, .lb__mark input { width: 1.05rem; height: 1.05rem; margin: 0; accent-color: var(--link); cursor: pointer; }
+.slice li.is-marked a { outline: 3px solid var(--link); outline-offset: -3px; }
+.slice li.is-marked img { opacity: .35; }
+.lb__mark { position: absolute; bottom: 1.25rem; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: .5rem; padding: .7rem 1.1rem; border-radius: 999px; background: rgba(255, 255, 255, .12); color: #f5f5f7; font: 500 .9rem/1 var(--font-mono); cursor: pointer; }
+.lb__mark.is-marked { background: var(--link); }
+.slice li.is-video a { position: relative; }
+.slice li.is-video a::after { content: "\25B6"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 3.2rem; height: 3.2rem; border-radius: 50%; background: rgba(0, 0, 0, .55); color: #fff; font: 400 1.3rem/3.2rem var(--font-sans); text-align: center; padding-left: .2rem; box-sizing: border-box; pointer-events: none; }
+.lb video.lb__img { background: #000; }
+.lb__credit { position: absolute; bottom: 1.1rem; left: 50%; transform: translateX(-50%); max-width: calc(100vw - 9rem); color: #a1a1a6; font: 400 .8rem/1.3 var(--font-sans); text-align: center; }
+.lb__credit a { color: #d2d2d7; }
+@media (max-width: 34rem) { .lb__credit { bottom: 5.2rem; max-width: calc(100vw - 2rem); } }
+/* Pick mode (?pick): a visitor hearts photos and stars one lead photo; each tap is saved at once by the hearts
+   API (hearts-api/, issue #165). Results mode (?results): the totals, tiles sorted by stars, then hearts. */
+:root { --heart: #ff375f; --star: #ffcc00; }
+.pick-bar__text { flex: 1 1 18rem; font: 400 .95rem/1.4 var(--font-sans); letter-spacing: -0.011em; }
+.pick-bar__status { color: var(--ink-2); }
+.pk { position: absolute; right: 6px; bottom: 6px; z-index: 2; display: flex; gap: 6px; }
+.pk button, .lb__pick button { display: flex; align-items: center; justify-content: center; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pk button { width: 2.6rem; height: 2.6rem; padding: 0; border-radius: 50%; background: rgba(0, 0, 0, .55); color: #fff; font: 400 1.2rem/1 var(--font-sans); }
+.pk .pk__heart[aria-pressed="true"] { background: #fff; color: var(--heart); }
+.pk .pk__lead[aria-pressed="true"], .lb__pick .pk__lead[aria-pressed="true"] { background: var(--star); color: #1d1d1f; }
+.slice li.is-hearted a { outline: 3px solid var(--heart); outline-offset: -3px; }
+.slice li.is-lead a { outline-color: var(--star); }
+.pick-closed .pk, .pick-closed .lb__pick { display: none; }
+.lb__pick { position: absolute; bottom: 1.25rem; left: 50%; transform: translateX(-50%); display: flex; gap: .5rem; }
+.lb__pick button { gap: .4rem; padding: .7rem 1.05rem; border-radius: 999px; background: rgba(255, 255, 255, .14); color: #f5f5f7; font: 500 .9rem/1 var(--font-mono); white-space: nowrap; }
+.lb__pick .pk__heart[aria-pressed="true"] { background: var(--heart); color: #fff; }
+.lb.is-pick .lb__img { max-height: calc(100vh - 9rem); }
+.lb.is-pick .lb__credit { bottom: 4.6rem; }
+@media (max-width: 34rem) { .lb.is-pick .lb__credit { bottom: 9rem; } }
+.pr { position: absolute; left: 6px; bottom: 6px; z-index: 2; padding: .35rem .6rem; border-radius: 999px; background: rgba(0, 0, 0, .62); color: #fff; font: 500 .8rem/1 var(--font-mono); pointer-events: none; }
+.slice li.is-unvoted img { opacity: .35; }
+/* Album index (issue #281): the map, year headings, album covers */
+.photo-map { padding-top: 0; }
+.map { position: relative; height: min(72vh, 36rem); border-radius: 6px; overflow: hidden; background: #5fcfe4; }
+.map-note { margin: .6rem 0 0; color: var(--ink-2); font: 400 .85rem/1.4 var(--font-sans); }
+.map-tip { position: absolute; z-index: 3; pointer-events: none; transform: translate(-50%, calc(-100% - 12px)); padding: .4rem .65rem; border-radius: 6px; background: rgba(29, 29, 31, .88); color: #f5f5f7; font: 500 .8rem/1.3 var(--font-sans); white-space: nowrap; }
+.map-tip span { display: block; color: #c7c7cc; font: 400 .75rem/1.3 var(--font-mono); }
+.year { padding-top: 0; }
+.year-h { margin: 2.25rem 0 .9rem; font: 600 1.35rem/1.2 var(--font-sans); letter-spacing: -0.02em; }
+.albums { display: grid; grid-template-columns: repeat(auto-fill, minmax(16.5rem, 1fr)); gap: 1.4rem 12px; margin: 0; padding: 0; list-style: none; }
+.albums a { display: block; color: var(--ink); text-decoration: none; }
+.albums img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; background: var(--tint); transition: opacity .2s; }
+.albums a:hover img { opacity: .9; }
+.album-t { display: block; margin-top: .55rem; font: 600 1rem/1.3 var(--font-sans); letter-spacing: -0.011em; }
+.album-m { display: block; margin-top: .15rem; color: var(--ink-2); font: 400 .8rem/1.3 var(--font-mono); }
+.all-link { margin: 2.5rem 0 0; font: 500 1rem/1.4 var(--font-sans); }
+@media (max-width: 34rem) { .albums { grid-template-columns: repeat(2, 1fr); gap: 1.1rem 8px; } .album-t { font-size: .92rem; } }
+/* Album page: back link, the line under the title, newer / older album at the bottom */
+.back { margin: 0 0 .5rem; font: 500 .9rem/1.3 var(--font-sans); }
+.album-line { margin: .35rem 0 0; color: var(--ink-2); font: 400 .95rem/1.4 var(--font-mono); }
+.album-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 1.5rem; margin: 2rem 0 0; font: 500 .95rem/1.4 var(--font-sans); }
+.album-nav a { max-width: 48%; }
+.album-nav .older { margin-left: auto; text-align: right; }
